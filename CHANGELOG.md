@@ -2,6 +2,18 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.1.0] — 2026-12-04
+sha1 zip: `6f91f0616b0f8ed8f67ce7378a68316fb095f9ef`
+
+Cần module JackPot **>= 1.3.0** (thêm hai nút chỉnh tiền cược, đổi nhãn tab và bảng thưởng). TaiXiu không đổi.
+
+### Thêm
+- JackPot: nút **−** / **+** cạnh ô tiền cược (mờ ở mức nhỏ nhất/lớn nhất, sáng viền khi bấm).
+
+### Đổi
+- JackPot: hai tab và tiêu đề ghi **SLOT X3** / **SLOT X5** thay cho "BÀN 3 / BÀN 5"; bảng thưởng x2 → x5 → x10 → x20 → x50.
+- JackPot: cần gạt kéo **thẳng xuống** (trước đây gạt chéo, bị lệch); ô tiền cược thu hẹp để nhường chỗ cho hai nút.
+
 ## [OneMC-v1.0.0] — 2026-12-04
 sha1 zip: `263c1811181953a574d3e19b8173a0e25d5e85f9`
 

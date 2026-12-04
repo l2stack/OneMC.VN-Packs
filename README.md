@@ -24,8 +24,8 @@ Bản đóng gói sẵn (`OneMC-pack.zip`) nằm ở mục **[Releases](../../re
 1. Vào [Releases](../../releases), tải `OneMC-pack.zip` của phiên bản mới nhất.
 2. Hoặc dùng thẳng link của release làm URL pack cho máy chủ, ví dụ trong `server.properties`:
    ```properties
-   resource-pack=https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v1.0.0/OneMC-pack.zip
-   resource-pack-sha1=263c1811181953a574d3e19b8173a0e25d5e85f9
+   resource-pack=https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v1.1.0/OneMC-pack.zip
+   resource-pack-sha1=6f91f0616b0f8ed8f67ce7378a68316fb095f9ef
    ```
 3. **Luôn kiểm sha1** (`sha1sum OneMC-pack.zip`) và đặt đúng `sha1` khi cấu hình; sha1 ghi ở ghi chú của từng release và ở [`packs/OneMC.sha1`](packs/OneMC.sha1).
 
@@ -48,7 +48,7 @@ docs/               tài liệu từng pack
 ## Đóng góp và phát hành
 
 - Sửa pack: sửa part trong `parts/<Tên>/`, chạy `python3 scripts/merge.py` (dựng lại `packs/OneMC/` và `.sha1`) rồi `python3 scripts/check.py`, thêm mục vào [CHANGELOG.md](CHANGELOG.md). Xem [CONTRIBUTING.md](CONTRIBUTING.md) và [docs/OneMC.md](docs/OneMC.md).
-- Phát hành: đẩy tag dạng `<Pack>-v<phiên bản>` (ví dụ `OneMC-v1.0.0`). Workflow `Release` kiểm tra, đóng gói và tạo GitHub Release kèm zip và sha1.
+- Phát hành: đẩy tag dạng `<Pack>-v<phiên bản>` (ví dụ `OneMC-v1.1.0`). Workflow `Release` kiểm tra, đóng gói và tạo GitHub Release kèm zip và sha1.
 - Pack được sinh ra từ công cụ dựng riêng của OneMC.VN; kho này chứa **bản đã dựng** để phân phối. Nếu bạn sửa tay, hãy cho biết trong PR.
 
 ## Giấy phép

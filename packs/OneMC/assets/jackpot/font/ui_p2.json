@@ -326,6 +326,24 @@
     },
     {
       "type": "bitmap",
+      "file": "jackpot:ui/pm_dim.png",
+      "ascent": -188,
+      "height": 14,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/pm_press.png",
+      "ascent": -188,
+      "height": 14,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "jackpot:ui/tab3_on.png",
       "ascent": -8,
       "height": 16,
