@@ -1,0 +1,6 @@
+{
+  "name": "OneMC",
+  "description": "Resource pack của máy chủ onemc.vn (Tài Xỉu, JackPot, ...)\nhttps://www.onemc.vn",
+  "icon": "TaiXiu",
+  "parts": ["TaiXiu", "JackPot"]
+}

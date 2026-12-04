@@ -4,17 +4,7 @@ Giao diện, âm thanh và hiệu ứng cho game Tài Xỉu của OneMC.VN (modu
 
 ## Cấu hình module
 
-```yaml
-# modules/TaiXiu/config.yml
-resource-pack:
-  enabled: true
-  required: true   # bắt buộc: từ chối hoặc tải lỗi thì client tự thoát khỏi server
-  url: 'https://github.com/l2stack/OneMC.VN-Packs/releases/download/TaiXiu-v1.0.0/TaiXiu-pack.zip'
-  sha1: 'b25681332d7ebd91fc89e867eb2efa2892937771'
-```
-
-Sau đó `core reload TaiXiu`. Đổi `url` hoặc `sha1` tạo id pack mới nên client tự tải lại. `sha1` phải là sha1 của đúng file ở `url`.
-Với `required: true`, link phải luôn tải được (dùng link release của GitHub, đừng dùng link có token).
+**Từ bản gộp `OneMC` trở đi, pack TaiXiu là một phần của pack chung [OneMC](OneMC.md)** (nguồn trong `parts/TaiXiu/`). Module TaiXiu không còn tự gửi pack: nó hỏi module **RSPAPI** (`modules/RSPAPI/config.yml`) xem người chơi đã cài pack chưa. Xem [OneMC.md](OneMC.md) để lấy url và sha1. Các release `TaiXiu-v*` cũ vẫn tải được cho module bản cũ.
 
 ## Nội dung
 

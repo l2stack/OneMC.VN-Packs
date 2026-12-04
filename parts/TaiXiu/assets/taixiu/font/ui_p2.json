@@ -1,0 +1,733 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/board.png",
+      "ascent": 13,
+      "height": 226,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_0.png",
+      "ascent": -20,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_1.png",
+      "ascent": -20,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_2.png",
+      "ascent": -20,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_3.png",
+      "ascent": -20,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_4.png",
+      "ascent": -18,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_5.png",
+      "ascent": -16,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_6.png",
+      "ascent": -12,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_7.png",
+      "ascent": 1,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_8.png",
+      "ascent": -20,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_9.png",
+      "ascent": -20,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_10.png",
+      "ascent": -20,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_11.png",
+      "ascent": -14,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_12.png",
+      "ascent": -9,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_13.png",
+      "ascent": 11,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_14.png",
+      "ascent": 19,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_a_1.png",
+      "ascent": -35,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_a_2.png",
+      "ascent": -35,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_a_3.png",
+      "ascent": -35,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_a_4.png",
+      "ascent": -35,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_a_5.png",
+      "ascent": -35,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_a_6.png",
+      "ascent": -35,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_b_1.png",
+      "ascent": -53,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_b_2.png",
+      "ascent": -53,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_b_3.png",
+      "ascent": -53,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_b_4.png",
+      "ascent": -53,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_b_5.png",
+      "ascent": -53,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/die_b_6.png",
+      "ascent": -53,
+      "height": 16,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/dim_tai.png",
+      "ascent": -79,
+      "height": 36,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/dim_xiu.png",
+      "ascent": -79,
+      "height": 36,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/press_tai.png",
+      "ascent": -79,
+      "height": 36,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/press_xiu.png",
+      "ascent": -79,
+      "height": 36,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/open_btn.png",
+      "ascent": -79,
+      "height": 36,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/open_btn_press.png",
+      "ascent": -79,
+      "height": 36,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_sel_0.png",
+      "ascent": -126,
+      "height": 22,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_sel_1.png",
+      "ascent": -126,
+      "height": 22,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_sel_2.png",
+      "ascent": -126,
+      "height": 22,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_sel_3.png",
+      "ascent": -126,
+      "height": 22,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_sel_4.png",
+      "ascent": -126,
+      "height": 22,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/glow_tai.png",
+      "ascent": -25,
+      "height": 54,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/glow_xiu.png",
+      "ascent": -25,
+      "height": 54,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/banner.png",
+      "ascent": -115,
+      "height": 13,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_0.png",
+      "ascent": 11,
+      "height": 222,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_1.png",
+      "ascent": 11,
+      "height": 222,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_2.png",
+      "ascent": 11,
+      "height": 222,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_3.png",
+      "ascent": 11,
+      "height": 222,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_0_0.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_0_1.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_0_2.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_0_3.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_1_0.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_1_1.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_1_2.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_1_3.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_2_0.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_2_1.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_2_2.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_2_3.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_3_0.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_3_1.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_3_2.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_3_3.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_4_0.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_4_1.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_4_2.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/chip_glow_4_3.png",
+      "ascent": -124,
+      "height": 26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/lose_flash.png",
+      "ascent": 11,
+      "height": 222,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_big_0.png",
+      "ascent": 311,
+      "height": 640,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_big_1.png",
+      "ascent": 311,
+      "height": 640,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_big_2.png",
+      "ascent": 311,
+      "height": 640,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/coin_rain_big_3.png",
+      "ascent": 311,
+      "height": 640,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_15.png",
+      "ascent": 45,
+      "height": 64,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_16.png",
+      "ascent": 73,
+      "height": 77,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_17.png",
+      "ascent": 103,
+      "height": 107,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_18.png",
+      "ascent": 135,
+      "height": 139,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/bowl_19.png",
+      "ascent": 169,
+      "height": 173,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/rim.png",
+      "ascent": 27,
+      "height": 254,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/brand.png",
+      "ascent": 63,
+      "height": 67,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/plaque_discord.png",
+      "ascent": -51,
+      "height": 46,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/plaque_web.png",
+      "ascent": -103,
+      "height": 46,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "taixiu:ui/rules.png",
+      "ascent": 7,
+      "height": 214,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}

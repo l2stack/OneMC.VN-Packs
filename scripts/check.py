@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_zip  # noqa: E402
+import merge  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_FILE = 5 * 1024 * 1024
@@ -103,6 +104,7 @@ def main():
     packs = sorted(p for p in (ROOT / "packs").iterdir() if p.is_dir())
     if not packs:
         raise SystemExit("không có pack nào trong packs/")
+    errors.extend(merge.check(merge.manifest()))  # packs/<name> phải đúng bằng kết quả gộp parts/
     for root in packs:
         check_mcmeta(root.name, root)
         check_files(root.name, root)

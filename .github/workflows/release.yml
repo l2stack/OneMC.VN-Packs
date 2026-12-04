@@ -1,5 +1,5 @@
 name: Release
-# Đẩy tag dạng <Pack>-v<phiên bản>, ví dụ TaiXiu-v1.0.0 -> tạo GitHub Release kèm <Pack>-pack.zip.
+# Đẩy tag dạng <Pack>-v<phiên bản>, ví dụ OneMC-v1.0.0 -> tạo GitHub Release kèm <Pack>-pack.zip.
 on:
   push:
     tags: ["*-v*"]
@@ -30,11 +30,10 @@ jobs:
           - Tải về: \`${URL}\`
           - sha1: \`${SHA1}\`
 
-          Cấu hình cho module (xem README):
+          Cấu hình cho module RSPAPI (modules/RSPAPI/config.yml, xem docs/OneMC.md):
           \`\`\`yaml
-          resource-pack:
-            url: '${URL}'
-            sha1: '${SHA1}'
+          url: '${URL}'
+          sha1: '${SHA1}'
           \`\`\`
           Xem CHANGELOG.md để biết thay đổi. Giấy phép CC BY-NC 4.0 (cấm thương mại), xem LICENSE và NOTICE.md.
           NOTES

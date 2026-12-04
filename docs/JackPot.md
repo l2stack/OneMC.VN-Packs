@@ -4,16 +4,7 @@ Giao diện, hoạt cảnh và âm thanh cho máy xèng JackPot của OneMC.VN (
 
 ## Cấu hình module
 
-```yaml
-# modules/JackPot/config.yml
-resource-pack:
-  enabled: true
-  required: true   # bắt buộc: từ chối hoặc tải lỗi thì client tự thoát khỏi server
-  url: 'https://github.com/l2stack/OneMC.VN-Packs/releases/download/JackPot-v1.1.0/JackPot-pack.zip'
-  sha1: 'b2343cdccccf4abf5ace4fe2e1ec29a08fd5f73f'
-```
-
-**Pack v1.1.0 chỉ dùng với module JackPot >= 1.1.0** (bản 1.0.0 dùng pack v1.0.0). Sau đó `core reload JackPot`. Đổi `url` hoặc `sha1` tạo id pack mới nên client tự tải lại. Có thể cài **cùng lúc** với pack TaiXiu (mỗi pack có id riêng).
+**Từ bản gộp `OneMC` trở đi, pack JackPot là một phần của pack chung [OneMC](OneMC.md)** (nguồn trong `parts/JackPot/`). Module JackPot không còn tự gửi pack: nó hỏi module **RSPAPI** (`modules/RSPAPI/config.yml`) xem người chơi đã cài pack chưa. Xem [OneMC.md](OneMC.md) để lấy url và sha1. Các release `JackPot-v*` cũ vẫn tải được cho module bản cũ.
 
 ## Nội dung
 

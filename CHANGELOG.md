@@ -2,6 +2,18 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.0.0] — 2026-12-04
+sha1 zip: `263c1811181953a574d3e19b8173a0e25d5e85f9`
+
+Pack chung của server: gộp `TaiXiu` và `JackPot` (nguồn trong `parts/`). Dùng với module **RSPAPI** và TaiXiu/JackPot bản có RSPAPI; module cũ (tự gửi pack riêng) vẫn dùng release `TaiXiu-v1.0.0` / `JackPot-v1.1.0`.
+
+### Thêm
+- `scripts/merge.py` + `merge.json`: gộp các part thành `packs/OneMC`, bắt xung đột; `scripts/test_merge.py`; `check.py` kiểm pack gộp khớp parts.
+- Một pack duy nhất cho toàn server (nội dung = TaiXiu v1.0.0 + JackPot v1.1.0, shader `shine_*` dùng chung).
+
+### Đổi
+- `packs/TaiXiu`, `packs/JackPot` chuyển thành `parts/TaiXiu`, `parts/JackPot`.
+
 ## [JackPot-v1.1.0] — 2026-12-04
 sha1 zip: `b2343cdccccf4abf5ace4fe2e1ec29a08fd5f73f`
 

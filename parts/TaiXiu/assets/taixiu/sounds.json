@@ -1,0 +1,210 @@
+{
+  "bet": {
+    "sounds": [
+      {
+        "name": "taixiu:bet/bet_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:bet/bet_2",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:bet/bet_3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "chip": {
+    "sounds": [
+      {
+        "name": "taixiu:chip/chip_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:chip/chip_2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "deny": {
+    "sounds": [
+      {
+        "name": "taixiu:deny/deny_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:deny/deny_2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "tick": {
+    "sounds": [
+      {
+        "name": "taixiu:tick/tick_1",
+        "volume": 1.0
+      }
+    ]
+  },
+  "tick_last": {
+    "sounds": [
+      {
+        "name": "taixiu:tick_last/tick_last_1",
+        "volume": 1.0
+      }
+    ]
+  },
+  "close": {
+    "sounds": [
+      {
+        "name": "taixiu:close/close_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:close/close_2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "drop": {
+    "sounds": [
+      {
+        "name": "taixiu:drop/drop_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:drop/drop_2",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:drop/drop_3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "shake": {
+    "sounds": [
+      {
+        "name": "taixiu:shake/shake_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:shake/shake_2",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:shake/shake_3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "open": {
+    "sounds": [
+      {
+        "name": "taixiu:open/open_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:open/open_2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "reveal": {
+    "sounds": [
+      {
+        "name": "taixiu:reveal/reveal_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:reveal/reveal_2",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:reveal/reveal_3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "win": {
+    "sounds": [
+      {
+        "name": "taixiu:win/win_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:win/win_2",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:win/win_3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "lose": {
+    "sounds": [
+      {
+        "name": "taixiu:lose/lose_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:lose/lose_2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "triple": {
+    "sounds": [
+      {
+        "name": "taixiu:triple/triple_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:triple/triple_2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "balance": {
+    "sounds": [
+      {
+        "name": "taixiu:balance/balance_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:balance/balance_2",
+        "volume": 1.0
+      }
+    ]
+  },
+  "payout": {
+    "sounds": [
+      {
+        "name": "taixiu:payout/payout_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:payout/payout_2",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:payout/payout_3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "cancel": {
+    "sounds": [
+      {
+        "name": "taixiu:cancel/cancel_1",
+        "volume": 1.0
+      },
+      {
+        "name": "taixiu:cancel/cancel_2",
+        "volume": 1.0
+      }
+    ]
+  }
+}

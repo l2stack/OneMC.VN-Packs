@@ -1,0 +1,1 @@
+All JackPot sounds are synthesised by build_sounds.py (numpy, no samples). Dedicated to the public domain (CC0 1.0).
