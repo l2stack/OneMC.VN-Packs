@@ -2,6 +2,20 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [JackPot-v1.1.0] — 2026-12-04
+sha1 zip: `b2343cdccccf4abf5ace4fe2e1ec29a08fd5f73f`
+
+Cần module JackPot **>= 1.1.0** (bố cục cửa sổ và codepoint đổi; không dùng chung với module 1.0.0).
+
+### Thêm
+- Cần gạt nằm **trong** cửa sổ và bấm được (cùng nút QUAY); hai tab chọn bàn ở trên; biển JACKPOT; khung kết quả.
+- Logo ONEMC.VN phía trên có hiệu ứng ánh kim (dùng lại 9 overlay shader của pack TaiXiu), hai ô Discord/Website bên trái, bảng thưởng và luật chơi bên phải.
+- Cuộn quay mượt hơn: 8 khung rơi (mỗi khung 1 tick, giảm tốc rồi nảy nhẹ) và khung quay mờ chuyển động mạnh hơn.
+- Vẽ lại toàn bộ giao diện: chữ động căn giữa trong khung nền tối, biểu tượng bóng bẩy hơn.
+
+### Sửa
+- Chữ lệch khung / khó đọc trong bản 1.0.0.
+
 ## [JackPot-v1.0.0] — 2026-12-04
 sha1 zip: `58ea69babc52639ae0ff9903faafc2ebf69e68c2`
 

@@ -48,7 +48,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/winglow_0.png",
-      "ascent": 11,
+      "ascent": -87,
       "height": 30,
       "chars": [
         ""
@@ -57,8 +57,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/lever_0.png",
-      "ascent": -49,
-      "height": 84,
+      "ascent": -149,
+      "height": 56,
       "chars": [
         ""
       ]
@@ -66,7 +66,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/jp_banner_0.png",
-      "ascent": -130,
+      "ascent": -146,
       "height": 14,
       "chars": [
         ""
@@ -111,7 +111,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/winglow_1.png",
-      "ascent": 11,
+      "ascent": -87,
       "height": 30,
       "chars": [
         ""
@@ -120,8 +120,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/lever_1.png",
-      "ascent": -49,
-      "height": 84,
+      "ascent": -149,
+      "height": 56,
       "chars": [
         ""
       ]
@@ -129,7 +129,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/jp_banner_1.png",
-      "ascent": -130,
+      "ascent": -146,
       "height": 14,
       "chars": [
         ""
@@ -174,7 +174,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/winglow_2.png",
-      "ascent": 11,
+      "ascent": -87,
       "height": 30,
       "chars": [
         ""
@@ -183,8 +183,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/lever_2.png",
-      "ascent": -49,
-      "height": 84,
+      "ascent": -149,
+      "height": 56,
       "chars": [
         ""
       ]
@@ -192,7 +192,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/jp_banner_2.png",
-      "ascent": -130,
+      "ascent": -146,
       "height": 14,
       "chars": [
         ""
@@ -237,7 +237,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/winglow_3.png",
-      "ascent": 11,
+      "ascent": -87,
       "height": 30,
       "chars": [
         ""
@@ -246,8 +246,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/lever_3.png",
-      "ascent": -49,
-      "height": 84,
+      "ascent": -149,
+      "height": 56,
       "chars": [
         ""
       ]
@@ -255,7 +255,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/jp_banner_3.png",
-      "ascent": -130,
+      "ascent": -146,
       "height": 14,
       "chars": [
         ""
@@ -282,7 +282,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/payline_0.png",
-      "ascent": -82,
+      "ascent": -98,
       "height": 8,
       "chars": [
         ""
@@ -291,7 +291,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/payline_1.png",
-      "ascent": -82,
+      "ascent": -98,
       "height": 8,
       "chars": [
         ""
@@ -300,7 +300,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/payline_2.png",
-      "ascent": -82,
+      "ascent": -98,
       "height": 8,
       "chars": [
         ""
@@ -309,8 +309,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/btn_dim.png",
-      "ascent": -147,
-      "height": 36,
+      "ascent": -164,
+      "height": 42,
       "chars": [
         ""
       ]
@@ -318,8 +318,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/btn_press.png",
-      "ascent": -147,
-      "height": 36,
+      "ascent": -164,
+      "height": 42,
       "chars": [
         ""
       ]
@@ -327,8 +327,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/tab3_on.png",
-      "ascent": -147,
-      "height": 36,
+      "ascent": -8,
+      "height": 16,
       "chars": [
         ""
       ]
@@ -336,8 +336,8 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/tab5_on.png",
-      "ascent": -147,
-      "height": 36,
+      "ascent": -8,
+      "height": 16,
       "chars": [
         ""
       ]
@@ -362,8 +362,44 @@
     },
     {
       "type": "bitmap",
+      "file": "jackpot:ui/brand.png",
+      "ascent": 63,
+      "height": 67,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/plaque_discord.png",
+      "ascent": -51,
+      "height": 46,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/plaque_web.png",
+      "ascent": -103,
+      "height": 46,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/rules.png",
+      "ascent": 7,
+      "height": 214,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "jackpot:ui/land_0_0.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -372,7 +408,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/land_0_1.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -381,7 +417,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/land_0_2.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -390,7 +426,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/land_0_3.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -399,7 +435,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/land_0_4.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -408,7 +444,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/land_0_5.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -417,7 +453,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/land_0_6.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -425,8 +461,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_1_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_0_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -434,8 +470,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_1_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -443,8 +479,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_1_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -452,8 +488,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_1_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -461,8 +497,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_1_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -470,8 +506,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_1_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -479,8 +515,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_1_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -488,8 +524,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_2_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -497,8 +533,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_2_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_1_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -506,8 +542,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_2_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -515,8 +551,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_2_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -524,8 +560,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_2_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -533,8 +569,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_2_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -542,8 +578,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_2_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -551,8 +587,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_3_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -560,8 +596,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_3_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -569,8 +605,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_3_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_2_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -578,8 +614,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_3_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -587,8 +623,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_3_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -596,8 +632,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_3_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -605,8 +641,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_3_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -614,8 +650,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_4_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -623,8 +659,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_4_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -632,8 +668,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_4_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -641,8 +677,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_4_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_3_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -650,8 +686,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_4_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -659,8 +695,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_4_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -668,8 +704,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_4_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -677,8 +713,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_5_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -686,8 +722,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_5_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -695,8 +731,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_5_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -704,8 +740,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_5_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -713,8 +749,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_5_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_4_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -722,8 +758,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_5_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -731,8 +767,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_5_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -740,8 +776,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_6_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -749,8 +785,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_6_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -758,8 +794,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_6_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -767,8 +803,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_6_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -776,8 +812,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_6_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -785,8 +821,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_6_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_5_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -794,8 +830,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_6_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -803,8 +839,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_7_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -812,8 +848,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_7_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -821,8 +857,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_7_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -830,8 +866,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_7_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -839,8 +875,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_7_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -848,8 +884,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_7_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -857,8 +893,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_7_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_6_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -866,8 +902,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_8_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -875,8 +911,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_8_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -884,8 +920,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_8_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -893,8 +929,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_8_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -902,8 +938,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_8_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -911,8 +947,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_8_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -920,8 +956,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_8_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -929,8 +965,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_9_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_7_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -938,8 +974,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_9_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -947,8 +983,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_9_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -956,8 +992,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_9_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -965,8 +1001,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_9_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -974,8 +1010,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_9_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -983,8 +1019,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_9_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -992,8 +1028,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_10_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1001,8 +1037,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_10_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_8_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1010,8 +1046,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_10_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1019,8 +1055,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_10_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1028,8 +1064,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_10_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1037,8 +1073,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_10_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1046,8 +1082,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_10_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_4.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1055,8 +1091,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_11_0.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_5.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1064,8 +1100,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_11_1.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_6.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1073,8 +1109,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_11_2.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_9_7.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1082,8 +1118,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_11_3.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_10_0.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1091,8 +1127,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_11_4.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_10_1.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1100,8 +1136,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_11_5.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_10_2.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1109,8 +1145,8 @@
     },
     {
       "type": "bitmap",
-      "file": "jackpot:ui/land_11_6.png",
-      "ascent": -47,
+      "file": "jackpot:ui/land_10_3.png",
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1118,8 +1154,116 @@
     },
     {
       "type": "bitmap",
+      "file": "jackpot:ui/land_10_4.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_10_5.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_10_6.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_10_7.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_0.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_1.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_2.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_3.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_4.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_5.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_6.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "jackpot:ui/land_11_7.png",
+      "ascent": -63,
+      "height": 78,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "jackpot:ui/spin_0.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1128,7 +1272,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_1.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1137,7 +1281,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_2.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1146,7 +1290,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_3.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1155,7 +1299,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_4.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1164,7 +1308,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_5.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1173,7 +1317,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_6.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1182,7 +1326,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_7.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1191,7 +1335,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_8.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1200,7 +1344,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_9.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1209,7 +1353,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_10.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1218,7 +1362,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_11.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1227,7 +1371,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_12.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1236,7 +1380,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_13.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1245,7 +1389,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_14.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1254,7 +1398,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_15.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1263,7 +1407,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_16.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1272,7 +1416,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_17.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1281,7 +1425,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_18.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1290,7 +1434,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_19.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1299,7 +1443,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_20.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1308,7 +1452,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_21.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1317,7 +1461,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_22.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1326,7 +1470,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_23.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1335,7 +1479,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_24.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1344,7 +1488,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_25.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1353,7 +1497,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_26.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1362,7 +1506,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_27.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1371,7 +1515,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_28.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1380,7 +1524,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_29.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1389,7 +1533,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_30.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1398,7 +1542,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_31.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1407,7 +1551,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_32.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1416,7 +1560,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_33.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1425,7 +1569,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_34.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
@@ -1434,7 +1578,7 @@
     {
       "type": "bitmap",
       "file": "jackpot:ui/spin_35.png",
-      "ascent": -47,
+      "ascent": -63,
       "height": 78,
       "chars": [
         ""
