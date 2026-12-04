@@ -12,6 +12,7 @@ Kho lưu trữ resource pack công khai của máy chủ **onemc.vn** (https://w
 | Pack | Dùng cho | Minecraft | Tài liệu |
 |---|---|---|---|
 | **TaiXiu** | Game Tài Xỉu của OneMC.VN (giao diện bàn chơi, âm thanh, logo ánh kim, bảng luật) | Java 1.20.5 → 26.3 | [docs/TaiXiu.md](docs/TaiXiu.md) |
+| **JackPot** | Máy xèng JackPot bàn 3 và bàn 5 cuộn của OneMC.VN (giao diện, hoạt cảnh cuộn quay, âm thanh) | Java 1.20.5 → 26.3 | [docs/JackPot.md](docs/JackPot.md) |
 
 Bản đóng gói sẵn (`<Pack>-pack.zip`) nằm ở mục **[Releases](../../releases)**, không nằm trong cây git.
 

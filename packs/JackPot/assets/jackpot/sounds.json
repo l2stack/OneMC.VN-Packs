@@ -1,0 +1,98 @@
+{
+  "lever": {
+    "sounds": [
+      {
+        "name": "jackpot:lever",
+        "volume": 1.0
+      }
+    ]
+  },
+  "spin": {
+    "sounds": [
+      {
+        "name": "jackpot:spin",
+        "volume": 1.0
+      }
+    ]
+  },
+  "stop": {
+    "sounds": [
+      {
+        "name": "jackpot:stop",
+        "volume": 1.0
+      }
+    ]
+  },
+  "tension": {
+    "sounds": [
+      {
+        "name": "jackpot:tension",
+        "volume": 1.0
+      }
+    ]
+  },
+  "win_s": {
+    "sounds": [
+      {
+        "name": "jackpot:win_s",
+        "volume": 1.0
+      }
+    ]
+  },
+  "win_m": {
+    "sounds": [
+      {
+        "name": "jackpot:win_m",
+        "volume": 1.0
+      }
+    ]
+  },
+  "win_l": {
+    "sounds": [
+      {
+        "name": "jackpot:win_l",
+        "volume": 1.0
+      }
+    ]
+  },
+  "jackpot": {
+    "sounds": [
+      {
+        "name": "jackpot:jackpot",
+        "volume": 1.0
+      }
+    ]
+  },
+  "lose": {
+    "sounds": [
+      {
+        "name": "jackpot:lose",
+        "volume": 1.0
+      }
+    ]
+  },
+  "deny": {
+    "sounds": [
+      {
+        "name": "jackpot:deny",
+        "volume": 1.0
+      }
+    ]
+  },
+  "click": {
+    "sounds": [
+      {
+        "name": "jackpot:click",
+        "volume": 1.0
+      }
+    ]
+  },
+  "payout": {
+    "sounds": [
+      {
+        "name": "jackpot:payout",
+        "volume": 1.0
+      }
+    ]
+  }
+}

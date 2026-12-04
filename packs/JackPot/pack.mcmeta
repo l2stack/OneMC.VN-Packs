@@ -1,0 +1,15 @@
+{
+  "pack": {
+    "description": "Máy xèng JackPot thuộc máy chủ onemc.vn\nhttps://www.onemc.vn",
+    "pack_format": 32,
+    "supported_formats": {
+      "min_inclusive": 18,
+      "max_inclusive": 97
+    },
+    "min_format": 18,
+    "max_format": [
+      97,
+      1
+    ]
+  }
+}

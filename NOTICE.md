@@ -13,6 +13,15 @@ Copyright © 2026 OneMC.VN. Công trình gốc: **CC BY-NC 4.0** (xem [LICENSE](
 | Hình dạng chữ trong bảng chữ cái pixel (atlas) và nhãn vẽ sẵn | Noto Sans Mono, © 2022 The Noto Project Authors, https://github.com/notofonts | SIL Open Font License 1.1 | `packs/TaiXiu/FONT-LICENSE-Noto-OFL.txt` |
 | Shader chữ trong các overlay `shine_*` | **Dẫn xuất từ shader chữ gốc của Minecraft** (© Mojang Studios / Microsoft). Mỗi file giữ nguyên mã gốc và chỉ chèn thêm các dòng hiệu ứng ánh kim | **Không thuộc CC BY-NC.** Quyền thuộc Mojang/Microsoft; dùng theo [Minecraft Usage Guidelines](https://www.minecraft.net/usage-guidelines) và EULA | `packs/TaiXiu/shine_*/assets/minecraft/shaders/` |
 
+### Pack `JackPot`
+
+| Thành phần | Tác giả / nguồn | Giấy phép | Nằm ở |
+|---|---|---|---|
+| 12 âm thanh máy xèng, tổng hợp hoàn toàn bằng NumPy (không dùng mẫu của ai) | Người đóng góp pack JackPot | CC0 1.0 (tác giả đã tuyên bố) | `packs/JackPot/assets/jackpot/sounds/`, `packs/JackPot/SOUND-LICENSE-JackPot-CC0.txt` |
+| Hình dạng chữ trong bảng chữ cái pixel (atlas) và nhãn vẽ sẵn | Noto Sans Mono, © 2022 The Noto Project Authors, https://github.com/notofonts | SIL Open Font License 1.1 | `packs/JackPot/FONT-LICENSE-Noto-OFL.txt` |
+
+Hình biểu tượng, bảng máy và cần gạt do OneMC.VN vẽ (CC BY-NC 4.0 như phần còn lại của kho).
+
 Giữ nguyên các file giấy phép đi kèm khi phân phối lại pack. Nếu Mojang/Microsoft yêu cầu gỡ các file shader dẫn xuất, chủ kho sẽ gỡ.
 
 ## Thương hiệu
