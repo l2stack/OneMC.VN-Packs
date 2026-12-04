@@ -1,0 +1,9 @@
+# Giữ nguyên byte của file nhị phân và dòng LF của shader/JSON (sha1 của zip phụ thuộc vào đây)
+* text=auto eol=lf
+*.png binary
+*.ogg binary
+*.zip binary
+*.vsh text eol=lf
+*.fsh text eol=lf
+*.json text eol=lf
+*.mcmeta text eol=lf

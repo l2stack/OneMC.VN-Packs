@@ -1,0 +1,31 @@
+name: Báo lỗi pack
+description: Pack hiển thị sai, chữ hỏng, không tải được...
+labels: [bug]
+body:
+  - type: input
+    id: pack
+    attributes:
+      label: Pack và phiên bản
+      placeholder: TaiXiu-v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Phiên bản Minecraft và mod (Sodium, Iris, OptiFine...)
+      placeholder: 26.3, Fabric + Sodium + Iris
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra
+      description: Kèm ảnh chụp màn hình nếu có.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Đoạn lỗi trong latest.log của client
+      description: Tìm các dòng chứa `shader`, `GLSL`, `pipeline`, `pack`. Dán đúng đoạn lỗi, không dán cả file.
+      render: text

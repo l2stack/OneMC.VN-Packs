@@ -1,0 +1,7 @@
+# Sản phẩm đóng gói: zip nằm ở GitHub Releases, không commit vào cây git
+dist/
+*.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

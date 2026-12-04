@@ -1,0 +1,41 @@
+name: Release
+# Đẩy tag dạng <Pack>-v<phiên bản>, ví dụ TaiXiu-v1.0.0 -> tạo GitHub Release kèm <Pack>-pack.zip.
+on:
+  push:
+    tags: ["*-v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm tra
+        run: python3 scripts/check.py
+      - name: Đóng gói và tạo Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PACK="${GITHUB_REF_NAME%%-v*}"
+          python3 scripts/make_zip.py "$PACK" dist | tee dist/SHA1SUM
+          SHA1="$(cut -d' ' -f1 dist/SHA1SUM)"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${PACK}-pack.zip"
+          cat > dist/notes.md <<NOTES
+          Resource pack **${PACK}** (${GITHUB_REF_NAME}).
+
+          - Tải về: \`${URL}\`
+          - sha1: \`${SHA1}\`
+
+          Cấu hình cho module (xem README):
+          \`\`\`yaml
+          resource-pack:
+            url: '${URL}'
+            sha1: '${SHA1}'
+          \`\`\`
+          Xem CHANGELOG.md để biết thay đổi. Giấy phép CC BY-NC 4.0 (cấm thương mại), xem LICENSE và NOTICE.md.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "dist/${PACK}-pack.zip" --title "${PACK} ${GITHUB_REF_NAME#*-}" --notes-file dist/notes.md
