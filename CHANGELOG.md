@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.3.0] — 2026-12-15
+sha1 zip: `71083dcd7812c6d33710c1ee0b0013cd2e61d5ff`
+
+### Thêm
+- TienLen: giao diện sảnh danh sách phòng bằng resource pack (4 dòng phòng theo trạng thái, chấm ghế, chip mức cược, phân trang, nút CHƠI NHANH / TẠO BÀN / LÀM MỚI / ĐÓNG, khung số dư). Cần module TienLen >= 1.1.0.
+
 ## [OneMC-v1.2.1] — 2026-12-15
 sha1 zip: `4be083b306938f3ac8af0fe17f0e43b8aa9026ec`
 

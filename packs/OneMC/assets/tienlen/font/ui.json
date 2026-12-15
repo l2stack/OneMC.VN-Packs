@@ -548,6 +548,402 @@
       "chars": [
         "\ue094"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_board.png",
+      "ascent": 15,
+      "height": 226,
+      "chars": [
+        "\ue300"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_0_open.png",
+      "ascent": -5,
+      "height": 18,
+      "chars": [
+        "\ue310"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_0_full.png",
+      "ascent": -5,
+      "height": 18,
+      "chars": [
+        "\ue311"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_0_playing.png",
+      "ascent": -5,
+      "height": 18,
+      "chars": [
+        "\ue312"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_0_full.png",
+      "ascent": -11,
+      "height": 6,
+      "chars": [
+        "\ue313"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_0_empty.png",
+      "ascent": -11,
+      "height": 6,
+      "chars": [
+        "\ue314"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_1_open.png",
+      "ascent": -23,
+      "height": 18,
+      "chars": [
+        "\ue315"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_1_full.png",
+      "ascent": -23,
+      "height": 18,
+      "chars": [
+        "\ue316"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_1_playing.png",
+      "ascent": -23,
+      "height": 18,
+      "chars": [
+        "\ue317"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_1_full.png",
+      "ascent": -29,
+      "height": 6,
+      "chars": [
+        "\ue318"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_1_empty.png",
+      "ascent": -29,
+      "height": 6,
+      "chars": [
+        "\ue319"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_2_open.png",
+      "ascent": -41,
+      "height": 18,
+      "chars": [
+        "\ue31a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_2_full.png",
+      "ascent": -41,
+      "height": 18,
+      "chars": [
+        "\ue31b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_2_playing.png",
+      "ascent": -41,
+      "height": 18,
+      "chars": [
+        "\ue31c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_2_full.png",
+      "ascent": -47,
+      "height": 6,
+      "chars": [
+        "\ue31d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_2_empty.png",
+      "ascent": -47,
+      "height": 6,
+      "chars": [
+        "\ue31e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_3_open.png",
+      "ascent": -59,
+      "height": 18,
+      "chars": [
+        "\ue31f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_3_full.png",
+      "ascent": -59,
+      "height": 18,
+      "chars": [
+        "\ue320"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_row_3_playing.png",
+      "ascent": -59,
+      "height": 18,
+      "chars": [
+        "\ue321"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_3_full.png",
+      "ascent": -65,
+      "height": 6,
+      "chars": [
+        "\ue322"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_dot_3_empty.png",
+      "ascent": -65,
+      "height": 6,
+      "chars": [
+        "\ue323"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_0.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue330"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_0_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue331"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_1.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue332"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_1_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue333"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_2.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue334"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_2_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue335"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_3.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue336"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_3_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue337"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_4.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue338"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_4_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue339"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_5.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue33a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_chip_5_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue33b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_prev_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue340"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_prev_dim.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue341"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_next_on.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue342"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_next_dim.png",
+      "ascent": -77,
+      "height": 18,
+      "chars": [
+        "\ue343"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_quick_on.png",
+      "ascent": -95,
+      "height": 18,
+      "chars": [
+        "\ue350"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_quick_dim.png",
+      "ascent": -95,
+      "height": 18,
+      "chars": [
+        "\ue351"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_create_on.png",
+      "ascent": -95,
+      "height": 18,
+      "chars": [
+        "\ue352"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_create_dim.png",
+      "ascent": -95,
+      "height": 18,
+      "chars": [
+        "\ue353"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_refresh_on.png",
+      "ascent": -95,
+      "height": 18,
+      "chars": [
+        "\ue354"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_close_on.png",
+      "ascent": -95,
+      "height": 18,
+      "chars": [
+        "\ue355"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lobby_empty.png",
+      "ascent": -20,
+      "height": 42,
+      "chars": [
+        "\ue360"
+      ]
     }
   ]
 }
