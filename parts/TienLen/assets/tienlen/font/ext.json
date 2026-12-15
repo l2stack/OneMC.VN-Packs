@@ -1,0 +1,40 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/brand.png",
+      "ascent": 65,
+      "height": 67,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/plaque_discord.png",
+      "ascent": -49,
+      "height": 46,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/plaque_web.png",
+      "ascent": -101,
+      "height": 46,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/rules.png",
+      "ascent": 9,
+      "height": 214,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}

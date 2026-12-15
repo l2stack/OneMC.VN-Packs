@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.3.1] — 2026-12-15
+sha1 zip: `81650adaa4510c6c61bdd879e5f2f19e3397b956`
+
+### Thêm
+- TienLen: logo ONEMC.VN có shader ánh kim phía trên, ô Discord và Website bên trái, bảng luật Tiến lên (luật chơi, heo và chặt, cách chơi) bên phải, giống TaiXiu/JackPot. Cần module TienLen >= 1.1.0.
+
 ## [OneMC-v1.3.0] — 2026-12-15
 sha1 zip: `71083dcd7812c6d33710c1ee0b0013cd2e61d5ff`
 
