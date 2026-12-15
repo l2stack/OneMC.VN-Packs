@@ -2,6 +2,18 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.2.0] — 2026-12-15
+sha1 zip: `78aa483cef9242edd5f2095df0c781a14c2c360a`
+
+Cần module TienLen **>= 1.0.0** cho phần mới. TaiXiu và JackPot không đổi.
+
+### Thêm
+- Tiến lên miền Nam (part **TienLen**): bàn 2-4 người bằng cửa sổ ảo (font `tienlen:*`). 52 lá bài vẽ riêng có viền, bóng và hình J/Q/K; bài trên tay xòe quạt hai hàng, lá được chọn nhấc lên có viền vàng; bộ bài đánh ra xòe giữa bàn; bài úp của đối thủ chia theo số lá còn lại.
+- Khung sáng nhấp nháy khi tới lượt, thẻ BỎ, banner THẮNG/THUA/TỚI TRẮNG, CHẶT!/HEO, mưa xu và tia lấp lánh, các nút ĐÁNH / BỎ LƯỢT / XẾP / RỜI, font lá bay cho hoạt cảnh chia/đánh bài.
+
+### Biết trước
+- Chưa thử trên client thật (kiểm tĩnh bằng `verify_pack.py`). Hoạt cảnh lá bay mới có font, module chưa dùng. Chữ có dấu nhỏ ở 1x còn hơi khó đọc.
+
 ## [OneMC-v1.1.0] — 2026-12-04
 sha1 zip: `6f91f0616b0f8ed8f67ce7378a68316fb095f9ef`
 

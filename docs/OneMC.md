@@ -1,13 +1,13 @@
 # Pack OneMC (pack chung của server)
 
-MỘT resource pack cho cả server onemc.vn, gộp từ các pack thành phần trong `parts/` (hiện có **TaiXiu** và **JackPot**). Minecraft Java **1.20.5 → 26.3**. Module **RSPAPI** của OneCore gửi pack này, theo dõi ai đã cài, và cho các module khác (TaiXiu, JackPot, ...) móc vào.
+MỘT resource pack cho cả server onemc.vn, gộp từ các pack thành phần trong `parts/` (hiện có **TaiXiu**, **JackPot** và **TienLen**). Minecraft Java **1.20.5 → 26.3**. Module **RSPAPI** của OneCore gửi pack này, theo dõi ai đã cài, và cho các module khác (TaiXiu, JackPot, ...) móc vào.
 
 ## Cấu hình (module RSPAPI)
 
 ```yaml
 # modules/RSPAPI/config.yml
 enabled: true
-url: 'https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v1.1.0/OneMC-pack.zip'
+url: 'https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v1.2.0/OneMC-pack.zip'
 sha1: '6f91f0616b0f8ed8f67ce7378a68316fb095f9ef'
 required: true        # bắt buộc khi một tính năng yêu cầu: từ chối/tải lỗi thì client thoát khỏi server
 send-on-join: false   # true = gửi pack (dạng gợi ý) ngay khi vào server
@@ -32,4 +32,5 @@ Thêm hoặc cập nhật một module: dựng pack của module (công cụ ri�
 
 - [TaiXiu](TaiXiu.md): bàn Tài Xỉu, logo ánh kim, Discord/Website, bảng luật, âm thanh.
 - [JackPot](JackPot.md): máy xèng bàn 3 và bàn 5 cuộn, cuộn quay, âm thanh.
+- [TienLen](TienLen.md): Tiến lên miền Nam 2-4 người, bài xòe quạt, hoạt ảnh lượt.
 - Dùng chung: 9 overlay shader `shine_*`, ẩn nhãn "Inventory" và ô sáng của rương vanilla.

@@ -1,0 +1,553 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/board.png",
+      "ascent": 15,
+      "height": 226,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_0.png",
+      "ascent": -141,
+      "height": 43,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_0_b.png",
+      "ascent": -141,
+      "height": 43,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/pass_0.png",
+      "ascent": -159,
+      "height": 13,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/avatar_0.png",
+      "ascent": -96,
+      "height": 18,
+      "chars": [
+        "\ue080"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_1_seat0.png",
+      "ascent": -99,
+      "height": 11,
+      "chars": [
+        "\ue200"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_2_seat0.png",
+      "ascent": -99,
+      "height": 11,
+      "chars": [
+        "\ue201"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_3_seat0.png",
+      "ascent": -99,
+      "height": 11,
+      "chars": [
+        "\ue202"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_4_seat0.png",
+      "ascent": -99,
+      "height": 11,
+      "chars": [
+        "\ue203"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_5_seat0.png",
+      "ascent": -99,
+      "height": 11,
+      "chars": [
+        "\ue204"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_1.png",
+      "ascent": -31,
+      "height": 56,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_1_b.png",
+      "ascent": -31,
+      "height": 56,
+      "chars": [
+        "\ue016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/pass_1.png",
+      "ascent": -73,
+      "height": 12,
+      "chars": [
+        "\ue021"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/avatar_1.png",
+      "ascent": -33,
+      "height": 18,
+      "chars": [
+        "\ue081"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_1_seat1.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue205"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_2_seat1.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue206"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_3_seat1.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue207"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_4_seat1.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue208"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_5_seat1.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue209"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_2.png",
+      "ascent": -7,
+      "height": 24,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_2_b.png",
+      "ascent": -7,
+      "height": 24,
+      "chars": [
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/pass_2.png",
+      "ascent": -11,
+      "height": 13,
+      "chars": [
+        "\ue022"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/avatar_2.png",
+      "ascent": -9,
+      "height": 18,
+      "chars": [
+        "\ue082"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_1_seat2.png",
+      "ascent": -19,
+      "height": 11,
+      "chars": [
+        "\ue20a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_2_seat2.png",
+      "ascent": -19,
+      "height": 11,
+      "chars": [
+        "\ue20b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_3_seat2.png",
+      "ascent": -19,
+      "height": 11,
+      "chars": [
+        "\ue20c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_4_seat2.png",
+      "ascent": -19,
+      "height": 11,
+      "chars": [
+        "\ue20d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_5_seat2.png",
+      "ascent": -19,
+      "height": 11,
+      "chars": [
+        "\ue20e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_3.png",
+      "ascent": -31,
+      "height": 56,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/turn_glow_3_b.png",
+      "ascent": -31,
+      "height": 56,
+      "chars": [
+        "\ue018"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/pass_3.png",
+      "ascent": -73,
+      "height": 12,
+      "chars": [
+        "\ue023"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/avatar_3.png",
+      "ascent": -33,
+      "height": 18,
+      "chars": [
+        "\ue083"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_1_seat3.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue20f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_2_seat3.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue210"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_3_seat3.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue211"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_4_seat3.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue212"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/backs_5_seat3.png",
+      "ascent": -52,
+      "height": 11,
+      "chars": [
+        "\ue213"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/btn_play_on.png",
+      "ascent": -185,
+      "height": 18,
+      "chars": [
+        "\ue030"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/btn_play_dim.png",
+      "ascent": -185,
+      "height": 18,
+      "chars": [
+        "\ue031"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/btn_pass_on.png",
+      "ascent": -185,
+      "height": 18,
+      "chars": [
+        "\ue032"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/btn_pass_dim.png",
+      "ascent": -185,
+      "height": 18,
+      "chars": [
+        "\ue033"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/btn_sort.png",
+      "ascent": -185,
+      "height": 18,
+      "chars": [
+        "\ue034"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/btn_leave.png",
+      "ascent": -185,
+      "height": 18,
+      "chars": [
+        "\ue035"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/btn_press.png",
+      "ascent": -185,
+      "height": 18,
+      "chars": [
+        "\ue036"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/banner_win.png",
+      "ascent": -45,
+      "height": 40,
+      "chars": [
+        "\ue040"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/banner_lose.png",
+      "ascent": -45,
+      "height": 40,
+      "chars": [
+        "\ue041"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/banner_white.png",
+      "ascent": -45,
+      "height": 40,
+      "chars": [
+        "\ue042"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/tag_chop.png",
+      "ascent": -32,
+      "height": 24,
+      "chars": [
+        "\ue043"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/tag_heo.png",
+      "ascent": -74,
+      "height": 10,
+      "chars": [
+        "\ue044"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/wait_plate.png",
+      "ascent": -51,
+      "height": 36,
+      "chars": [
+        "\ue050"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/dim_hand.png",
+      "ascent": -141,
+      "height": 43,
+      "chars": [
+        "\ue060"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/coin_rain_0.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue070"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/coin_rain_1.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue071"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/coin_rain_2.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue072"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/coin_rain_3.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue073"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/lose_flash.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue074"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/sparkle_0.png",
+      "ascent": -38,
+      "height": 52,
+      "chars": [
+        "\ue090"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/sparkle_1.png",
+      "ascent": -38,
+      "height": 52,
+      "chars": [
+        "\ue091"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/sparkle_2.png",
+      "ascent": -38,
+      "height": 52,
+      "chars": [
+        "\ue092"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/sparkle_3.png",
+      "ascent": -38,
+      "height": 52,
+      "chars": [
+        "\ue093"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ui/shadow_blob.png",
+      "ascent": -71,
+      "height": 6,
+      "chars": [
+        "\ue094"
+      ]
+    }
+  ]
+}
