@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.2.1] — 2026-12-15
+sha1 zip: `4be083b306938f3ac8af0fe17f0e43b8aa9026ec`
+
+### Sửa
+- TienLen: bàn chơi không hiển thị (board, banner, khung sáng, mưa xu, lấp lánh) và chữ lệch sang trái: Minecraft không dựng được glyph lớn hơn 256 px nên 17 layer lớn được thu về 1x.
+
 ## [OneMC-v1.2.0] — 2026-12-15
 sha1 zip: `78aa483cef9242edd5f2095df0c781a14c2c360a`
 
