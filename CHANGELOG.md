@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.4.1] — 2026-12-15
+sha1 zip: `03277234203fff742081fe60aca86228800cd7e9`
+
+### Sửa
+- TienLen: bộ bài giữa bàn xoè quạt đối xứng quanh tâm theo số lá (trước đây xoay theo vị trí lá nên nghiêng lệch một phía). Cần module TienLen >= 1.2.1.
+
 ## [OneMC-v1.4.0] — 2026-12-15
 sha1 zip: `5a577ab5cc8c9148e18996b62faf2156e68a9aa7`
 

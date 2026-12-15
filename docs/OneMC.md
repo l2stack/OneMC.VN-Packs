@@ -7,8 +7,8 @@ MỘT resource pack cho cả server onemc.vn, gộp từ các pack thành phần
 ```yaml
 # modules/RSPAPI/config.yml
 enabled: true
-url: 'https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v1.4.0/OneMC-pack.zip'
-sha1: '5a577ab5cc8c9148e18996b62faf2156e68a9aa7'
+url: 'https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v1.4.1/OneMC-pack.zip'
+sha1: '03277234203fff742081fe60aca86228800cd7e9'
 required: true        # bắt buộc khi một tính năng yêu cầu: từ chối/tải lỗi thì client thoát khỏi server
 send-on-join: false   # true = gửi pack (dạng gợi ý) ngay khi vào server
 ```
