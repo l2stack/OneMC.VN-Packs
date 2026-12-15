@@ -2,6 +2,15 @@
   "providers": [
     {
       "type": "bitmap",
+      "file": "tienlen:ext/rim.png",
+      "ascent": 29,
+      "height": 254,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "tienlen:ext/brand.png",
       "ascent": 65,
       "height": 67,

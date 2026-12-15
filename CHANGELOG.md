@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.3.2] — 2026-12-15
+sha1 zip: `bd274ea433d51468f5720fd33bfa2997af232794`
+
+### Sửa
+- TienLen: thêm viền vàng bo góc quanh cửa sổ (che rìa vuông và phần dư của board); dòng phòng trong sảnh thụt vào, không còn chạm viền khung; đổi dòng chữ vẽ cứng ở khung dưới của sảnh thành "Cần đủ tiền ký quỹ".
+
 ## [OneMC-v1.3.1] — 2026-12-15
 sha1 zip: `81650adaa4510c6c61bdd879e5f2f19e3397b956`
 
