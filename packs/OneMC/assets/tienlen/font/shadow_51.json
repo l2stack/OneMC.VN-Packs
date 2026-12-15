@@ -3,7 +3,7 @@
     {
       "type": "bitmap",
       "file": "tienlen:ui/shadow_blob.png",
-      "ascent": -54,
+      "ascent": -70,
       "height": 6,
       "chars": [
         "\ue094"

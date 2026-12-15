@@ -3,8 +3,8 @@
     {
       "type": "bitmap",
       "file": "tienlen:font/hand_10_up.png",
-      "ascent": -138,
-      "height": 23,
+      "ascent": -107,
+      "height": 36,
       "chars": [
         "\ue100\ue101\ue102\ue103",
         "\ue104\ue105\ue106\ue107",

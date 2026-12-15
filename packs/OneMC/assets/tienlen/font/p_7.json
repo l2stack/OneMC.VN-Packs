@@ -3,8 +3,8 @@
     {
       "type": "bitmap",
       "file": "tienlen:font/centre_12.png",
-      "ascent": -52,
-      "height": 21,
+      "ascent": -48,
+      "height": 30,
       "chars": [
         "\ue100\ue101\ue102\ue103",
         "\ue104\ue105\ue106\ue107",

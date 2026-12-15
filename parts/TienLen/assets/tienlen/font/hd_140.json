@@ -1,0 +1,76 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_1.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_2.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_3.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_4.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_5.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_6.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_7.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "tienlen:ext/px_8.png",
+      "ascent": -127,
+      "height": 2,
+      "chars": [
+        "\ue9f7"
+      ]
+    }
+  ]
+}

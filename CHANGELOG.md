@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.4.0] — 2026-12-15
+sha1 zip: `5a577ab5cc8c9148e18996b62faf2156e68a9aa7`
+
+### Thêm
+- TienLen: lá bài to hơn nhiều (tay bài 28x36, bài giữa bàn 22x30), hạng và chất ở góc trên-trái đọc rõ khi các lá chồng nhau, tay bài chiếm vùng lớn hơn và vùng bấm mới (`hand.hit`).
+- Đầu người chơi có skin vẽ trên khung avatar (font `tienlen:hd_*`, tô màu theo ảnh skin; cần module TienLen >= 1.2.0).
+### Sửa
+- Nút và dòng phòng căn đúng lưới ô rương (có kiểm tra tự động).
+
 ## [OneMC-v1.3.2] — 2026-12-15
 sha1 zip: `bd274ea433d51468f5720fd33bfa2997af232794`
 

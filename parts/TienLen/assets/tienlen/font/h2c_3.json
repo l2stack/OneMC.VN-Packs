@@ -2,9 +2,9 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "tienlen:font/hand_08.png",
-      "ascent": -162,
-      "height": 23,
+      "file": "tienlen:font/hand_09.png",
+      "ascent": -147,
+      "height": 36,
       "chars": [
         "\ue100\ue101\ue102\ue103",
         "\ue104\ue105\ue106\ue107",
