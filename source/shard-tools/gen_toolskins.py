@@ -307,6 +307,7 @@ def model(tool):
         "texture_size": [64, 64],
         "textures": {"skin": f"minecraft:item/{tool}", "crystal": f"minecraft:item/{tool}_crystal",
                      "particle": "#skin"},
+        # display bị ghi đè bởi bước hiệu chỉnh góc cầm v1.5.1 (xem docs/Tools.md); đừng tin các số này
         "display": {
             "gui": transform([58, 35, 0] if bucket else [12, -19, -34],
                              [0, 0, 0], 0.78 if bucket else 0.59),

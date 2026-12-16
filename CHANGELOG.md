@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.5.1] — 2026-12-16
+sha1 zip: `1587128e584fd0796e03833222b1777b502f62bb`
+
+### Sửa
+- Sửa góc cầm (display) của skin shard: góc nhìn thứ nhất/thứ ba, cả hai tay
+
 ## [OneMC-v1.5.0] — 2026-12-16
 sha1 zip: `5ded984b400d026349fe27cacf948fa91ae49ada`
 

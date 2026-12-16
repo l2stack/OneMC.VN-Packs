@@ -16,3 +16,6 @@ still shows the vanilla item.
 - Crystals use an animated 8-frame strip (`*_crystal.png` + `.mcmeta`). Fragments sit at their rest pose.
 - The fragment bob/spin shader is NOT shipped: `source/shard-tools/shader-UNTESTED/` was never run in a client and patches `core/item`.
 - Source and generator: `source/shard-tools/` (`python3 gen_toolskins.py`, Pillow only). Crystal colour is `&5` purple.
+
+## Held transforms (v1.5.1)
+Tool models are upright, so held Z rotation = vanilla handheld Z - 45 (3rd person +10, 1st person -20; mirrored for left hand), scale ~0.68/0.54, translation solved so the grip lands on the vanilla grip. Buckets use vanilla bucket values. Computed analytically, not verified in a client. `gen_toolskins.py` display values are stale.
