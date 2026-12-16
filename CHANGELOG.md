@@ -2,6 +2,14 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.6.0] — 2026-12-16
+sha1 zip: `559ac4514747b1adf692ad5742928d626aaa34b5`
+
+### Đổi
+- Dựng lại skin tool/xô: màu tím chàm + bạc tím, xô thùng mới, tool dày hơn, GUI to hơn
+- Sửa góc cầm (rìu chặt cây đã lật hướng)
+- Bật shader animation mảnh shard cho client 26.3 (overlay shards_26_3)
+
 ## [OneMC-v1.5.2] — 2026-12-16
 sha1 zip: `ffac551430264a71b64ee64a50e270183ad5cf64`
 

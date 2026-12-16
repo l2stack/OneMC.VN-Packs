@@ -1,0 +1,76 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/bucket"
+    },
+    "entries": [
+      {
+        "threshold": 7305,
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/stackbucket_empty",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16407189
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16426603
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16416899
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 7306,
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/stackbucket_water",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16407189
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16426603
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16416899
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 7307,
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/stackbucket_lava",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16407189
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16426603
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16416899
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

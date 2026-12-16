@@ -38,12 +38,12 @@ layout(location = 6) out vec2 texCoordGlint;
 
 // Biến đổi phần dịch chuyển sang hệ trục của ô túi đồ.
 vec3 guiShardOffset(vec3 offset, bool bucket) {
-    vec3 angles = radians(bucket ? vec3(28.0, 35.0, 0.0) : vec3(12.0, -19.0, -34.0));
+    vec3 angles = radians(bucket ? vec3(30.0, 35.0, 0.0) : vec3(12.0, -19.0, -34.0));
     vec3 s = sin(angles), c = cos(angles);
     offset.xy = mat2(c.z, s.z, -s.z, c.z) * offset.xy;
     offset.xz = mat2(c.y, -s.y, s.y, c.y) * offset.xz;
     offset.yz = mat2(c.x, s.x, -s.x, c.x) * offset.yz;
-    return offset * vec3(1.0, -1.0, 1.0) * (bucket ? 0.78 : 0.59);
+    return offset * vec3(1.0, -1.0, 1.0) * (bucket ? 0.94 : 0.8);
 }
 
 void main() {

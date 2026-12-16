@@ -7,11 +7,11 @@ import random
 from PIL import Image, ImageDraw, ImageFont
 
 PALETTE = {
-    "steel": (62, 72, 88),
-    "edge": (151, 167, 185),
-    "gold": (213, 161, 69),
-    "grip": (39, 42, 55),
-    "dark": (28, 34, 46),
+    "steel": (58, 42, 96),
+    "edge": (186, 168, 236),
+    "gold": (214, 200, 244),
+    "grip": (30, 22, 50),
+    "dark": (22, 15, 40),
     "root": (35, 12, 49),
     "deep": (91, 24, 127),
     "shard": (170, 0, 170),
@@ -130,6 +130,48 @@ def uv(name):
     return [u, v, u + 4, v + 4]
 
 
+def _turn(v, r):  # rotationXYZ của Minecraft: Rz, rồi Ry, rồi Rx
+    x, y, z = v
+    a = math.radians(r[2]); x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+    a = math.radians(r[1]); x, z = x * math.cos(a) + z * math.sin(a), -x * math.sin(a) + z * math.cos(a)
+    a = math.radians(r[0]); y, z = y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)
+    return x, y, z
+
+
+def held_display(elements, bucket, flip):
+    """Góc cầm: model dựng đứng nên Z = Z handheld vanilla - 45; điểm cầm trùng điểm cầm vanilla."""
+    lo = [min(e["from"][i] for e in elements) for i in range(3)]
+    hi = [max(e["to"][i] for e in elements) for i in range(3)]
+    xc, zc = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
+    vanilla = {  # tay, (xoay, scale, dịch) của item/handheld (xô: item/generated)
+        "thirdperson_righthand": ([0, 0 if bucket else -90, 0 if bucket else 55], .55 if bucket else .85, [0, 3 if bucket else 4, 1 if bucket else .5]),
+        "thirdperson_lefthand": ([0, 0 if bucket else 90, 0 if bucket else -55], .55 if bucket else .85, [0, 3 if bucket else 4, 1 if bucket else .5]),
+        "firstperson_righthand": ([0, -90, 25], .68, [1.13, 3.2, 1.13]),
+        "firstperson_lefthand": ([0, 90, -25], .68, [1.13, 3.2, 1.13]),
+    }
+    def at(p, r, k, t):
+        q = _turn((p[0] - 8, p[1] - 8, p[2] - 8), r)
+        return [t[i] + k * q[i] for i in range(3)]
+    out = {}
+    for name, (vr, vs, vt) in vanilla.items():
+        if bucket:
+            r, k = list(vr), vs * 0.9
+            p, goal = (xc, (lo[1] + hi[1]) / 2, zc), at((8, 8, 8), vr, vs, vt)
+        else:
+            r = [0, vr[1], vr[2] - 45 * (1 if vr[2] > 0 else -1)]
+            if flip:  # đầu rìu nằm ở +x: lật 180° quanh Y để hướng ra trước
+                r[1] = -r[1]
+            k = vs * .8
+            p, goal = (xc, lo[1] + 8, zc), at((5, 5, 8.5), vr, vs, vt)
+        t = [g - c for g, c in zip(goal, at(p, r, k, [0, 0, 0]))]
+        out[name] = {"rotation": r, "translation": [round(v, 2) for v in t], "scale": [round(k, 3)] * 3}
+    out["gui"] = {"rotation": [30, 35, 0] if bucket else [12, -19, -34], "translation": [0, 0, 0],
+                  "scale": [0.94 if bucket else 0.8] * 3}
+    out["fixed"] = {"rotation": [0, 0, 0] if bucket else [0, 0, -30], "translation": [0, 0, 0], "scale": [.63] * 3}
+    out["ground"] = {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [.34] * 3}
+    return out
+
+
 def model(tool):
     elements = []
     bucket = tool in BUCKET_CONTENTS
@@ -244,50 +286,35 @@ def model(tool):
             gem(x, y, z, .52)
 
     else:
-        # Mỗi vòng gồm bốn mặt thẳng và bốn góc vát.
-        def ring(low, high, radius, thickness, material):
-            flat = radius * (math.sqrt(2) - 1)
-            for side in (-1, 1):
-                face = 8 + side * (radius - thickness / 2)
-                a, b = face - thickness / 2, face + thickness / 2
-                box([8-flat, low, a], [8+flat, high, b], material)
-                box([a, low, 8-flat], [b, high, 8+flat], material)
-                for other in (-1, 1):
-                    center = (radius + flat) / 2 - thickness / (2 * math.sqrt(2))
-                    x, z = 8 + side * center, 8 + other * center
-                    box([x-flat, low, z-thickness/2], [x+flat, high, z+thickness/2],
-                        material, tilt=([x, low, z], "y", side * other * 45))
-
-        box([4.56, 0, 4.56], [11.44, 1.04, 11.44], "dark",
-            tilt=([8, 0, 8], "y", 45))
-        box([3.3, 0, 5.8], [12.7, 1.05, 10.2], "dark")
-        box([5.8, 0, 3.3], [10.2, 1.05, 12.7], "dark")
-        for low, high, radius, thickness, material in (
-            (0, .85, 5, .94, "gold"), (.85, 3.2, 5.15, .79, "steel"),
-            (3.2, 6.3, 5.62, .81, "steel"), (6.3, 10.3, 6.17, .93, "steel"),
-            (10.3, 11.05, 6.42, 1.04, "gold"),
-        ):
-            ring(low, high, radius, thickness, material)
+        # Thùng vuông thon: đáy, thân hai tầng, miệng rỗng bằng bốn thanh, quai hai trụ + thanh ngang.
+        box([4.6, 0, 4.6], [11.4, 1.2, 11.4], "gold")
+        box([3.6, 1.2, 3.6], [12.4, 5.4, 12.4], "steel")
+        box([3.2, 5.4, 3.2], [12.8, 9.6, 12.8], "steel", up="dark")
+        for low, high, material in ((5.1, 5.9, "gold"), (9.0, 9.9, "gold")):
+            box([3.0, low, 3.0], [13.0, high, 13.0], material, up="dark")
+        for a_, b_ in (((3.0, 3.0), (13.0, 4.1)), ((3.0, 11.9), (13.0, 13.0)),
+                       ((3.0, 4.1), (4.1, 11.9)), ((11.9, 4.1), (13.0, 11.9))):
+            box([a_[0], 9.9, a_[1]], [b_[0], 12.2, b_[1]], "steel")
+            box([a_[0] - .1, 11.5, a_[1] - .1], [b_[0] + .1, 12.2, b_[1] + .1], "gold")
         fluid = BUCKET_CONTENTS[tool]
         if fluid:
-            box([2.52, 9.55, 2.52], [13.48, 9.8, 13.48], fluid, sides=("up",))
+            box([4.1, 10.3, 4.1], [11.9, 10.55, 11.9], fluid, sides=("up",))
         else:
-            for x, y, z, size in ((6.8, 1.48, 7.55, .86), (8.45, 1.58, 8.9, 1.06),
-                                  (9.25, 1.39, 6.9, .68)):
+            for x, y, z, size in ((6.6, 10.4, 7.4, .9), (9.2, 10.5, 9.0, 1.1), (8.6, 10.35, 6.3, .7)):
                 gem(x, y, z, size, axis="y", angle=22.5)
-        for x, y, z in ((8.15, 11.03, 2.35), (2.32, 10.95, 8.95), (8.1, 17.92, 8)):
-            gem(x, y, z, .85)
+        gem(8, 6.2, 3.1, 2.0)  # tinh thể làm nhãn mặt trước
         for side in (-1, 1):
-            x = 8 + side * 6.18
-            box([x-.43, 8.9, 7.2], [x+.43, 10.4, 8.8], "gold")
-            box([x-.25, 9.55, 7.75], [x+.25, 13.12, 8.25], "edge")
-            x = 8 + side * 4.55
-            box([x-.25, 12.2, 7.75], [x+.25, 17.1, 8.25], "edge",
-                tilt=([x, 14.65, 8], "z", side * 45))
-            x = 8 + side * 2.14
-            box([x-.25, 15.46, 7.75], [x+.25, 18.05, 8.25], "edge",
-                tilt=([x, 16.75, 8], "z", side * 45))
-        box([6.65, 17.43, 7.75], [9.35, 17.93, 8.25], "edge")
+            x = 8 + side * 5.0
+            box([x - .5, 10.4, 7.3], [x + .5, 12.6, 8.7], "gold")
+            box([x - .3, 12.6, 7.6], [x + .3, 15.0, 8.4], "edge")
+        box([3.0, 15.0, 7.6], [13.0, 15.7, 8.4], "edge")
+
+    if not bucket:
+        for e in elements:
+            for k in ("from", "to"):
+                e[k][2] = round(8 + (e[k][2] - 8) * 1.5, 3)
+            if "rotation" in e:
+                e["rotation"]["origin"][2] = round(8 + (e["rotation"]["origin"][2] - 8) * 1.5, 3)
 
     # Các khối rời nằm cuối danh sách và là các mặt duy nhất có tintindex.
     fragments = {
@@ -295,28 +322,16 @@ def model(tool):
         "chopaxe": ((5.4, 18.25, 8.9, .72, 45), (11.4, 20.25, 7, .78, -45), (14.9, 22.2, 8.4, .65, 22.5)),
         "sellaxe": ((2.4, 21.6, 8.6, .72, 45), (13.6, 21.6, 7.4, .72, -45), (8, 19.35, 8.8, .8, 22.5)),
         "nukeshovel": ((3.82, 18.4, 8.7, .58, 45), (12.18, 19.3, 7.6, .58, -45), (8.5, 23.42, 8.6, .62, 22.5)),
-        "stackbucket": ((4.35, 12.6, 10.4, .73, 45), (8.55, 13.15, 6.1, .7, -45), (11.9, 12.22, 9.1, .69, 22.5)),
+        "stackbucket": ((3.2, 15.2, 10.6, .8, 45), (12.8, 15.6, 5.4, .75, -45), (8, 18.0, 8.4, .8, 22.5)),
     }["stackbucket" if bucket else tool]
     for index, (x, y, z, size, angle) in enumerate(fragments):
         gem(x, y, z, size, angle=angle, fragment=index)
-
-    def transform(rotation, translation, scale):
-        return {"rotation": rotation, "translation": translation, "scale": [scale] * 3}
 
     return {
         "texture_size": [64, 64],
         "textures": {"skin": f"minecraft:item/{tool}", "crystal": f"minecraft:item/{tool}_crystal",
                      "particle": "#skin"},
-        # display bị ghi đè bởi bước hiệu chỉnh góc cầm v1.5.1 (xem docs/Tools.md); đừng tin các số này
-        "display": {
-            "gui": transform([58, 35, 0] if bucket else [12, -19, -34],
-                             [0, 0, 0], 0.78 if bucket else 0.59),
-            "fixed": transform([0, 0, 0] if bucket else [0, 0, -30], [0, 0, 0], 0.63),
-            "thirdperson_righthand": transform([0, -90, 0] if bucket else [0, -90, 52],
-                                               [0, 2, 0], 0.55),
-            "firstperson_righthand": transform([0, -28, 12], [1, 2, 0], 0.58),
-            "ground": transform([0, 0, 0], [0, 3, 0], 0.34),
-        },
+        "display": held_display(elements, bucket, tool == "chopaxe"),
         "elements": elements,
     }
 
@@ -375,8 +390,12 @@ def fragment_offset(element, phase):
 
 
 def render(data, textures, size, angles, padding, shaded=True, phase=None, extent=None,
-           include_fragments=True):
-    rotate = rotation(angles)
+           include_fragments=True, yaw=0):
+    pose = rotation(angles)
+    turn = rotation((0, yaw, 0))
+
+    def rotate(point):
+        return turn(pose(point))
     polygons = []
     for element in data["elements"]:
         bounds = element["from"], element["to"]
@@ -471,8 +490,8 @@ def preview(tool, data, texture, name, accent):
     draw.rectangle((19, 22, 26, 43), fill=accent)
     draw.text((37, 20), name, font=font(24), fill="#f3f0eb")
     draw.text((492, 33), "OneMC.VN", anchor="rm", font=font(13), fill="#b9bdc8")
-    front = (64, -36, 0) if tool in BUCKET_CONTENTS else (23, 30, 0)
-    side = (32, 77, 0) if tool in BUCKET_CONTENTS else (9, 77, 0)
+    front = (25, 30, 0) if tool in BUCKET_CONTENTS else (23, 30, 0)
+    side = (20, 80, 0) if tool in BUCKET_CONTENTS else (9, 77, 0)
     if tool == "nukeshovel":
         front = (13, 27, 0)
         side = (7, 85, 0)
@@ -493,7 +512,7 @@ def preview(tool, data, texture, name, accent):
 
 
 def flat_icon(data, texture, bucket, size):
-    angles = (56, 22, 0) if bucket else (12, -18, -34)
+    angles = (30, 35, 0) if bucket else (12, -19, -34)
     # Dùng một hướng cố định và bỏ chiếu sáng để giữ hình 2D ở kích thước ô đồ.
     return render(data, texture, (128, 128), angles, 5, include_fragments=False).resize(
         (size, size), Image.Resampling.BOX)
@@ -564,6 +583,29 @@ def animated_preview(tool, data, body, crystals, path):
         assert gif.n_frames == 24 and gif.info["loop"] == 0
 
 
+def held_sheet(textures_by_tool, models):
+    """Ước lượng góc cầm: xoay theo display rồi nhìn từ trước và từ bên (không phải ảnh client thật)."""
+    cols = (("3P tay phải · trước", "thirdperson_righthand", 0), ("3P tay phải · bên", "thirdperson_righthand", 90),
+            ("1P tay phải · trước", "firstperson_righthand", 0), ("1P tay phải · bên", "firstperson_righthand", 90),
+            ("1P tay trái · bên", "firstperson_lefthand", 90))
+    cell = 170
+    sheet = Image.new("RGB", (cell * len(cols) + 150, 60 + cell * len(models)), "#17191d")
+    draw = ImageDraw.Draw(sheet)
+    for c, (label, _, _) in enumerate(cols):
+        draw.text((150 + c * cell + cell // 2, 30), label, anchor="mm", font=font(13), fill="#dcdee5")
+    for r, (tool, data) in enumerate(models.items()):
+        y = 60 + r * cell
+        draw.text((8, y + cell // 2), tool, anchor="lm", font=font(13), fill="#acb0bc")
+        for c, (_, key, yaw) in enumerate(cols):
+            d = data["display"][key]
+            half = 9 / d["scale"][0]
+            art = render(data, textures_by_tool[tool], (cell - 6, cell - 6), d["rotation"], 2,
+                         extent=(-half, -half, half, half), yaw=yaw)
+            sheet.paste(Image.new("RGB", art.size, "#292c33"), (150 + c * cell + 3, y + 3))
+            sheet.paste(art, (150 + c * cell + 3, y + 3), art)
+    sheet.save(ROOT / "preview" / "held.png")
+
+
 def main():
     previews = ROOT / "preview"
     previews.mkdir(exist_ok=True)
@@ -575,6 +617,7 @@ def main():
     draw.text((24, 16), "OneMC.VN", font=font(31), fill="#f5f2ed")
     draw.text((24, 59), "Dụng cụ tinh thể", font=font(16), fill="#b9bdc8")
     body = atlas()
+    held_models, held_textures = {}, {}
     for i, (tool, name) in enumerate(TOOLS.items()):
         crystals = [crystal_atlas(frame, BUCKET_CONTENTS.get(tool)) for frame in range(8)]
         assert all(frame.size == (64, 64) for frame in crystals)
@@ -610,8 +653,10 @@ def main():
             contact.paste(icon, (slot_x + 23 - size // 2, slot_y + 21 - size // 2), icon)
             draw.text((slot_x + 47, slot_y + 21), f"{size} × {size} px",
                       anchor="lm", font=font(12), fill="#e4e5e9")
+        held_models[tool], held_textures[tool] = data, textures
         print(f"{tool}: {len(data['elements'])} elements, 24 GIF frames")
     contact.save(previews / "contact_sheet.png")
+    held_sheet(held_textures, held_models)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,34 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_shovel"
+    },
+    "entries": [
+      {
+        "threshold": 7304,
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/nukeshovel",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16342918
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16359805
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16352389
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
