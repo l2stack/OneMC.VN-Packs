@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.6.1] — 2026-12-16
+sha1 zip: `7300366420f4c93a21aa3f5cec168dfc5b5af396`
+
+### Sửa
+- Xô: góc cầm miệng xô hướng lên trên
+
 ## [OneMC-v1.6.0] — 2026-12-16
 sha1 zip: `559ac4514747b1adf692ad5742928d626aaa34b5`
 

@@ -153,6 +153,12 @@ def held_display(elements, bucket, flip):
         q = _turn((p[0] - 8, p[1] - 8, p[2] - 8), r)
         return [t[i] + k * q[i] for i in range(3)]
     out = {}
+    if bucket:  # miệng hướng lên: dùng pose khối của vanilla (xoay X 75° bù lớp xoay -90° của tay)
+        for name, rt in (("thirdperson_righthand", [75, 45, 0]), ("thirdperson_lefthand", [75, 45, 0]),
+                         ("firstperson_righthand", [0, 45, 0]), ("firstperson_lefthand", [0, 45, 0])):
+            out[name] = {"rotation": rt, "translation": [0, 2.5, 0] if name[0] == "t" else [0, 1.5, 0],
+                         "scale": [.5] * 3}
+        vanilla = {}
     for name, (vr, vs, vt) in vanilla.items():
         if bucket:
             r, k = list(vr), vs * 0.9
