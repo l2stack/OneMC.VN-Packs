@@ -2,6 +2,13 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.9.0] — 2026-12-16
+sha1 zip: `2dc045cd21a165eff2999451f6fc16598eccfce4`
+
+### Đổi
+- Xẻng nuke dựng lại thành xẻng thật (lưỡi khiên, tay cầm chữ D)
+- Cúp: lát xoay theo độ dốc, vòm mịn hơn
+
 ## [OneMC-v1.8.1] — 2026-12-16
 sha1 zip: `5e0034b87f79ee61eaa7b9ff416eb2c97d957220`
 

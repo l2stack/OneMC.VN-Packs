@@ -230,27 +230,31 @@ def model(tool):
 
     if tool == "pickaxe3x3":
         plate(5.85, 13.35, 10.15, 17.7, 1.26, "steel")
-        # Vòm cong mịn: nhiều lát hẹp theo đường cong, dày dần ở giữa, mảnh dần về mũi.
+        # Vòm cong mịn: lát xoay theo độ dốc (làm tròn 22.5°) nên không còn bậc thang.
         reach = 11.4
         def top(x):
-            return 18.0 - 6.6 * (x / reach) ** 1.9
+            return 18.2 - 6.6 * (x / reach) ** 1.9
+        def snap(angle):
+            return max(-45, min(45, round(angle / 22.5) * 22.5))
         for side in (-1, 1):
             x = 1.9
             while x < reach - 1e-6:
-                step = 1.3 - .7 * (x - 1.9) / (reach - 1.9)  # lát to ở trong, nhỏ dần ra ngoài
-                x2 = min(reach, x + max(step, .6))
-                if reach - x2 < .4:
-                    x2 = reach
+                step = 1.3 - .5 * (x - 1.9) / (reach - 1.9)
+                x2 = reach if reach - (x + step) < .5 else x + step
                 mid = (x + x2) / 2
-                high = top(mid)
-                low = high - (3.7 - 2.7 * mid / reach)
-                depth = 1.12 - .75 * mid / reach
-                a, b = sorted((8 + side * x, 8 + side * x2))
-                plate(a, low, b, high, depth, "edge" if mid >= 9.2 else "steel")
-                if mid < 9.2:
-                    plate(a, high - .3, b, high + .02, depth + .025, "gold")
+                slope = (top(x2) - top(x)) / (x2 - x)
+                angle = snap(math.degrees(math.atan(slope)))
+                thick = 4.4 - 3.4 * (mid / reach) ** 1.2
+                depth = 1.15 - .8 * mid / reach
+                cx, cy = 8 + side * mid, top(mid) - thick / 2
+                tilt = (side * angle) if side * angle else 0
+                width = (x2 - x) / max(math.cos(math.radians(angle)), .7) + .12
+                for lo_, hi_, mat in ((-thick / 2, thick / 2 - .34, "edge" if mid >= 9 else "steel"),
+                                      (thick / 2 - .34, thick / 2, "gold")):
+                    box([cx - width / 2, cy + lo_, 8 - depth], [cx + width / 2, cy + hi_, 8 + depth], mat,
+                        tilt=([cx, cy, 8], "z", tilt) if tilt else None)
                 x = x2
-            gem(8 + side * 10.6, top(10.6) - 1.0, 8, .88, angle=side * 45)
+            gem(8 + side * 10.4, top(10.4) - .9, 8, .88, angle=side * 45)
         plate(6.82, 14.1, 9.18, 16.47, 1.42, "gold")
         for z in (6.54, 9.46):
             gem(8, 15.29, z, 1.13)
@@ -291,22 +295,30 @@ def model(tool):
         for z in (6.92, 9.08):
             gem(8, 13.67, z, .57)
 
-        # Lưỡi dài, lõm: mỗi hàng chia 5 cột, cột giữa lùi sâu nhất (mặt lõm quay về +z).
-        rows = [(14, 14.8, 1.45), (14.8, 15.65, 2.52), (15.65, 16.65, 2.80), (16.65, 18.45, 3.0),
-                (18.45, 19.65, 2.65), (19.65, 20.65, 1.92), (20.65, 21.45, 1.16), (21.45, 22, .45)]
-        for low, high, half_width in rows:
-            low, high = 14 + (low - 14) * 1.2, 14 + (high - 14) * 1.2  # lưỡi dài 1.2x
-            parts = 2 if high - low > 1.8 else 1
-            for p in range(parts):
-                y0, y1 = low + (high - low) * p / parts, low + (high - low) * (p + 1) / parts
-                width = half_width * 2 * 2 * .8 / 5  # bản rộng gấp đôi rồi thu 20%, 5 cột
-                for column in range(-2, 3):
-                    u = column / 2.5
-                    front = 9.55 - .95 * (1 - u * u)
-                    x0 = 8 + column * width - width / 2
-                    box([x0, y0, front - .62], [x0 + width, y1, front], "steel",
-                        south="scoop" if abs(column) < 2 else "edge")
-        box([7.55, 14.2, 7.35], [8.45, 23.2, 8.0], "steel")  # sống lưng phía sau
+        # Lưỡi xẻng thật: cổ hẹp, vai rộng, thuôn nhọn về mũi; lõm nhẹ (5 cột, cột giữa lùi sâu nhất).
+        def half(t):  # nửa bề rộng theo khoảng cách t từ cổ (đơn vị trước khi nở 1.2x)
+            if t < .8:
+                return .9 + 2.8 * t / .8
+            return 3.7 * (1 if t < 2.4 else max(0, 1 - ((t - 2.4) / 4.8) ** 2.2) ** .55)  # vai phẳng rồi bo tròn ra mũi
+        t = 0
+        while t < 7.0:
+            step = .85 if t < 5 else .7
+            y0, y1 = 14 + t, 14 + min(7.0, t + step)
+            width = max(half(t + step / 2), .35) * 2 / 5
+            for column in range(-2, 3):
+                u = column / 2.5
+                front = 9.55 - .95 * (1 - u * u)
+                x0 = 8 + column * width - width / 2
+                box([x0, y0, front - .62], [x0 + width, y1, front], "steel",
+                    south="scoop" if abs(column) < 2 else "edge")
+            t += step
+        plate(5.1, 14.5, 10.9, 15.2, 1.05, "edge")  # vai xẻng để đặt chân
+        # Tay cầm chữ D ở đầu cán.
+        for x0 in (5.4, 9.6):
+            box([x0, -6.6, 7.0], [x0 + 1.0, -3.0, 9.0], "grip")
+        box([5.4, -6.6, 7.0], [10.6, -5.6, 9.0], "grip")
+        box([5.4, -3.6, 7.0], [10.6, -2.6, 9.0], "gold")
+        box([7.55, 14.2, 7.35], [8.45, 21.0, 8.0], "steel")  # sống lưng phía sau
 
     else:
         # Thùng vuông thon: đáy, thân hai tầng, miệng rỗng bằng bốn thanh, quai hai trụ + thanh ngang.
@@ -343,7 +355,7 @@ def model(tool):
 
     # Các khối rời nằm cuối danh sách và là các mặt duy nhất có tintindex.
     centre = {"pickaxe3x3": (8, 17.5), "chopaxe": (11.5, 19), "sellaxe": (8, 19.5),
-              "nukeshovel": (8, 23.5), "stackbucket": (8, 14.5)}["stackbucket" if bucket else tool]
+              "nukeshovel": (8, 22.5), "stackbucket": (8, 14.5)}["stackbucket" if bucket else tool]
     rng = random.Random(tool)
     for index in range(FRAGMENTS):
         angle = math.tau * index / FRAGMENTS + rng.uniform(-.25, .25)
