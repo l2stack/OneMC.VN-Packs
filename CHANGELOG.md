@@ -2,6 +2,13 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.7.1] — 2026-12-16
+sha1 zip: `a185193bee4ac536dae021ca6d73ec1a5cdfe0d3`
+
+### Đổi
+- Cúp cong hơn
+- Xẻng nuke: bỏ phần rìa, bản rộng gấp đôi
+
 ## [OneMC-v1.7.0] — 2026-12-16
 sha1 zip: `b0fba039d80a547bc26ca4415ad7d96db0905cc2`
 

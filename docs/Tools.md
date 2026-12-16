@@ -30,3 +30,5 @@ v1.6.1: bucket held pose uses vanilla block pose (3P [75,45,0], 1P [0,45,0], sca
 
 ## v1.7.0
 Tools are wider (x/y 1.2x) and thinner (z 0.8x); bucket 1.15x. Textures are 256x256 (4x pixel density, model texture_size stays 64) with 16-frame crystal animation (frametime 2). Each item now has 9 small floating fragments (shader tints encode all 9). Held scale tools 0.68x, bucket 0.45x.
+
+v1.7.1: pickaxe head curves down more; nuke shovel blade 2x wider, side rim removed.

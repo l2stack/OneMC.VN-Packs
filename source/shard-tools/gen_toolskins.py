@@ -232,15 +232,15 @@ def model(tool):
         plate(5.85, 13.35, 10.15, 17.7, 1.26, "steel")
         for side in (-1, 1):
             for inner, outer, low, high, depth in (
-                (1.9, 4.9, 14.15, 17.65, 1.12), (4.9, 7.35, 13.25, 17.1, .96),
-                (7.35, 9.2, 11.95, 15.95, .76), (9.2, 10.5, 10.75, 14.25, .55),
-                (10.5, 11.15, 10.3, 12.25, .39),
+                (1.9, 4.9, 14.4, 17.9, 1.12), (4.9, 7.35, 12.9, 17.2, .96),
+                (7.35, 9.2, 11.0, 15.7, .76), (9.2, 10.5, 9.0, 13.2, .55),
+                (10.5, 11.15, 7.2, 10.4, .39),
             ):
                 a, b = sorted((8 + side * inner, 8 + side * outer))
                 plate(a, low, b, high, depth, "edge" if inner >= 9.2 else "steel")
                 if inner < 9.2:
                     plate(a, high - .31, b, high + .02, depth + .025, "gold")
-            gem(8 + side * 10.55, 11.35, 8, .88, angle=side * 45)
+            gem(8 + side * 10.55, 8.9, 8, .88, angle=side * 45)
         plate(6.82, 14.1, 9.18, 16.47, 1.42, "gold")
         for z in (6.54, 9.46):
             gem(8, 15.29, z, 1.13)
@@ -292,19 +292,14 @@ def model(tool):
             (20.65, 21.45, 1.16, 7.66, 9.10, 9.72),
             (21.45, 22, .45, 8.04, 9.72, 9.72),
         ):
+            half_width *= 2  # bản xẻng rộng gấp đôi
             left, right = 8 - half_width, 8 + half_width
             box([left, low, back], [right, high, floor], "steel",
-                south="scoop" if floor < rim else "edge")
-            if floor < rim:
-                box([left, low, floor], [left + .52, high, rim], "edge")
-                box([right - .52, low, floor], [right, high, rim], "edge")
+                south="scoop")  # bỏ phần rìa nhô hai bên
 
         box([7.48, 14.55, 8.50], [8.52, 16.55, 9.28], "steel", south="edge")
         box([7.62, 16.55, 8.50], [8.38, 18.35, 9.12], "steel", south="edge")
         box([7.78, 18.35, 8.50], [8.22, 19.40, 9.00], "steel", south="edge")
-        for x, y, z in ((5.57, 16.1, 9.32), (5.68, 19.05, 9.48),
-                        (10.71, 17.55, 9.38), (9.65, 20.15, 9.62)):
-            gem(x, y, z, .52)
 
     else:
         # Thùng vuông thon: đáy, thân hai tầng, miệng rỗng bằng bốn thanh, quai hai trụ + thanh ngang.
