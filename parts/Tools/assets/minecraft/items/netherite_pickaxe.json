@@ -25,6 +25,30 @@
             {
               "type": "minecraft:constant",
               "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
             }
           ]
         }

@@ -16,15 +16,39 @@
           "tints": [
             {
               "type": "minecraft:constant",
-              "value": 16345991
+              "value": 16371572
             },
             {
               "type": "minecraft:constant",
-              "value": 16358264
+              "value": 16366986
             },
             {
               "type": "minecraft:constant",
-              "value": 16365443
+              "value": 16358518
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16351374
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16347763
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16348302
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16353643
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16361357
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16366446
             }
           ]
         }
@@ -37,15 +61,39 @@
           "tints": [
             {
               "type": "minecraft:constant",
-              "value": 16339845
+              "value": 16362351
             },
             {
               "type": "minecraft:constant",
-              "value": 16362875
+              "value": 16361355
             },
             {
               "type": "minecraft:constant",
-              "value": 16351366
+              "value": 16352877
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16342161
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16338804
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16339597
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16343916
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16352398
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16363125
             }
           ]
         }

@@ -40,7 +40,10 @@ BUCKET_CONTENTS = {
 }
 BODY_TILES = ("steel", "edge", "gold", "grip", "dark", "coin", "scoop")
 CRYSTAL_TILES = ("crystal", "facet", "water", "lava")
-FRAME_TICKS = 3
+FRAME_TICKS = 2
+S = 4  # texel/pixel cũ: atlas 256x256 (ô 64) nhưng model vẫn khai texture_size 64
+FRAMES = 16
+FRAGMENTS = 9
 
 
 def color(rgb, factor):
@@ -52,65 +55,77 @@ def mix(start, end, amount):
 
 
 def atlas():
-    sheet = Image.new("RGBA", (64, 64))
+    n = 16 * S
+    sheet = Image.new("RGBA", (64 * S, 64 * S))
     for index, name in enumerate(BODY_TILES):
         if name == "scoop":
             base = mix(PALETTE["steel"], PALETTE["edge"], 0.31)
         else:
             base = PALETTE["gold" if name == "coin" else name]
         rng = random.Random(index)
-        tile = Image.new("RGBA", (16, 16))
+        coarse = [[rng.uniform(-.06, .06) for _ in range(n // 2)] for _ in range(n // 2)]
+        tile = Image.new("RGBA", (n, n))
         draw = ImageDraw.Draw(tile)
-        for y in range(16):
-            for x in range(16):
-                brightness = 1.14 - y * 0.017 + rng.randrange(-3, 4) * 0.022
-                if name == "grip" and (y + x // 4) % 5 == 0:
+        for y in range(n):
+            for x in range(n):
+                brightness = 1.14 - y / S * 0.017 + coarse[y // 2][x // 2] + rng.uniform(-.035, .035)
+                if name == "grip" and ((y + x // 2) // 2) % 5 == 0:
                     brightness *= 1.45
+                if name in ("steel", "scoop", "dark") and (x * 7 + y * 3) % 61 == 0:
+                    brightness *= 1.35  # hạt sáng li ti
                 tile.putpixel((x, y), (*color(base, brightness), 255))
         if name == "coin":
-            draw.ellipse((1, 1, 14, 14), fill=color(base, 1.30))
-            draw.ellipse((3, 3, 12, 12), fill=color(base, 0.75))
-            draw.line((8, 4, 8, 11), fill=color(base, 1.44))
-            draw.line([(10, 5), (6, 5), (6, 8), (10, 8), (10, 10), (6, 10)],
-                      fill=color(base, 1.44))
+            draw.ellipse((S, S, 14 * S, 14 * S), fill=color(base, 1.30))
+            draw.ellipse((3 * S, 3 * S, 12 * S, 12 * S), fill=color(base, 0.75))
+            w = max(1, S // 2)
+            draw.line((8 * S, 4 * S, 8 * S, 11 * S), fill=color(base, 1.44), width=w)
+            draw.line([(10 * S, 5 * S), (6 * S, 5 * S), (6 * S, 8 * S), (10 * S, 8 * S), (10 * S, 10 * S), (6 * S, 10 * S)],
+                      fill=color(base, 1.44), width=w)
         else:
-            draw.line((0, 0, 15, 0), fill=color(base, 1.35))
-            draw.line((0, 15, 15, 15), fill=color(base, 0.68))
-        sheet.paste(tile, (index % 4 * 16, index // 4 * 16))
+            for _ in range(5):  # vết xước chéo
+                x0, y0 = rng.randrange(n), rng.randrange(n)
+                draw.line((x0, y0, x0 + rng.randrange(3, 9) * S // 2, y0 + rng.randrange(-3, 4)), fill=color(base, 1.28))
+            draw.line((0, 0, n - 1, 0), fill=color(base, 1.38), width=S // 2)
+            draw.line((0, n - 1, n - 1, n - 1), fill=color(base, 0.66), width=S // 2)
+        sheet.paste(tile, (index % 4 * n, index // 4 * n))
     return sheet
 
 
 def crystal_atlas(frame, fluid):
-    sheet = Image.new("RGBA", (64, 64))
+    n = 16 * S
+    sheet = Image.new("RGBA", (64 * S, 64 * S))
     ramp = [PALETTE[name] for name in ("root", "deep", "shard", "tip")]
-    pulse = (1 + math.sin(math.tau * frame / 8)) / 2
+    pulse = (1 + math.sin(math.tau * frame / FRAMES)) / 2
+    rng = random.Random(frame * 31 + 7)
     for index, name in enumerate(CRYSTAL_TILES[:2]):
-        for y in range(16):
-            height = (15 - y) / 15
-            for x in range(16):
-                streak = ((x + y - 2 * frame) % 16) in (0, 1, 2)
-                level = min(3, 3 * height + 0.24 * (pulse + streak) * height)
+        for y in range(n):
+            height = (n - 1 - y) / (n - 1)
+            for x in range(n):
+                streak = ((x + y - 2 * S * frame * 8 // FRAMES * 2) % n) < 3 * S // 2
+                grain = ((x * 13 + y * 7 + frame * 5) % 37) == 0
+                level = min(3, 3 * height + 0.24 * (pulse + streak) * height + (.5 if grain else 0) * height)
                 stop = min(2, int(level))
                 rgb = mix(ramp[stop], ramp[stop + 1], level - stop)
-                rgb = color(rgb, 0.78 if name == "facet" else 1)
-                sheet.putpixel((index * 16 + x, y), (*rgb, 255))
+                rgb = color(rgb, (0.78 if name == "facet" else 1) * (1 + rng.uniform(-.05, .05)))
+                sheet.putpixel((index * n + x, y), (*rgb, 255))
     if fluid:
         draw_fluid(sheet, fluid, frame)
     return sheet
 
 
 def draw_fluid(sheet, fluid, frame):
-    offset = CRYSTAL_TILES.index(fluid) * 16
-    for y in range(16):
-        for x in range(16):
-            if abs(x - 7.5) + abs(y - 7.5) > 11:
+    n = 16 * S
+    offset = CRYSTAL_TILES.index(fluid) * n
+    for y in range(n):
+        for x in range(n):
+            if abs(x - 7.5 * S) + abs(y - 7.5 * S) > 11 * S:
                 continue
             if fluid == "water":
-                ripple = (1 + math.sin(math.tau * (x + 2 * y - 2 * frame) / 16)) / 2
+                ripple = (1 + math.sin(math.tau * (x / S + 2 * y / S - 4 * frame / FRAMES * 4) / 16)) / 2
                 rgb = mix(PALETTE["water"], PALETTE["water_glint"], 0.12 + 0.27 * ripple ** 3)
                 alpha = 225
             else:
-                rgb = mix(PALETTE["lava"], PALETTE["lava_glow"], ((3 * x + 5 * y) % 11) / 13)
+                rgb = mix(PALETTE["lava"], PALETTE["lava_glow"], (((3 * x + 5 * y) // 2 + frame * 3) % 23) / 26)
                 alpha = 255
             sheet.putpixel((offset + x, y), (*rgb, alpha))
     if fluid == "lava":
@@ -120,7 +135,7 @@ def draw_fluid(sheet, fluid, frame):
             ((7, 9), (5, 11), (6, 14)),
             ((11, 9), (11, 6), (13, 4)),
         ):
-            draw.line([(offset + x, y) for x, y in crack], fill=PALETTE["lava_crack"])
+            draw.line([(offset + x * S, y * S) for x, y in crack], fill=PALETTE["lava_crack"], width=S // 2)
 
 
 def uv(name):
@@ -157,7 +172,7 @@ def held_display(elements, bucket, flip):
         for name, rt in (("thirdperson_righthand", [75, 45, 0]), ("thirdperson_lefthand", [75, 45, 0]),
                          ("firstperson_righthand", [0, 45, 0]), ("firstperson_lefthand", [0, 45, 0])):
             out[name] = {"rotation": rt, "translation": [0, 2.5, 0] if name[0] == "t" else [0, 1.5, 0],
-                         "scale": [.5] * 3}
+                         "scale": [.45] * 3}
         vanilla = {}
     for name, (vr, vs, vt) in vanilla.items():
         if bucket:
@@ -167,7 +182,7 @@ def held_display(elements, bucket, flip):
             r = [0, vr[1], vr[2] - 45 * (1 if vr[2] > 0 else -1)]
             if flip:  # đầu rìu nằm ở +x: lật 180° quanh Y để hướng ra trước
                 r[1] = -r[1]
-            k = vs * .8
+            k = vs * .68
             p, goal = (xc, lo[1] + 8, zc), at((5, 5, 8.5), vr, vs, vt)
         t = [g - c for g, c in zip(goal, at(p, r, k, [0, 0, 0]))]
         out[name] = {"rotation": r, "translation": [round(v, 2) for v in t], "scale": [round(k, 3)] * 3}
@@ -315,23 +330,27 @@ def model(tool):
             box([x - .3, 12.6, 7.6], [x + .3, 15.0, 8.4], "edge")
         box([3.0, 15.0, 7.6], [13.0, 15.7, 8.4], "edge")
 
-    if not bucket:
-        for e in elements:
-            for k in ("from", "to"):
-                e[k][2] = round(8 + (e[k][2] - 8) * 1.5, 3)
-            if "rotation" in e:
-                e["rotation"]["origin"][2] = round(8 + (e["rotation"]["origin"][2] - 8) * 1.5, 3)
+    # Bản to hơn theo x/y (1.2) nhưng mỏng hơn theo z (0.8); xô nở đều 1.15.
+    for e in elements:
+        pts = [e["from"], e["to"]] + ([e["rotation"]["origin"]] if "rotation" in e else [])
+        for p in pts:
+            if bucket:
+                p[0], p[1], p[2] = (round(8 + (p[0] - 8) * 1.15, 3), round(p[1] * 1.15, 3), round(8 + (p[2] - 8) * 1.15, 3))
+            else:
+                p[0], p[1], p[2] = (round(8 + (p[0] - 8) * 1.2, 3), round(8 + (p[1] - 8) * 1.2, 3), round(8 + (p[2] - 8) * 0.8, 3))
 
     # Các khối rời nằm cuối danh sách và là các mặt duy nhất có tintindex.
-    fragments = {
-        "pickaxe3x3": ((-2.8, 13.3, 9, .68, 45), (18.8, 13.3, 7, .68, -45), (8, 19.25, 8.8, .8, 22.5)),
-        "chopaxe": ((5.4, 18.25, 8.9, .72, 45), (11.4, 20.25, 7, .78, -45), (14.9, 22.2, 8.4, .65, 22.5)),
-        "sellaxe": ((2.4, 21.6, 8.6, .72, 45), (13.6, 21.6, 7.4, .72, -45), (8, 19.35, 8.8, .8, 22.5)),
-        "nukeshovel": ((3.82, 18.4, 8.7, .58, 45), (12.18, 19.3, 7.6, .58, -45), (8.5, 23.42, 8.6, .62, 22.5)),
-        "stackbucket": ((3.2, 15.2, 10.6, .8, 45), (12.8, 15.6, 5.4, .75, -45), (8, 18.0, 8.4, .8, 22.5)),
-    }["stackbucket" if bucket else tool]
-    for index, (x, y, z, size, angle) in enumerate(fragments):
-        gem(x, y, z, size, angle=angle, fragment=index)
+    centre = {"pickaxe3x3": (8, 17.5), "chopaxe": (11.5, 19), "sellaxe": (8, 19.5),
+              "nukeshovel": (8, 22.5), "stackbucket": (8, 14.5)}["stackbucket" if bucket else tool]
+    rng = random.Random(tool)
+    for index in range(FRAGMENTS):
+        angle = math.tau * index / FRAGMENTS + rng.uniform(-.25, .25)
+        radius = rng.uniform(5.5, 9) if tool == "pickaxe3x3" else rng.uniform(4.5, 7.5)
+        x = centre[0] + radius * math.cos(angle) * (1.3 if tool == "pickaxe3x3" else 1)
+        y = centre[1] + radius * math.sin(angle) * .75
+        z = 8 + (1 if index % 2 else -1) * rng.uniform(1.2, 2.8)
+        gem(round(x, 2), round(y, 2), round(z, 2), round(rng.uniform(.34, .5), 2),
+            angle=rng.choice((45, -45, 22.5)), fragment=index)
 
     return {
         "texture_size": [64, 64],
@@ -443,7 +462,7 @@ def render(data, textures, size, angles, padding, shaded=True, phase=None, exten
         determinant = ax * by - ay * bx
         if determinant <= 1e-8:
             continue
-        u0, v0, u1, v1 = (coordinate * 4 for coordinate in face["uv"])
+        u0, v0, u1, v1 = (coordinate * 4 * S for coordinate in face["uv"])
         palette = [[(*color(texels[u, v][:3], shade), texels[u, v][3])
                     for u in range(int(u0), int(u1))] for v in range(int(v0), int(v1))]
         for y in range(max(0, math.floor(min(p[1] for p in points))),
@@ -525,7 +544,7 @@ def flat_icon(data, texture, bucket, size):
 
 
 def validate(data, texture):
-    assert data["texture_size"] == list(texture.size) == [64, 64]
+    assert data["texture_size"] == [64, 64] and texture.size == (64 * S, 64 * S)
     assert 0 < len(data["elements"]) <= 90
     fragments = []
     for index, element in enumerate(data["elements"]):
@@ -555,7 +574,7 @@ def validate(data, texture):
             tiles = {"#skin": BODY_TILES, "#crystal": CRYSTAL_TILES}[face["texture"]]
             assert face["uv"] in [uv(tile) for tile in tiles]
     count = len(data["elements"])
-    assert len(fragments) == 3
+    assert len(fragments) == FRAGMENTS
     assert fragments == list(range(count - len(fragments), count))
 
 
@@ -625,25 +644,25 @@ def main():
     body = atlas()
     held_models, held_textures = {}, {}
     for i, (tool, name) in enumerate(TOOLS.items()):
-        crystals = [crystal_atlas(frame, BUCKET_CONTENTS.get(tool)) for frame in range(8)]
-        assert all(frame.size == (64, 64) for frame in crystals)
-        assert len({frame.tobytes() for frame in crystals}) == 8
-        strip = Image.new("RGBA", (64, 64 * len(crystals)))
+        crystals = [crystal_atlas(frame, BUCKET_CONTENTS.get(tool)) for frame in range(FRAMES)]
+        assert all(frame.size == (64 * S, 64 * S) for frame in crystals)
+        assert len({frame.tobytes() for frame in crystals}) == FRAMES
+        strip = Image.new("RGBA", (64 * S, 64 * S * len(crystals)))
         for index, frame in enumerate(crystals):
-            strip.paste(frame, (0, 64 * index))
+            strip.paste(frame, (0, 64 * S * index))
         textures = {"#skin": body, "#crystal": crystals[0]}
         output = ROOT / "out" / tool
         images = output / "textures" / "item"
         images.mkdir(parents=True, exist_ok=True)
         data = save_json(output / "models" / "item" / f"{tool}.json", model(tool))
         validate(data, body)
-        definition = item_definition(tool, [0xFFFFFF] * 3)
+        definition = item_definition(tool, [0xFFFFFF] * FRAGMENTS)
         assert save_json(output / "items" / f"{tool}.json", definition) == definition
         body.save(images / f"{tool}.png")
         strip.save(images / f"{tool}_crystal.png")
         save_json(images / f"{tool}_crystal.png.mcmeta",
-                  {"animation": {"width": 64, "height": 64, "frametime": FRAME_TICKS,
-                                 "frames": list(range(8))}})
+                  {"animation": {"width": 64 * S, "height": 64 * S, "frametime": FRAME_TICKS,
+                                 "frames": list(range(FRAMES))}})
         art = preview(tool, data, textures, name, accent)
         art.save(previews / f"{tool}.png")
         animated_preview(tool, data, body, crystals, previews / f"{tool}.gif")

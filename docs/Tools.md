@@ -27,3 +27,6 @@ Palette now indigo body + pale-lavender trim (no gold). Stack bucket rebuilt as 
 Shader: `shards_26_3` overlay (pack format 97.1 only) ships `core/item.vsh` plus `items/` overrides whose constant tints encode each floating fragment's offset (r=249 tools / 250 bucket). It animates 3 fragments per item (bob + drift). Not verified in a real client; older clients keep static fragments + animated crystal texture. `preview/held.png` is an orientation estimate, not a client screenshot.
 
 v1.6.1: bucket held pose uses vanilla block pose (3P [75,45,0], 1P [0,45,0], scale .5) so the mouth faces up.
+
+## v1.7.0
+Tools are wider (x/y 1.2x) and thinner (z 0.8x); bucket 1.15x. Textures are 256x256 (4x pixel density, model texture_size stays 64) with 16-frame crystal animation (frametime 2). Each item now has 9 small floating fragments (shader tints encode all 9). Held scale tools 0.68x, bucket 0.45x.

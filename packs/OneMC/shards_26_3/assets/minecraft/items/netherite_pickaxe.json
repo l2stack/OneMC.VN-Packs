@@ -16,15 +16,39 @@
           "tints": [
             {
               "type": "minecraft:constant",
-              "value": 16329352
+              "value": 16374638
             },
             {
               "type": "minecraft:constant",
-              "value": 16373368
+              "value": 16369046
             },
             {
               "type": "minecraft:constant",
-              "value": 16351366
+              "value": 16354929
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16338581
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16335734
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16331409
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16339568
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16350611
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16366705
             }
           ]
         }

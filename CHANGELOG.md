@@ -2,6 +2,13 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.7.0] — 2026-12-16
+sha1 zip: `b0fba039d80a547bc26ca4415ad7d96db0905cc2`
+
+### Đổi
+- Tool bản to hơn, mỏng hơn; texture dày pixel gấp 4 (256x256)
+- Animation tinh thể 16 khung; 9 hạt shard nhỏ bay quanh mỗi item
+
 ## [OneMC-v1.6.1] — 2026-12-16
 sha1 zip: `7300366420f4c93a21aa3f5cec168dfc5b5af396`
 
