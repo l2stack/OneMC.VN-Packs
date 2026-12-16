@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.5.0] — 2026-12-16
+sha1 zip: `5ded984b400d026349fe27cacf948fa91ae49ada`
+
+### Thêm
+- Skin 3D shard (tím) cho cúp 3x3, rìu chặt cây, rìu sell, xẻng nuke và xô stack (rỗng / nước / lava), chọn bằng custom_model_data 7301-7307; client chưa có pack vẫn thấy item vanilla.
+
 ## [OneMC-v1.4.1] — 2026-12-15
 sha1 zip: `03277234203fff742081fe60aca86228800cd7e9`
 

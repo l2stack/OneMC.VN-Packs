@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/chopaxe",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16345991
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16358264
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16365443
+      }
+    ]
+  }
+}

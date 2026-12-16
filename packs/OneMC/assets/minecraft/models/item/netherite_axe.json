@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/netherite_axe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7302
+      },
+      "model": "minecraft:item/chopaxe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7303
+      },
+      "model": "minecraft:item/sellaxe"
+    }
+  ]
+}

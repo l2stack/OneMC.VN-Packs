@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/nukeshovel",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16342918
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16359805
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16352389
+      }
+    ]
+  }
+}

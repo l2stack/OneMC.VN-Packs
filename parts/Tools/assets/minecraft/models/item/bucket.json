@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7305
+      },
+      "model": "minecraft:item/stackbucket_empty"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7306
+      },
+      "model": "minecraft:item/stackbucket_water"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7307
+      },
+      "model": "minecraft:item/stackbucket_lava"
+    }
+  ]
+}
