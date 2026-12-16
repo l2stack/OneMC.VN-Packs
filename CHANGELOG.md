@@ -2,6 +2,13 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.8.0] — 2026-12-16
+sha1 zip: `c6e20aeb240232ed1807d50221e2a72f943abb08`
+
+### Đổi
+- Cúp: vòm cong mịn, ghép từ nhiều lát nhỏ
+- Xẻng nuke: lưỡi dài hơn, lõm
+
 ## [OneMC-v1.7.1] — 2026-12-16
 sha1 zip: `a185193bee4ac536dae021ca6d73ec1a5cdfe0d3`
 
