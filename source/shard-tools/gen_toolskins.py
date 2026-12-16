@@ -231,13 +231,16 @@ def model(tool):
     if tool == "pickaxe3x3":
         plate(5.85, 13.35, 10.15, 17.7, 1.26, "steel")
         # Vòm cong mịn: nhiều lát hẹp theo đường cong, dày dần ở giữa, mảnh dần về mũi.
-        reach, step = 11.4, .55
+        reach = 11.4
         def top(x):
-            return 18.0 - 10.8 * (x / reach) ** 1.7
+            return 18.0 - 6.6 * (x / reach) ** 1.9
         for side in (-1, 1):
             x = 1.9
             while x < reach - 1e-6:
-                x2 = min(reach, x + step)
+                step = 1.3 - .7 * (x - 1.9) / (reach - 1.9)  # lát to ở trong, nhỏ dần ra ngoài
+                x2 = min(reach, x + max(step, .6))
+                if reach - x2 < .4:
+                    x2 = reach
                 mid = (x + x2) / 2
                 high = top(mid)
                 low = high - (3.7 - 2.7 * mid / reach)
@@ -292,18 +295,18 @@ def model(tool):
         rows = [(14, 14.8, 1.45), (14.8, 15.65, 2.52), (15.65, 16.65, 2.80), (16.65, 18.45, 3.0),
                 (18.45, 19.65, 2.65), (19.65, 20.65, 1.92), (20.65, 21.45, 1.16), (21.45, 22, .45)]
         for low, high, half_width in rows:
-            low, high = 14 + (low - 14) * 1.5, 14 + (high - 14) * 1.5  # kéo dài lưỡi 1.5x
-            parts = 2 if high - low > 2 else 1
+            low, high = 14 + (low - 14) * 1.2, 14 + (high - 14) * 1.2  # lưỡi dài 1.2x
+            parts = 2 if high - low > 1.8 else 1
             for p in range(parts):
                 y0, y1 = low + (high - low) * p / parts, low + (high - low) * (p + 1) / parts
-                width = half_width * 2 * 2 / 5  # bản rộng gấp đôi, 5 cột
+                width = half_width * 2 * 2 * .8 / 5  # bản rộng gấp đôi rồi thu 20%, 5 cột
                 for column in range(-2, 3):
                     u = column / 2.5
                     front = 9.55 - .95 * (1 - u * u)
                     x0 = 8 + column * width - width / 2
                     box([x0, y0, front - .62], [x0 + width, y1, front], "steel",
                         south="scoop" if abs(column) < 2 else "edge")
-        box([7.55, 14.2, 7.35], [8.45, 25.2, 8.0], "steel")  # sống lưng phía sau
+        box([7.55, 14.2, 7.35], [8.45, 23.2, 8.0], "steel")  # sống lưng phía sau
 
     else:
         # Thùng vuông thon: đáy, thân hai tầng, miệng rỗng bằng bốn thanh, quai hai trụ + thanh ngang.
@@ -340,7 +343,7 @@ def model(tool):
 
     # Các khối rời nằm cuối danh sách và là các mặt duy nhất có tintindex.
     centre = {"pickaxe3x3": (8, 17.5), "chopaxe": (11.5, 19), "sellaxe": (8, 19.5),
-              "nukeshovel": (8, 25.5), "stackbucket": (8, 14.5)}["stackbucket" if bucket else tool]
+              "nukeshovel": (8, 23.5), "stackbucket": (8, 14.5)}["stackbucket" if bucket else tool]
     rng = random.Random(tool)
     for index in range(FRAGMENTS):
         angle = math.tau * index / FRAGMENTS + rng.uniform(-.25, .25)

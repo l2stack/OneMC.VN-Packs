@@ -34,3 +34,5 @@ Tools are wider (x/y 1.2x) and thinner (z 0.8x); bucket 1.15x. Textures are 256x
 v1.7.1: pickaxe head curves down more; nuke shovel blade 2x wider, side rim removed.
 
 v1.8.0: pickaxe head is a smooth arch of ~40 narrow slices per side; nuke shovel blade 1.5x longer and concave (5 columns, centre recessed) with a back spine.
+
+v1.8.1: pickaxe arch less curved with slices 1.3 -> 0.6 wide (big inside, shrinking outward); nuke shovel blade 20% smaller (length 1.2x, width x0.8).
