@@ -2,6 +2,13 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v1.5.2] — 2026-12-16
+sha1 zip: `ffac551430264a71b64ee64a50e270183ad5cf64`
+
+### Sửa
+- Rìu chặt cây: sửa hướng đầu rìu khi cầm
+- Tool dày hơn, to hơn trong GUI
+
 ## [OneMC-v1.5.1] — 2026-12-16
 sha1 zip: `1587128e584fd0796e03833222b1777b502f62bb`
 

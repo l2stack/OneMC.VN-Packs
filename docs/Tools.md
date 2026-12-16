@@ -19,3 +19,5 @@ still shows the vanilla item.
 
 ## Held transforms (v1.5.1)
 Tool models are upright, so held Z rotation = vanilla handheld Z - 45 (3rd person +10, 1st person -20; mirrored for left hand), scale ~0.68/0.54, translation solved so the grip lands on the vanilla grip. Buckets use vanilla bucket values. Computed analytically, not verified in a client. `gen_toolskins.py` display values are stale.
+
+v1.5.2: z-thickness x1.6, gui scale up, chopaxe head flipped (Y+180 in held transforms). Floating-fragment animation still needs the untested shader (not shipped).
