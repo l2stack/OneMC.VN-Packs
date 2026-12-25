@@ -2,7 +2,7 @@
 """Gộp các pack thành phần (parts/<Tên>/) thành MỘT pack duy nhất packs/<name>/ theo merge.json.
 
   python3 scripts/merge.py          dựng packs/<name>/ và ghi packs/<name>.sha1 (chạy sau mỗi lần đổi một part)
-  python3 scripts/merge.py --check  kiểm packs/<name>/ và .sha1 đúng bằng kết quả gộp (CI chạy qua check.py)
+  python3 scripts/merge.py --check  kiểm packs/<name>/ và .sha1 đúng bằng kết quả gộp (check.py cũng chạy bước này)
   python3 scripts/merge.py --list   liệt kê part, số file, dung lượng
 
 Quy tắc gộp (lỗi dừng ngay, không đoán):

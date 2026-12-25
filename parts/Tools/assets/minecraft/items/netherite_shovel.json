@@ -12,45 +12,7 @@
         "threshold": 7304,
         "model": {
           "type": "minecraft:model",
-          "model": "minecraft:item/nukeshovel",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            }
-          ]
+          "model": "minecraft:item/nukeshovel"
         }
       }
     ]

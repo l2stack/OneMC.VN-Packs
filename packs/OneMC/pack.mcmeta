@@ -100,21 +100,6 @@
           97,
           1
         ]
-      },
-      {
-        "directory": "shards_26_3",
-        "formats": {
-          "min_inclusive": 97,
-          "max_inclusive": 97
-        },
-        "min_format": [
-          97,
-          1
-        ],
-        "max_format": [
-          97,
-          1
-        ]
       }
     ]
   }

@@ -12,45 +12,7 @@
         "threshold": 7301,
         "model": {
           "type": "minecraft:model",
-          "model": "minecraft:item/pickaxe3x3",
-          "tints": [
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            },
-            {
-              "type": "minecraft:constant",
-              "value": 16777215
-            }
-          ]
+          "model": "minecraft:item/pickaxe3x3"
         }
       }
     ]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm tra mọi pack trong packs/ (chỉ dùng thư viện chuẩn). CI chạy file này; chạy tay: python3 scripts/check.py
+"""Kiểm tra mọi pack trong packs/ (chỉ dùng thư viện chuẩn). Chạy tay trước khi phát hành: python3 scripts/check.py
 
 Với mỗi packs/<Tên>/:
   - pack.mcmeta hợp lệ, có pack_format cũ + supported_formats khớp min_format/max_format;

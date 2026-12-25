@@ -8,4 +8,4 @@ Cảm ơn bạn đã quan tâm. Kho này phân phối pack **đã dựng**; gi�
 4. Mở Pull Request theo mẫu. Không thêm tài nguyên có bản quyền không rõ nguồn; ghi nguồn và giấy phép vào `NOTICE.md`.
 
 Bằng việc gửi đóng góp, bạn đồng ý cấp phép phần đóng góp theo CC BY-NC 4.0 như phần còn lại của kho.
-Chỉ chủ kho tạo tag/phát hành.
+Chỉ chủ kho tạo tag/phát hành (thủ công: `python3 scripts/make_zip.py OneMC dist` rồi `gh release create OneMC-v<phiên bản> dist/OneMC-pack.zip`).

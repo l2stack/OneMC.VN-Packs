@@ -2,6 +2,16 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.0.0] — 2026-12-26
+sha1 zip: `8ea1a753fcda9629aacadc2103bfb03d174ee51e`
+
+### Đổi
+- Làm lại toàn bộ dụng cụ Shard: sprite 2D 32x32 (đầu tím Shard, cán gỗ dài, xô sắt đai tím), góc cầm vanilla
+
+### Gỡ
+- Mô hình khối 3D, mảnh tinh thể bay và overlay `shards_26_3`
+- Workflow CI và release của GitHub Actions; từ bản này kiểm tra và phát hành thủ công
+
 ## [OneMC-v1.9.0] — 2026-12-16
 sha1 zip: `2dc045cd21a165eff2999451f6fc16598eccfce4`
 
