@@ -1,0 +1,104 @@
+{
+ "model": {
+  "type": "minecraft:range_dispatch",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/paper"
+  },
+  "entries": [
+   {
+    "threshold": 7401,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/table_bet"
+    }
+   },
+   {
+    "threshold": 7402,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/table_bowl"
+    }
+   },
+   {
+    "threshold": 7403,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/wheel"
+    }
+   },
+   {
+    "threshold": 7404,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/ball"
+    }
+   },
+   {
+    "threshold": 7405,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/chip1"
+    }
+   },
+   {
+    "threshold": 7406,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/chip2"
+    }
+   },
+   {
+    "threshold": 7407,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/chip3"
+    }
+   },
+   {
+    "threshold": 7408,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/chip4"
+    }
+   },
+   {
+    "threshold": 7409,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/chip5"
+    }
+   },
+   {
+    "threshold": 7410,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/marker"
+    }
+   },
+   {
+    "threshold": 7411,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/dolly"
+    }
+   },
+   {
+    "threshold": 7412,
+    "model": {
+     "type": "minecraft:model",
+     "model": "roulette:item/table_bowl_win"
+    }
+   },
+   {
+    "threshold": 7413,
+    "model": {
+     "type": "minecraft:model",
+     "model": "minecraft:item/paper"
+    }
+   }
+  ]
+ }
+}

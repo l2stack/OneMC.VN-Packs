@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.1.0] — 2026-12-26
+sha1 zip: `3dc82144c6018cf597ac229154172a31887701ca`
+
+### Thêm
+- Part Roulette: bàn cò quay vật lý (bàn, chảo, bánh xe, bi, chip, marker, dolly), đèn viền động; `custom_model_data` 7401–7412 trên `paper`
+
 ## [OneMC-v2.0.0] — 2026-12-26
 sha1 zip: `8ea1a753fcda9629aacadc2103bfb03d174ee51e`
 

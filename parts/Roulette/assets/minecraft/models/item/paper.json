@@ -1,0 +1,86 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/paper"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 7401
+   },
+   "model": "roulette:item/table_bet"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7402
+   },
+   "model": "roulette:item/table_bowl"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7403
+   },
+   "model": "roulette:item/wheel"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7404
+   },
+   "model": "roulette:item/ball"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7405
+   },
+   "model": "roulette:item/chip1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7406
+   },
+   "model": "roulette:item/chip2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7407
+   },
+   "model": "roulette:item/chip3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7408
+   },
+   "model": "roulette:item/chip4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7409
+   },
+   "model": "roulette:item/chip5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7410
+   },
+   "model": "roulette:item/marker"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7411
+   },
+   "model": "roulette:item/dolly"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7412
+   },
+   "model": "roulette:item/table_bowl_win"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7413
+   },
+   "model": "minecraft:item/paper"
+  }
+ ]
+}

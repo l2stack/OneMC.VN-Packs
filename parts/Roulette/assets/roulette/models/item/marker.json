@@ -1,0 +1,31 @@
+{
+ "textures": {
+  "marker": "roulette:item/marker",
+  "particle": "roulette:item/marker"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    8.1,
+    0
+   ],
+   "to": [
+    16,
+    8.1,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#marker"
+    }
+   }
+  }
+ ]
+}
