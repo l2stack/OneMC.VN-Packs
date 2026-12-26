@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.4.0] — 2026-12-26
+sha1 zip: `d4ecc4bb209a4b2b15ea0be5e44893e800fe3fc5`
+
+### Thêm
+- Part Pet: model tĩnh tinh linh (`onemc:pet/tinhlinh`, hoặc `custom_model_data` 7501 trên `amethyst_shard`)
+
 ## [OneMC-v2.3.1] — 2026-12-26
 sha1 zip: `0d8b05ceb79ebdcc10df34ee01bf9b2029cd63b9`
 

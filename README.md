@@ -14,6 +14,7 @@ Kho lưu trữ resource pack công khai của máy chủ **onemc.vn** (https://w
 | **OneMC** | MỘT pack chung cho cả server, gộp từ các pack thành phần bên dưới (module RSPAPI gửi và theo dõi) | Java 1.20.5 → 26.3 | [docs/OneMC.md](docs/OneMC.md) |
 | ↳ **TaiXiu** (`parts/TaiXiu`) | Game Tài Xỉu (giao diện bàn chơi, âm thanh, logo ánh kim, bảng luật) | cùng | [docs/TaiXiu.md](docs/TaiXiu.md) |
 | ↳ **JackPot** (`parts/JackPot`) | Máy xèng JackPot bàn 3 và bàn 5 cuộn (giao diện, hoạt cảnh cuộn quay, âm thanh) | cùng | [docs/JackPot.md](docs/JackPot.md) |
+| ↳ **Pet** (`parts/Pet`) | Model pet đi theo người chơi (tinh linh) | cùng | [docs/Pet.md](docs/Pet.md) |
 
 Từ `OneMC-v1.0.0` chỉ phát hành pack **OneMC**; release `TaiXiu-v*`, `JackPot-v*` cũ vẫn tải được cho module bản cũ.
 
