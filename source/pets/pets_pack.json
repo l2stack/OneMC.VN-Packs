@@ -1,0 +1,815 @@
+{
+ "item": "amethyst_shard",
+ "pets": [
+  {
+   "id": "loi_tinh_van",
+   "name": "Loi Tinh Van",
+   "item_model": "onemc:pet/loi_tinh_van[_<anim>_<n>]",
+   "rest_cmd": 8000,
+   "scale_k": 1.0,
+   "animations": [
+    {
+     "name": "idle",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 8001,
+     "cmd_last": 8032
+    },
+    {
+     "name": "fly",
+     "loop": true,
+     "frames": 10,
+     "seconds": 1.2,
+     "frame_ticks": 2.4,
+     "cmd_first": 8033,
+     "cmd_last": 8042
+    },
+    {
+     "name": "orbit_player",
+     "loop": true,
+     "frames": 48,
+     "seconds": 6,
+     "frame_ticks": 2.5,
+     "cmd_first": 8043,
+     "cmd_last": 8090
+    },
+    {
+     "name": "happy",
+     "loop": true,
+     "frames": 16,
+     "seconds": 2,
+     "frame_ticks": 2.5,
+     "cmd_first": 8091,
+     "cmd_last": 8106
+    },
+    {
+     "name": "greet",
+     "loop": true,
+     "frames": 19,
+     "seconds": 2.4,
+     "frame_ticks": 2.53,
+     "cmd_first": 8107,
+     "cmd_last": 8125
+    },
+    {
+     "name": "sleep",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 8126,
+     "cmd_last": 8157
+    },
+    {
+     "name": "spawn",
+     "loop": false,
+     "frames": 14,
+     "seconds": 1.6,
+     "frame_ticks": 2.46,
+     "cmd_first": 8158,
+     "cmd_last": 8171
+    },
+    {
+     "name": "hover",
+     "loop": true,
+     "frames": 40,
+     "seconds": 5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8172,
+     "cmd_last": 8211
+    },
+    {
+     "name": "idle_to_fly",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8212,
+     "cmd_last": 8216
+    },
+    {
+     "name": "fly_to_idle",
+     "loop": false,
+     "frames": 6,
+     "seconds": 0.6,
+     "frame_ticks": 2.4,
+     "cmd_first": 8217,
+     "cmd_last": 8222
+    },
+    {
+     "name": "idle_to_hover",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8223,
+     "cmd_last": 8227
+    },
+    {
+     "name": "hover_to_idle",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8228,
+     "cmd_last": 8232
+    },
+    {
+     "name": "idle_to_orbit",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 8233,
+     "cmd_last": 8239
+    },
+    {
+     "name": "orbit_to_idle",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 8240,
+     "cmd_last": 8246
+    },
+    {
+     "name": "idle_to_sleep",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 8247,
+     "cmd_last": 8258
+    },
+    {
+     "name": "sleep_to_idle",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 8259,
+     "cmd_last": 8270
+    },
+    {
+     "name": "despawn",
+     "loop": false,
+     "frames": 27,
+     "seconds": 3.2,
+     "frame_ticks": 2.46,
+     "cmd_first": 8271,
+     "cmd_last": 8297
+    }
+   ]
+  },
+  {
+   "id": "cao_lua",
+   "name": "Cao Lua Ba Duoi",
+   "item_model": "onemc:pet/cao_lua[_<anim>_<n>]",
+   "rest_cmd": 8400,
+   "scale_k": 1.0,
+   "animations": [
+    {
+     "name": "idle",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 8401,
+     "cmd_last": 8432
+    },
+    {
+     "name": "fly",
+     "loop": true,
+     "frames": 10,
+     "seconds": 1.2,
+     "frame_ticks": 2.4,
+     "cmd_first": 8433,
+     "cmd_last": 8442
+    },
+    {
+     "name": "orbit_player",
+     "loop": true,
+     "frames": 48,
+     "seconds": 6,
+     "frame_ticks": 2.5,
+     "cmd_first": 8443,
+     "cmd_last": 8490
+    },
+    {
+     "name": "happy",
+     "loop": true,
+     "frames": 16,
+     "seconds": 2,
+     "frame_ticks": 2.5,
+     "cmd_first": 8491,
+     "cmd_last": 8506
+    },
+    {
+     "name": "greet",
+     "loop": true,
+     "frames": 19,
+     "seconds": 2.4,
+     "frame_ticks": 2.53,
+     "cmd_first": 8507,
+     "cmd_last": 8525
+    },
+    {
+     "name": "sleep",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 8526,
+     "cmd_last": 8557
+    },
+    {
+     "name": "spawn",
+     "loop": false,
+     "frames": 14,
+     "seconds": 1.6,
+     "frame_ticks": 2.46,
+     "cmd_first": 8558,
+     "cmd_last": 8571
+    },
+    {
+     "name": "hover",
+     "loop": true,
+     "frames": 40,
+     "seconds": 5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8572,
+     "cmd_last": 8611
+    },
+    {
+     "name": "idle_to_fly",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8612,
+     "cmd_last": 8616
+    },
+    {
+     "name": "fly_to_idle",
+     "loop": false,
+     "frames": 6,
+     "seconds": 0.6,
+     "frame_ticks": 2.4,
+     "cmd_first": 8617,
+     "cmd_last": 8622
+    },
+    {
+     "name": "idle_to_hover",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8623,
+     "cmd_last": 8627
+    },
+    {
+     "name": "hover_to_idle",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8628,
+     "cmd_last": 8632
+    },
+    {
+     "name": "idle_to_orbit",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 8633,
+     "cmd_last": 8639
+    },
+    {
+     "name": "orbit_to_idle",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 8640,
+     "cmd_last": 8646
+    },
+    {
+     "name": "idle_to_sleep",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 8647,
+     "cmd_last": 8658
+    },
+    {
+     "name": "sleep_to_idle",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 8659,
+     "cmd_last": 8670
+    },
+    {
+     "name": "despawn",
+     "loop": false,
+     "frames": 27,
+     "seconds": 3.2,
+     "frame_ticks": 2.46,
+     "cmd_first": 8671,
+     "cmd_last": 8697
+    }
+   ]
+  },
+  {
+   "id": "nam_den_long",
+   "name": "Nam Den Long",
+   "item_model": "onemc:pet/nam_den_long[_<anim>_<n>]",
+   "rest_cmd": 8800,
+   "scale_k": 1.0,
+   "animations": [
+    {
+     "name": "idle",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 8801,
+     "cmd_last": 8832
+    },
+    {
+     "name": "fly",
+     "loop": true,
+     "frames": 10,
+     "seconds": 1.2,
+     "frame_ticks": 2.4,
+     "cmd_first": 8833,
+     "cmd_last": 8842
+    },
+    {
+     "name": "orbit_player",
+     "loop": true,
+     "frames": 48,
+     "seconds": 6,
+     "frame_ticks": 2.5,
+     "cmd_first": 8843,
+     "cmd_last": 8890
+    },
+    {
+     "name": "happy",
+     "loop": true,
+     "frames": 16,
+     "seconds": 2,
+     "frame_ticks": 2.5,
+     "cmd_first": 8891,
+     "cmd_last": 8906
+    },
+    {
+     "name": "greet",
+     "loop": true,
+     "frames": 19,
+     "seconds": 2.4,
+     "frame_ticks": 2.53,
+     "cmd_first": 8907,
+     "cmd_last": 8925
+    },
+    {
+     "name": "sleep",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 8926,
+     "cmd_last": 8957
+    },
+    {
+     "name": "spawn",
+     "loop": false,
+     "frames": 14,
+     "seconds": 1.6,
+     "frame_ticks": 2.46,
+     "cmd_first": 8958,
+     "cmd_last": 8971
+    },
+    {
+     "name": "hover",
+     "loop": true,
+     "frames": 40,
+     "seconds": 5,
+     "frame_ticks": 2.5,
+     "cmd_first": 8972,
+     "cmd_last": 9011
+    },
+    {
+     "name": "idle_to_fly",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9012,
+     "cmd_last": 9016
+    },
+    {
+     "name": "fly_to_idle",
+     "loop": false,
+     "frames": 6,
+     "seconds": 0.6,
+     "frame_ticks": 2.4,
+     "cmd_first": 9017,
+     "cmd_last": 9022
+    },
+    {
+     "name": "idle_to_hover",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9023,
+     "cmd_last": 9027
+    },
+    {
+     "name": "hover_to_idle",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9028,
+     "cmd_last": 9032
+    },
+    {
+     "name": "idle_to_orbit",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 9033,
+     "cmd_last": 9039
+    },
+    {
+     "name": "orbit_to_idle",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 9040,
+     "cmd_last": 9046
+    },
+    {
+     "name": "idle_to_sleep",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 9047,
+     "cmd_last": 9058
+    },
+    {
+     "name": "sleep_to_idle",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 9059,
+     "cmd_last": 9070
+    },
+    {
+     "name": "despawn",
+     "loop": false,
+     "frames": 27,
+     "seconds": 3.2,
+     "frame_ticks": 2.46,
+     "cmd_first": 9071,
+     "cmd_last": 9097
+    }
+   ]
+  },
+  {
+   "id": "drone_buu_ta",
+   "name": "Drone Buu Ta",
+   "item_model": "onemc:pet/drone_buu_ta[_<anim>_<n>]",
+   "rest_cmd": 9200,
+   "scale_k": 1.0,
+   "animations": [
+    {
+     "name": "idle",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 9201,
+     "cmd_last": 9232
+    },
+    {
+     "name": "fly",
+     "loop": true,
+     "frames": 10,
+     "seconds": 1.2,
+     "frame_ticks": 2.4,
+     "cmd_first": 9233,
+     "cmd_last": 9242
+    },
+    {
+     "name": "orbit_player",
+     "loop": true,
+     "frames": 48,
+     "seconds": 6,
+     "frame_ticks": 2.5,
+     "cmd_first": 9243,
+     "cmd_last": 9290
+    },
+    {
+     "name": "happy",
+     "loop": true,
+     "frames": 16,
+     "seconds": 2,
+     "frame_ticks": 2.5,
+     "cmd_first": 9291,
+     "cmd_last": 9306
+    },
+    {
+     "name": "greet",
+     "loop": true,
+     "frames": 19,
+     "seconds": 2.4,
+     "frame_ticks": 2.53,
+     "cmd_first": 9307,
+     "cmd_last": 9325
+    },
+    {
+     "name": "sleep",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 9326,
+     "cmd_last": 9357
+    },
+    {
+     "name": "spawn",
+     "loop": false,
+     "frames": 14,
+     "seconds": 1.6,
+     "frame_ticks": 2.46,
+     "cmd_first": 9358,
+     "cmd_last": 9371
+    },
+    {
+     "name": "hover",
+     "loop": true,
+     "frames": 40,
+     "seconds": 5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9372,
+     "cmd_last": 9411
+    },
+    {
+     "name": "idle_to_fly",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9412,
+     "cmd_last": 9416
+    },
+    {
+     "name": "fly_to_idle",
+     "loop": false,
+     "frames": 6,
+     "seconds": 0.6,
+     "frame_ticks": 2.4,
+     "cmd_first": 9417,
+     "cmd_last": 9422
+    },
+    {
+     "name": "idle_to_hover",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9423,
+     "cmd_last": 9427
+    },
+    {
+     "name": "hover_to_idle",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9428,
+     "cmd_last": 9432
+    },
+    {
+     "name": "idle_to_orbit",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 9433,
+     "cmd_last": 9439
+    },
+    {
+     "name": "orbit_to_idle",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 9440,
+     "cmd_last": 9446
+    },
+    {
+     "name": "idle_to_sleep",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 9447,
+     "cmd_last": 9458
+    },
+    {
+     "name": "sleep_to_idle",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 9459,
+     "cmd_last": 9470
+    },
+    {
+     "name": "despawn",
+     "loop": false,
+     "frames": 27,
+     "seconds": 3.2,
+     "frame_ticks": 2.46,
+     "cmd_first": 9471,
+     "cmd_last": 9497
+    }
+   ]
+  },
+  {
+   "id": "sua_sao_dem",
+   "name": "Sua Sao Dem",
+   "item_model": "onemc:pet/sua_sao_dem[_<anim>_<n>]",
+   "rest_cmd": 9600,
+   "scale_k": 1.0,
+   "animations": [
+    {
+     "name": "idle",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 9601,
+     "cmd_last": 9632
+    },
+    {
+     "name": "fly",
+     "loop": true,
+     "frames": 10,
+     "seconds": 1.2,
+     "frame_ticks": 2.4,
+     "cmd_first": 9633,
+     "cmd_last": 9642
+    },
+    {
+     "name": "orbit_player",
+     "loop": true,
+     "frames": 48,
+     "seconds": 6,
+     "frame_ticks": 2.5,
+     "cmd_first": 9643,
+     "cmd_last": 9690
+    },
+    {
+     "name": "happy",
+     "loop": true,
+     "frames": 16,
+     "seconds": 2,
+     "frame_ticks": 2.5,
+     "cmd_first": 9691,
+     "cmd_last": 9706
+    },
+    {
+     "name": "greet",
+     "loop": true,
+     "frames": 19,
+     "seconds": 2.4,
+     "frame_ticks": 2.53,
+     "cmd_first": 9707,
+     "cmd_last": 9725
+    },
+    {
+     "name": "sleep",
+     "loop": true,
+     "frames": 32,
+     "seconds": 4,
+     "frame_ticks": 2.5,
+     "cmd_first": 9726,
+     "cmd_last": 9757
+    },
+    {
+     "name": "spawn",
+     "loop": false,
+     "frames": 14,
+     "seconds": 1.6,
+     "frame_ticks": 2.46,
+     "cmd_first": 9758,
+     "cmd_last": 9771
+    },
+    {
+     "name": "hover",
+     "loop": true,
+     "frames": 40,
+     "seconds": 5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9772,
+     "cmd_last": 9811
+    },
+    {
+     "name": "idle_to_fly",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9812,
+     "cmd_last": 9816
+    },
+    {
+     "name": "fly_to_idle",
+     "loop": false,
+     "frames": 6,
+     "seconds": 0.6,
+     "frame_ticks": 2.4,
+     "cmd_first": 9817,
+     "cmd_last": 9822
+    },
+    {
+     "name": "idle_to_hover",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9823,
+     "cmd_last": 9827
+    },
+    {
+     "name": "hover_to_idle",
+     "loop": false,
+     "frames": 5,
+     "seconds": 0.5,
+     "frame_ticks": 2.5,
+     "cmd_first": 9828,
+     "cmd_last": 9832
+    },
+    {
+     "name": "idle_to_orbit",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 9833,
+     "cmd_last": 9839
+    },
+    {
+     "name": "orbit_to_idle",
+     "loop": false,
+     "frames": 7,
+     "seconds": 0.8,
+     "frame_ticks": 2.67,
+     "cmd_first": 9840,
+     "cmd_last": 9846
+    },
+    {
+     "name": "idle_to_sleep",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 9847,
+     "cmd_last": 9858
+    },
+    {
+     "name": "sleep_to_idle",
+     "loop": false,
+     "frames": 12,
+     "seconds": 1.4,
+     "frame_ticks": 2.55,
+     "cmd_first": 9859,
+     "cmd_last": 9870
+    },
+    {
+     "name": "despawn",
+     "loop": false,
+     "frames": 27,
+     "seconds": 3.2,
+     "frame_ticks": 2.46,
+     "cmd_first": 9871,
+     "cmd_last": 9897
+    }
+   ]
+  }
+ ]
+}

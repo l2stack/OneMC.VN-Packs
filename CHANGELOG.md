@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.8.0] — 2026-12-27
+sha1 zip: `e5f391d63a0597dcb8a0c2f98600ecbbeec484db`
+
+### Thêm
+- 5 pet mới, mỗi con đủ 17 animation theo frame: Lõi Tinh Vân, Cáo Lửa Ba Đuôi, Nấm Đèn Lồng, Drone Bưu Tá, Sứa Sao Đêm (CMD 8000, 8400, 8800, 9200, 9600 trên `amethyst_shard`); spawn/despawn mỗi con một kiểu
+
 ## [OneMC-v2.7.0] — 2026-12-27
 sha1 zip: `72531a0a8599cdc3bb661d0ca4daa9a7d7b5a374`
 
