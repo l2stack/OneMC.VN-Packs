@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.3.1] — 2026-12-26
+sha1 zip: `0d8b05ceb79ebdcc10df34ee01bf9b2029cd63b9`
+
+### Đổi
+- Roulette: vẽ lại bảng hướng dẫn (font, màu, cỡ chữ); toạ độ không đổi
+
 ## [OneMC-v2.3.0] — 2026-12-26
 sha1 zip: `6448739ae1a98e57c4d4ab5135b632e1e51cccf3`
 

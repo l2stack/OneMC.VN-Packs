@@ -24,8 +24,8 @@ Bản đóng gói sẵn (`OneMC-pack.zip`) nằm ở mục **[Releases](../../re
 1. Vào [Releases](../../releases), tải `OneMC-pack.zip` của phiên bản mới nhất.
 2. Hoặc dùng thẳng link của release làm URL pack cho máy chủ, ví dụ trong `server.properties`:
    ```properties
-   resource-pack=https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v2.3.0/OneMC-pack.zip
-   resource-pack-sha1=6448739ae1a98e57c4d4ab5135b632e1e51cccf3
+   resource-pack=https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v2.3.1/OneMC-pack.zip
+   resource-pack-sha1=0d8b05ceb79ebdcc10df34ee01bf9b2029cd63b9
    ```
 3. **Luôn kiểm sha1** (`sha1sum OneMC-pack.zip`) và đặt đúng `sha1` khi cấu hình; sha1 ghi ở ghi chú của từng release và ở [`packs/OneMC.sha1`](packs/OneMC.sha1).
 

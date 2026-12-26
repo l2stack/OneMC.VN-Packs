@@ -262,22 +262,38 @@ def cube(out, x, z, half, y0, y1, tex):
     box(out, (x - half, y0, z - half), (x + half, y1, z + half), tex)
 
 
-HELP = ("1. Bấm chồng chip để chọn mức", "2. Bấm vào ô để đặt cược",
-        "3. Bấm XOÁ CƯỢC để lấy lại chip", "Số ×35  •  Tá, Cột ×2  •  Khác ×1")
+HELP = (("1", "Chọn mức chip ở hàng dưới bàn"), ("2", "Bấm vào ô muốn cược"),
+        ("3", "Bấm XOÁ CƯỢC để lấy lại chip"))
+PAYOUT = "Số ×35     Tá · Cột ×2     Cửa ngoài ×1"
 SIGN_X, SIGN_Y, SIGN_Z, SIGN_L = (-7.4, 24.8), 8.6, -6.6, 9.2     # mép dưới z, chiều dài mặt nghiêng
 
 
 def help_board():
-    px = 32
-    image = Image.new("RGBA", (round((SIGN_X[1] - SIGN_X[0]) * px), round(SIGN_L * px)), "#1c0d08")
+    """Bảng kiểu biển chức vụ: nền lục đậm, viền vàng kép, chữ ngà."""
+    px = 48
+    w, h = round((SIGN_X[1] - SIGN_X[0]) * px), round(SIGN_L * px)
+    image = Image.new("RGBA", (w, h))
     d = ImageDraw.Draw(image)
-    d.rectangle((4, 4, image.width - 5, image.height - 5), outline=GOLD, width=8)
-    for i, line in enumerate(HELP):
-        size = 62
-        while d.textlength(line, font=font(size)) > image.width - 40:
-            size -= 1
-        d.text((image.width / 2, 45 + i * 68), line, font=font(size), fill=GOLD_LIGHT if i == 3 else "#ffffff",
-               anchor="mm")
+    for y in range(h):                                                   # nền chuyển sắc nhẹ
+        k = y / h
+        d.line((0, y, w, y), fill=(int(16 - 8 * k), int(58 - 26 * k), int(46 - 20 * k), 255))
+    d.rectangle((14, 14, w - 15, h - 15), outline="#c9a24a", width=8)
+    d.rectangle((24, 24, w - 25, h - 25), outline="#6f5a28", width=5)
+    face = lambda name, size: ImageFont.truetype(f"C:/Windows/Fonts/{name}.ttf", size)
+    title, body, bold = face("seguisb", 68), face("segoeui", 62), face("seguisb", 42)
+
+    d.text((w / 2, 66), "CÁCH CHƠI", font=title, fill="#e9c66a", anchor="mm")
+    half = d.textlength("CÁCH CHƠI", font=title) / 2 + 30
+    for x0, x1 in ((w / 2 - half - 300, w / 2 - half), (w / 2 + half, w / 2 + half + 300)):
+        d.line((x0, 74, x1, 74), fill="#c9a24a", width=7)
+    left = (w - max(d.textlength(t, font=body) for _, t in HELP) - 92) / 2
+    for i, (number, text) in enumerate(HELP):
+        y = 142 + i * 72
+        d.ellipse((left, y - 31, left + 62, y + 31), fill="#c9a24a")
+        d.text((left + 31, y), number, font=bold, fill="#0c2a1f", anchor="mm")
+        d.text((left + 92, y), text, font=body, fill="#f4eedc", anchor="lm")
+    d.line((120, h - 98, w - 120, h - 98), fill="#8a7234", width=6)
+    d.text((w / 2, h - 62), PAYOUT, font=face("seguisb", 50), fill="#e9c66a", anchor="mm")
     return image
 
 
