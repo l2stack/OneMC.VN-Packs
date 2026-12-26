@@ -96,6 +96,13 @@
     "threshold": 7413,
     "model": {
      "type": "minecraft:model",
+     "model": "roulette:item/stand"
+    }
+   },
+   {
+    "threshold": 7414,
+    "model": {
+     "type": "minecraft:model",
      "model": "minecraft:item/paper"
     }
    }

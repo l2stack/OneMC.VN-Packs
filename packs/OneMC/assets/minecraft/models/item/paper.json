@@ -80,6 +80,12 @@
    "predicate": {
     "custom_model_data": 7413
    },
+   "model": "roulette:item/stand"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 7414
+   },
    "model": "minecraft:item/paper"
   }
  ]

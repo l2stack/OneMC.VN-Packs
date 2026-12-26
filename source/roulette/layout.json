@@ -37,9 +37,19 @@
   },
   "table_bowl_win": {
    "customModelData": 7412
+  },
+  "stand": {
+   "customModelData": 7413
   }
  },
  "itemDisplayTransform": "NONE",
+ "tilt": {
+  "degrees": 45,
+  "axis": "x",
+  "pivotAboveFloor": 2.2,
+  "rule": "Mọi thứ trên bàn (table_bet, table_bowl, wheel, ball, chip, marker, dolly) xoay +45 độ quanh trục x đi qua tâm mặt bàn (z=0, cao pivotAboveFloor): y' = y*cos - z*sin, z' = y*sin + z*cos. Mép nam (+z, phía người chơi) thấp. Ray chọn ô phải cắt mặt phẳng nghiêng rồi đổi về toạ độ cục bộ. Wheel quay quanh trục pháp tuyến đã nghiêng.",
+  "stand": "model stand đặt 2 cái, KHÔNG nghiêng, cao 1 block trên sàn, tại x=0 và x=-6 (cùng x với table_bet và table_bowl), scale 2"
+ },
  "orientation": "Toạ độ x/z là model space tính bằng block, gốc ở entity table_bet. ItemDisplay vẽ model xoay 180 độ quanh Y, nên xoay bù 180 độ để model +x = thế giới +x (kiểm trong game).",
  "scale": {
   "table_bet": 2,
@@ -51,7 +61,6 @@
   "dolly": 0.3
  },
  "heights": {
-  "entityAboveFloor": 1.0,
   "felt": 0.006,
   "chipStep": 0.05,
   "ballTrackCenterY": 0.27,
@@ -65,8 +74,7 @@
   "z": [
    -2.5,
    2.5
-  ],
-  "surfaceAboveFloor": 1.0
+  ]
  },
  "bowl": {
   "offset": [

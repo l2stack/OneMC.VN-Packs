@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.2.0] — 2026-12-26
+sha1 zip: `e3b3a4d835309d1c66f8bd2ab4a21776e24d9977`
+
+### Đổi
+- Roulette: mặt bàn nghiêng 45° quanh trục dài (cần module hỗ trợ), bỏ chân bàn, thêm giá đỡ `stand` (7413) và bảng hướng dẫn trên bàn
+
 ## [OneMC-v2.1.1] — 2026-12-26
 sha1 zip: `ff0733794172e49106b933f3fe92271f7eb0bbc4`
 

@@ -39,7 +39,10 @@ def render(path, yaw, pitch, center, span, size=(1600, 1000)):
         for side, face in e["faces"].items():
             if face["texture"] is None:
                 continue
-            o, u, v = (project(p) for p in quad(side, e["from"], e["to"]))
+            angle = math.radians(e.get("rotation", [0])[0])
+            c, sn, (ox, oy, oz) = math.cos(angle), math.sin(angle), e["origin"]
+            turn = lambda p: (p[0], oy + (p[1] - oy) * c - (p[2] - oz) * sn, oz + (p[1] - oy) * sn + (p[2] - oz) * c)
+            o, u, v = (project(turn(p)) for p in quad(side, e["from"], e["to"]))
             ux, uy, vx, vy = u[0] - o[0], u[1] - o[1], v[0] - o[0], v[1] - o[1]
             det = ux * vy - uy * vx
             if det <= 1e-6:                       # mặt quay đi
@@ -64,6 +67,5 @@ def render(path, yaw, pitch, center, span, size=(1600, 1000)):
     image.save(HERE / path)
 
 
-render("preview_full.png", math.radians(18), math.radians(40), (-24, 6, 8), 118)
-render("preview_chips.png", math.radians(0), math.radians(55), (10, 8, 20), 46)
-render("preview_wheel.png", math.radians(0), math.radians(48), (-40, 9, 8), 50)
+render("preview_full.png", math.radians(22), math.radians(20), (-24, 17, 8), 118)
+render("preview_front.png", math.radians(0), math.radians(8), (-24, 16, 8), 122)

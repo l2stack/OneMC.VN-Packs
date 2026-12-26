@@ -211,7 +211,7 @@ def bulb(on):
 
 
 def textures():
-    t = {"felt": felt(), "cloth": grain(FELT, .05), "wood": grain("#4a1f12", .16, True),
+    t = {"felt": felt(), "help": help_board(), "cloth": grain(FELT, .05), "wood": grain("#4a1f12", .16, True),
          "leather": grain("#4c1020", .07), "gold": gold(), "ivory": grain("#f7f3e8", .025),
          "wheel": wheel_face(), "dark": grain("#2c140c", .1, True),
          "bulb_a": strip("bulb_a", [bulb(1), bulb(0)], 12), "bulb_b": strip("bulb_b", [bulb(0), bulb(1)], 12),
@@ -261,10 +261,45 @@ def cube(out, x, z, half, y0, y1, tex):
     box(out, (x - half, y0, z - half), (x + half, y1, z + half), tex)
 
 
-def leg(out, x, z):
-    for r, y0, y1, tex in ((2.6, 0, .8, "gold"), (1.6, .8, 1.6, "wood"), (1.0, 1.6, 3.2, "wood"),
-                           (1.8, 3.2, 4, "gold"), (1.4, 4, 5.2, "wood"), (2.4, 5.2, 6, "gold")):
-        ring(out, 0, r, y0, y1, tex, cx=x, cz=z)
+TILT, PIVOT = 45, 2.2          # độ nghiêng quanh trục dài (x) và độ cao tâm mặt bàn (block trên sàn)
+HELP = ("CÁCH CHƠI:  Bấm chồng chip để chọn mức  •  Chuột trái: đặt cược  •  Chuột phải: gỡ chip",
+        "Đặt cược  →  Khoá cược  →  Quay bi  →  Trả thưởng",
+        "Trúng số ăn 35  •  Tá, Cột ăn 2  •  Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 ăn 1  •  Ra 0: cửa ngoài thua")
+HELP_BOX = (-14, -10.7, 30, -6.4)
+
+
+def underside(z):
+    """Điểm đáy mặt bàn (cục bộ z, block) sau khi nghiêng -> (cao trên sàn, z thế giới)."""
+    a = math.radians(TILT)
+    return PIVOT - .25 * math.cos(a) - z * math.sin(a), -.25 * math.sin(a) + z * math.cos(a)
+
+
+def stand():
+    """Giá đỡ không nghiêng. Entity cao 1 block trên sàn: y model 0 = sàn, 8 đơn vị = 1 block."""
+    out = []
+    for x in (-12, 28):
+        posts = []
+        for local in (-1.5, 1.5):
+            height, depth = underside(local)
+            z, top = 8 + depth * 8, height * 8 + .4
+            posts.append(z)
+            for r, y0, y1, tex in ((2.6, 0, .8, "gold"), (1.8, .8, 1.6, "wood"), (1.1, 1.6, top - 2, "wood"),
+                                   (1.6, top - 2, top - 1.2, "gold"), (1.1, top - 1.2, top, "gold")):
+                ring(out, 0, r, y0, y1, tex, cx=x, cz=z)
+            ring(out, 0, 1.5, top * .5, top * .5 + .6, "gold", cx=x, cz=z)
+        box(out, (x - .6, 1.6, posts[0]), (x + .6, 2.8, posts[1]), "gold")          # thanh giằng
+    return out
+
+
+def help_board():
+    px = 32
+    x0, z0, x1, z1 = HELP_BOX
+    image = Image.new("RGBA", (int((x1 - x0) * px), 144), "#1c0d08")
+    d = ImageDraw.Draw(image)
+    d.rectangle((2, 2, image.width - 3, image.height - 3), outline=GOLD, width=4)
+    for i, (line, size, ink) in enumerate(zip(HELP, (31, 30, 30), (GOLD_LIGHT, "#ffffff", GOLD_LIGHT))):
+        d.text((image.width / 2, 30 + i * 42), line, font=font(size), fill=ink, anchor="mm")
+    return image
 
 
 def base(out, end):
@@ -285,12 +320,6 @@ def base(out, end):
         box(out, (x0, 8, g0), (x1, 8.35, g1), "gold")
     box(out, (side[0], 8, -10.8), (side[1], 9.3, 26.8), "leather")
     box(out, (side[0] + .2, 9.3, -11.2), (side[1] - .2, 9.6, 27.2), "gold")
-    for x in ((28,) if east else (-12,)):
-        for z in (-8, 24):
-            leg(out, x, z)
-    if east:
-        for z in (-8, 24):
-            leg(out, -12, z)
 
 
 def table_bet():
@@ -298,6 +327,7 @@ def table_bet():
     base(out, "east")
     box(out, (-16, 8, -10.5), (30.6, 8.02, 26.5), "cloth", only="up")
     box(out, (FELT_BOX[0], 8.05, FELT_BOX[1]), (FELT_BOX[2], 8.05, FELT_BOX[3]), "felt", only="up")
+    box(out, (HELP_BOX[0], 8.08, HELP_BOX[1]), (HELP_BOX[2], 8.08, HELP_BOX[3]), "help", only="up")
     for cid, a, b, c, e in CONTROLS:
         x, z = (a + c) / 2, (b + e) / 2
         if cid.startswith("chip"):                                      # chồng chip nổi để thấy chỗ bấm
@@ -468,7 +498,7 @@ def cull(boxes):
 
 MODELS = [("table_bet", table_bet), ("table_bowl", table_bowl), ("wheel", wheel), ("ball", ball)] + [
     (f"chip{i}", lambda i=i: chip(i)) for i in range(1, 6)] + [
-    ("marker", marker), ("dolly", dolly), ("table_bowl_win", lambda: table_bowl(True))]
+    ("marker", marker), ("dolly", dolly), ("table_bowl_win", lambda: table_bowl(True)), ("stand", stand)]
 FIRST_CMD = 7401
 
 
@@ -490,16 +520,21 @@ def preview(built, images):
     bowl = -48
     scene = [("table_bet", (0, 0, 0), 1), ("table_bowl", (bowl, 0, 0), 1), ("wheel", (bowl, 0, 0), 1),
              ("ball", (bowl + 0, 2.12, -17), .09), ("chip1", (-6, 0.1, -3), .2), ("chip5", (4, 0.1, 3), .2),
-             ("chip2", (3, 0.1, -1), .2), ("dolly", (6.0, 0.1, 9), .15)]
+             ("chip2", (3, 0.1, -1), .2), ("dolly", (6.0, 0.1, 9), .15),
+             ("stand", (0, 0, 0), 1), ("stand", (bowl, 0, 0), 1)]
     for name, (dx, dy, dz), k in scene:
         ids = []
+        tilted = name != "stand"
+        dy += (PIVOT - 1) * 8 if tilted else 0
+        pivot = [8, 8 + (PIVOT - 1) * 8, 8]
         for start, end, faces in built[name]:
             # phóng quanh tâm (8,8,8) như ItemDisplay
             a = [8 + (v - 8) * k + o for v, o in zip(start, (dx, dy, dz))]
             b = [8 + (v - 8) * k + o for v, o in zip(end, (dx, dy, dz))]
             uid = str(uuid.uuid4())
             ids.append(uid)
-            elements.append({"name": name, "type": "cube", "uuid": uid, "from": a, "to": b, "origin": [8, 8, 8],
+            elements.append({"name": name, "type": "cube", "uuid": uid, "from": a, "to": b, "origin": pivot,
+                             "rotation": [TILT if tilted else 0, 0, 0],
                              "faces": {s: {"uv": [0, 0, 16, 16],
                                            "texture": names.index(faces[s]) if s in faces else None}
                                        for s in ("north", "south", "east", "west", "up", "down")}})
@@ -524,13 +559,20 @@ def layout():
         "version": 1, "baseItem": "paper",
         "models": {name: {"customModelData": FIRST_CMD + i} for i, (name, _) in enumerate(MODELS)},
         "itemDisplayTransform": "NONE",
+        "tilt": {"degrees": TILT, "axis": "x", "pivotAboveFloor": PIVOT,
+                 "rule": "Mọi thứ trên bàn (table_bet, table_bowl, wheel, ball, chip, marker, dolly) xoay +45 độ quanh "
+                         "trục x đi qua tâm mặt bàn (z=0, cao pivotAboveFloor): y' = y*cos - z*sin, "
+                         "z' = y*sin + z*cos. Mép nam (+z, phía người chơi) thấp. Ray chọn ô phải cắt mặt phẳng "
+                         "nghiêng rồi đổi về toạ độ cục bộ. Wheel quay quanh trục pháp tuyến đã nghiêng.",
+                 "stand": "model stand đặt 2 cái, KHÔNG nghiêng, cao 1 block trên sàn, tại x=0 và x=-6 "
+                          "(cùng x với table_bet và table_bowl), scale 2"},
         "orientation": "Toạ độ x/z là model space tính bằng block, gốc ở entity table_bet. ItemDisplay vẽ model "
                        "xoay 180 độ quanh Y, nên xoay bù 180 độ để model +x = thế giới +x (kiểm trong game).",
         "scale": {"table_bet": 2, "table_bowl": 2, "table_bowl_win": 2, "wheel": 2, "ball": 0.18,
                   "chip": 0.3, "dolly": 0.3},
-        "heights": {"entityAboveFloor": 1.0, "felt": 0.006, "chipStep": 0.05, "ballTrackCenterY": 0.27,
+        "heights": {"felt": 0.006, "chipStep": 0.05, "ballTrackCenterY": 0.27,
                     "ballPocketCenterY": 0.27},
-        "tableSize": {"x": [-9.0, 3.0], "z": [-2.5, 2.5], "surfaceAboveFloor": 1.0},
+        "tableSize": {"x": [-9.0, 3.0], "z": [-2.5, 2.5]},
         "bowl": {"offset": [-6.0, 0.0, 0.0], "ballTrackRadius": 2.12, "ballPocketRadius": 1.33,
                  "wheelRadius": 2.0},
         "wheel": {"order": ORDER, "pocketAngleDeg": "index * 360/37, chiều kim đồng hồ nhìn từ trên, "
