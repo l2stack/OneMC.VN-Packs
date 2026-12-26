@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.5.0] — 2026-12-27
+sha1 zip: `de9c280fe80f2d11ec9165edc24b777f5dbc09b4`
+
+### Thêm
+- Pet: 297 model frame cho 17 animation (`custom_model_data` 7502–7798 trên `amethyst_shard`); bảng trong `source/tinhlinh/pet_frames.json`
+
+### Đổi
+- Pet: model nghỉ (7501) thu còn 91% để vừa mọi frame
+
 ## [OneMC-v2.4.0] — 2026-12-26
 sha1 zip: `d4ecc4bb209a4b2b15ea0be5e44893e800fe3fc5`
 

@@ -1,0 +1,161 @@
+{
+ "item": "amethyst_shard",
+ "item_model": "onemc:pet/tinhlinh[_<anim>_<n>]",
+ "rest_cmd": 7501,
+ "height_px": 33.25,
+ "animations": [
+  {
+   "name": "idle",
+   "loop": true,
+   "frames": 32,
+   "seconds": 4,
+   "frame_ticks": 2.5,
+   "cmd_first": 7502,
+   "cmd_last": 7533
+  },
+  {
+   "name": "fly",
+   "loop": true,
+   "frames": 10,
+   "seconds": 1.2,
+   "frame_ticks": 2.4,
+   "cmd_first": 7534,
+   "cmd_last": 7543
+  },
+  {
+   "name": "orbit_player",
+   "loop": true,
+   "frames": 48,
+   "seconds": 6,
+   "frame_ticks": 2.5,
+   "cmd_first": 7544,
+   "cmd_last": 7591
+  },
+  {
+   "name": "happy",
+   "loop": true,
+   "frames": 16,
+   "seconds": 2,
+   "frame_ticks": 2.5,
+   "cmd_first": 7592,
+   "cmd_last": 7607
+  },
+  {
+   "name": "greet",
+   "loop": true,
+   "frames": 19,
+   "seconds": 2.4,
+   "frame_ticks": 2.53,
+   "cmd_first": 7608,
+   "cmd_last": 7626
+  },
+  {
+   "name": "sleep",
+   "loop": true,
+   "frames": 32,
+   "seconds": 4,
+   "frame_ticks": 2.5,
+   "cmd_first": 7627,
+   "cmd_last": 7658
+  },
+  {
+   "name": "spawn",
+   "loop": false,
+   "frames": 14,
+   "seconds": 1.6,
+   "frame_ticks": 2.46,
+   "cmd_first": 7659,
+   "cmd_last": 7672
+  },
+  {
+   "name": "hover",
+   "loop": true,
+   "frames": 40,
+   "seconds": 5,
+   "frame_ticks": 2.5,
+   "cmd_first": 7673,
+   "cmd_last": 7712
+  },
+  {
+   "name": "idle_to_fly",
+   "loop": false,
+   "frames": 5,
+   "seconds": 0.5,
+   "frame_ticks": 2.5,
+   "cmd_first": 7713,
+   "cmd_last": 7717
+  },
+  {
+   "name": "fly_to_idle",
+   "loop": false,
+   "frames": 6,
+   "seconds": 0.6,
+   "frame_ticks": 2.4,
+   "cmd_first": 7718,
+   "cmd_last": 7723
+  },
+  {
+   "name": "idle_to_hover",
+   "loop": false,
+   "frames": 5,
+   "seconds": 0.5,
+   "frame_ticks": 2.5,
+   "cmd_first": 7724,
+   "cmd_last": 7728
+  },
+  {
+   "name": "hover_to_idle",
+   "loop": false,
+   "frames": 5,
+   "seconds": 0.5,
+   "frame_ticks": 2.5,
+   "cmd_first": 7729,
+   "cmd_last": 7733
+  },
+  {
+   "name": "idle_to_orbit",
+   "loop": false,
+   "frames": 7,
+   "seconds": 0.8,
+   "frame_ticks": 2.67,
+   "cmd_first": 7734,
+   "cmd_last": 7740
+  },
+  {
+   "name": "orbit_to_idle",
+   "loop": false,
+   "frames": 7,
+   "seconds": 0.8,
+   "frame_ticks": 2.67,
+   "cmd_first": 7741,
+   "cmd_last": 7747
+  },
+  {
+   "name": "idle_to_sleep",
+   "loop": false,
+   "frames": 12,
+   "seconds": 1.4,
+   "frame_ticks": 2.55,
+   "cmd_first": 7748,
+   "cmd_last": 7759
+  },
+  {
+   "name": "sleep_to_idle",
+   "loop": false,
+   "frames": 12,
+   "seconds": 1.4,
+   "frame_ticks": 2.55,
+   "cmd_first": 7760,
+   "cmd_last": 7771
+  },
+  {
+   "name": "despawn",
+   "loop": false,
+   "frames": 27,
+   "seconds": 3.2,
+   "frame_ticks": 2.46,
+   "cmd_first": 7772,
+   "cmd_last": 7798
+  }
+ ]
+}
