@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.3.0] — 2026-12-26
+sha1 zip: `6448739ae1a98e57c4d4ab5135b632e1e51cccf3`
+
+### Đổi
+- Roulette: bàn phẳng trở lại (bỏ nghiêng và `stand`), ngắn hơn 20%, bảng hướng dẫn nghiêng chữ to; toạ độ ô cược và khoảng cách bánh xe đổi (cần module cập nhật)
+
 ## [OneMC-v2.2.0] — 2026-12-26
 sha1 zip: `e3b3a4d835309d1c66f8bd2ab4a21776e24d9977`
 

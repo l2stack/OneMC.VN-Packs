@@ -67,5 +67,5 @@ def render(path, yaw, pitch, center, span, size=(1600, 1000)):
     image.save(HERE / path)
 
 
-render("preview_full.png", math.radians(22), math.radians(20), (-24, 17, 8), 118)
-render("preview_front.png", math.radians(0), math.radians(8), (-24, 16, 8), 122)
+render("preview_full.png", math.radians(20), math.radians(34), (-18, 9, 8), 96)
+render("preview_front.png", math.radians(0), math.radians(40), (-18, 9, 8), 88)
