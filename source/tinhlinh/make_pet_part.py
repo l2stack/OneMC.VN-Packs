@@ -83,31 +83,65 @@ def cross(a, b):
     return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
 
-def faces_of(e):
+# ---------------- texture dong (chay tren client, khong can module) ----------------
+BONE = dict(zip(baked["uuids"], baked["bones"]))
+ANIM_N, SHEET_W = 16, 256
+cells, shelf = {}, [0, 0, 0]  # key -> (x, y, rect)
+
+
+def cell(key, rect):
+    if key not in cells:
+        w, h = rect[2] - rect[0], rect[3] - rect[1]
+        if shelf[0] + w + 1 > SHEET_W:
+            shelf[0], shelf[1], shelf[2] = 0, shelf[1] + shelf[2], 0
+        cells[key] = (shelf[0], shelf[1], rect)
+        shelf[0] += w + 1
+        shelf[2] = max(shelf[2], h + 1)
+    return cells[key]
+
+
+def faces_of(uid_):
+    """ten mat -> (uv: px trong atlas / o trong sheet dong, texture)."""
+    e, bn, out = by_id[uid_], BONE[uid_], {}
     if e["type"] == "mesh":
         uv = next(iter(e["faces"].values()))["uv"]
-        return {"north": uv["a"] + uv["c"]}
-    out = {}
+        return {"north": (uv["a"] + uv["c"], "#0")}
     for name, f in e["faces"].items():
         u0, v0, u1, v1 = f["uv"]
-        if atlas.crop((min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1))).getchannel("A").getextrema()[1]:
-            out[name] = f["uv"]
+        rect = (min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1))
+        if not atlas.crop(rect).getchannel("A").getextrema()[1]:
+            continue
+        if bn.startswith("wing_spark"):
+            x, y, _ = cell(("spark", rect, int(bn[10:])), rect)
+        elif bn.startswith("wing_"):
+            right = (bn[5] == "l") == (name == "north")  # goc canh nam ben nao cua anh
+            x, y, _ = cell(("wing", rect, int(bn[-1]), right), rect)
+        elif name == "north" and (u1 - u0, v1 - v0) == (30, 27):
+            out[name] = ([0, 0, 30, 27], "#2")
+            continue
+        else:
+            out[name] = (f["uv"], "#0")
+            continue
+        out[name] = ([x + u0 - rect[0], y + v0 - rect[1], x + u1 - rect[0], y + v1 - rect[1]], "#1")
     return out
 
 
-FACES = {u: faces_of(by_id[u]) for u in baked["uuids"]}
+FACES = {u: faces_of(u) for u in baked["uuids"]}
+SHEET_H = (shelf[1] + shelf[2] + 15) // 16 * 16
+SIZES = {"#0": (side, side), "#1": (SHEET_W, SHEET_H), "#2": (32, 32)}
 
 
 def turned(faces, P):
     out = {}
-    for name, uv in faces.items():
+    for name, (uv, ref) in faces.items():
+        W, H = SIZES[ref]
         n = tuple(int(v) for v in app(P, NORMAL[name]))
         up = tuple(int(v) for v in app(P, UPDIR[name]))
         new = NAME[n]
         d = UPDIR[new]
         right = cross(d, n)
         rot = 0 if up == d else 90 if up == right else 270 if up == tuple(-v for v in right) else 180
-        face = {"uv": [round(v * 16 / side, 5) for v in uv], "texture": "#0"}
+        face = {"uv": [round(v * 16 / (H if k % 2 else W), 5) for k, v in enumerate(uv)], "texture": ref}
         if rot:
             face["rotation"] = rot
         out[new] = face
@@ -146,12 +180,27 @@ for e in cubes:
         rest.append((e["uuid"], c, tuple(b - a for a, b in zip(frm, to)), PERMS[0] if False else ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
                      "xyz"[ax] if deg else None, deg))
 
+TAU = 2 * math.pi
+BOB = {"idle": lambda k: 1.6 * math.sin(TAU * k), "fly": lambda k: 1.3 * math.sin(2 * TAU * k),
+       "orbit_player": lambda k: 2 * math.sin(3 * TAU * k), "happy": lambda k: 2 * math.sin(math.pi * k) ** 2,
+       "greet": lambda k: 1.4 * math.sin(TAU * k), "sleep": lambda k: 1.0 * math.sin(TAU * k),
+       "hover": lambda k: 2.4 * math.sin(2 * TAU * k), "despawn": lambda k: 0}
+
+
+def bob(anim, k):
+    if "_to_" in anim:  # noi muot tu nhip dau cua nguon sang dich
+        src_, dst = (("orbit_player" if n == "orbit" else n) for n in anim.split("_to_"))
+        return BOB[src_](0) * (1 - k) + BOB[dst](0) * k
+    return BOB.get(anim, lambda _: 0)(k) * 1.35
+
+
 frames = {"tinhlinh": rest}
 anims, cmd = [], CMD + 1
 for a in baked["anims"]:
     n = len(a["frames"])
     for i, f in enumerate(a["frames"]):
-        frames[f"tinhlinh_{a['name']}_{i + 1}"] = place(f)
+        dy = bob(a["name"], i / (n if a["loop"] else n - 1))
+        frames[f"tinhlinh_{a['name']}_{i + 1}"] = [(u, (p[0], p[1] + dy, p[2]), *rest_) for u, p, *rest_ in place(f)]
     ticks = a["length"] * 20 / (n if a["loop"] else n - 1)
     anims.append({"name": a["name"], "loop": a["loop"], "frames": n, "seconds": a["length"],
                   "frame_ticks": round(ticks, 2), "cmd_first": cmd, "cmd_last": cmd + n - 1})
@@ -186,13 +235,15 @@ def write(rel, data):
 
 
 if PART.exists():
-    shutil.rmtree(PART)
+    for old in [q for q in PART.rglob("*") if q.is_file()]:  # giu thu muc (Windows co the dang khoa)
+        old.unlink()
 TEXTURE = "onemc:item/pet/tinhlinh"
+TEXTURES = {"0": TEXTURE, "1": TEXTURE + "_fx", "2": TEXTURE + "_face", "particle": TEXTURE}
 entries, overrides = [], []
 for offset, (name, items) in enumerate(frames.items()):
     model = f"onemc:item/pet/{name}"
     write(f"assets/onemc/models/item/pet/{name}.json", {
-        "textures": {"0": TEXTURE, "particle": TEXTURE}, "elements": model_elements(items),
+        "textures": TEXTURES, "elements": model_elements(items),
         "display": {"gui": {"rotation": [15, 160, 0], "scale": [0.6, 0.6, 0.6]}, "ground": {"scale": [0.4, 0.4, 0.4]}}})
     write(f"assets/onemc/items/pet/{name}.json", {"model": {"type": "minecraft:model", "model": model}})
     entries.append({"threshold": CMD + offset, "model": {"type": "minecraft:model", "model": model}})
@@ -204,6 +255,67 @@ write("assets/minecraft/models/item/amethyst_shard.json", {
     "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/amethyst_shard"}, "overrides": overrides})
 (PART / "assets/onemc/textures/item/pet").mkdir(parents=True, exist_ok=True)
 tex.save(PART / "assets/onemc/textures/item/pet/tinhlinh.png")
+
+
+def fx_frame(k):
+    sheet = Image.new("RGBA", (SHEET_W, SHEET_H))
+    for key, (x, y, rect) in cells.items():
+        art = atlas.crop(rect)
+        w, h = art.size
+        if key[0] == "spark":  # chop tat, loe trang
+            v = max(0, math.sin(TAU * (2 * k / ANIM_N + key[2] * 0.377))) ** 2
+            out = Image.blend(art, Image.new("RGBA", art.size, (255, 248, 255, 255)), 0.8 * v)
+            out.putalpha(art.getchannel("A").point(lambda a: int(a * (0.12 + 0.88 * v))))
+        else:  # vo canh (bop ngang ve phia goc), nhap nho, vet sang quet qua
+            _, _, tier, right = key
+            ph = TAU * k / ANIM_N - 0.9 * tier
+            nw = max(1, round(w * (1 - 0.34 * (0.5 - 0.5 * math.cos(ph)))))
+            out = Image.new("RGBA", (w, h))
+            out.paste(art.resize((nw, h), Image.NEAREST), (w - nw if right else 0, round(2 * math.sin(ph))))
+            px, span = out.load(), w + h
+            at = (k / ANIM_N * span * 1.0 + tier * 9) % span
+            for yy in range(h):
+                for xx in range(w):
+                    r, g, b, a = px[xx, yy]
+                    if not a:
+                        continue
+                    d = abs(((w - xx if right else xx) + yy - at + span / 2) % span - span / 2)
+                    lit = max(0, 1 - d / 7) * 0.75
+                    glow = 1 + 0.18 * math.sin(ph)
+                    px[xx, yy] = (min(255, int(r * glow + (255 - r) * lit)), min(255, int(g * glow + (255 - g) * lit)),
+                                  min(255, int(b * glow + (255 - b) * lit)), min(255, int(a * (1 + 0.5 * lit))))
+        sheet.paste(out, (x, y))
+    return sheet
+
+
+folder = PART / "assets/onemc/textures/item/pet"
+strip = Image.new("RGBA", (SHEET_W, SHEET_H * ANIM_N))
+for k in range(ANIM_N):
+    strip.paste(fx_frame(k), (0, SHEET_H * k))
+strip.save(folder / "tinhlinh_fx.png")
+write("assets/onemc/textures/item/pet/tinhlinh_fx.png.mcmeta",
+      {"animation": {"frametime": 2, "interpolate": True, "width": SHEET_W, "height": SHEET_H}})
+
+# mat: mo mat / nham mat
+rect = next(tuple(f["uv"]) for e in cubes for n_, f in e["faces"].items()
+            if n_ == "north" and (f["uv"][2] - f["uv"][0], f["uv"][3] - f["uv"][1]) == (30, 27))
+face = atlas.crop(rect)
+shut = face.copy()
+skin = face.getpixel((15, 17))
+from PIL import ImageDraw
+d = ImageDraw.Draw(shut)
+for x0 in (4, 18):
+    d.rectangle([x0, 11, x0 + 7, 20], fill=skin)
+    d.line([(x0, 16), (x0 + 1, 17), (x0 + 6, 17), (x0 + 7, 16)], fill=(24, 16, 40, 255))
+blink = Image.new("RGBA", (32, 64))
+for k, art in enumerate((face, shut)):
+    cellimg = Image.new("RGBA", (32, 32), skin)
+    cellimg.paste(art, (0, 0))
+    blink.paste(cellimg, (0, 32 * k))
+blink.save(folder / "tinhlinh_face.png")
+write("assets/onemc/textures/item/pet/tinhlinh_face.png.mcmeta",
+      {"animation": {"frames": [{"index": 0, "time": 70}, {"index": 1, "time": 4}]}})
+
 meta = json.loads((ROOT / "parts/Roulette/pack.mcmeta").read_text(encoding="utf-8"))
 meta["pack"]["description"] = "Pet | OneMC.VN"
 write("pack.mcmeta", meta)

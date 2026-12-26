@@ -9,3 +9,4 @@ Model pet đi theo người chơi (module BuffPet). Một pet: **tinh linh** (nh
 - Mặt ở -Z trong file model; với ItemDisplay đặt yaw = hướng muốn nhìn (không cộng 180).
 - Model item Java chỉ xoay một trục theo bậc 22,5° nên chuyển động thô hơn bản Blockbench.
 - Gợi ý scale 0.35–0.45.
+- Cánh, hạt và chớp mắt là texture động (`tinhlinh_fx`, `tinhlinh_face` + `.mcmeta`): tự chạy trên mọi model, kể cả model nghỉ 7501.

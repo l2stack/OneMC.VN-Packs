@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.6.0] — 2026-12-27
+sha1 zip: `5a6c38445dcf0af72e976c4dcea6e93e161b8d92`
+
+### Thêm
+- Pet: texture động (cánh khép mở và phát sáng, hạt lấp lánh, chớp mắt), chạy trên client, không cần module đổi frame
+
+### Đổi
+- Pet: các frame có lại nhịp nhấp nhô của thân; CMD không đổi
+
 ## [OneMC-v2.5.0] — 2026-12-27
 sha1 zip: `de9c280fe80f2d11ec9165edc24b777f5dbc09b4`
 
