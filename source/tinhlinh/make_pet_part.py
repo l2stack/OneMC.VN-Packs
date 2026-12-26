@@ -148,18 +148,78 @@ def turned(faces, P):
     return out
 
 
-def place(frame):
+FACE_BONES = ("lid_", "joy_", "mouth")
+
+
+def parent_of(bn):
+    if bn == "body" or bn.startswith("gem"):
+        return None
+    return "head" if bn.startswith(("ear_", "puff_", "sprout")) else "body"
+
+
+def angle_between(a, b):
+    tr = sum(a[i][j] * b[i][j] for i in range(3) for j in range(3))
+    return math.degrees(math.acos(max(-1, min(1, (tr - 1) / 2))))
+
+
+def steady(state, key, m):
+    """Lam tron nhu snap() nhung giu goc cu neu goc moi chi tot hon chut it (het nhay qua lai)."""
+    best = snap(m)
+    old = state.get(key)
+    if old and angle_between(old[0], m) - angle_between(best[0], m) < 8:
+        return old
+    state[key] = best
+    return best
+
+
+def place(frame, state):
     """Danh sach (uuid, tam, kich thuoc, P, truc, do) trong khong gian model."""
+    data = {BONE[u]: (v[10:13], quat(*v[13:17])) for u, v in zip(baked["uuids"], frame)}
+    rels = {}
+
+    def bone_tf(bn):  # (truc moi, phep xoay bu, truc cu) theo chuoi xuong cha
+        if bn not in rels:
+            p, B = data[bn]
+            rel = mul(steady(state, bn, B)[0], T(B))
+            par = parent_of(bn)
+            if par:
+                np_, prel, pp = bone_tf(par)
+                new = tuple(np_[i] + app(prel, tuple(p[k] - pp[k] for k in range(3)))[i] for i in range(3))
+            else:
+                new = tuple(p)
+            rels[bn] = (new, rel, p)
+        return rels[bn]
+
     out = []
     for uid_, v in zip(baked["uuids"], frame):
-        c, s, eq, p, bq = v[0:3], v[3:6], v[6:10], v[10:13], v[13:17]
+        c, s, eq = v[0:3], v[3:6], v[6:10]
         if max(s) < 0.25 or not FACES[uid_]:
             continue
-        B, E = quat(*bq), quat(*eq)
-        Bs = snap(B)[0]
-        rel = mul(Bs, T(B))  # dua ca xuong ve goc da lam tron de cac khoi khong roi nhau
-        pos = tuple(p[i] + app(rel, tuple(c[k] - p[k] for k in range(3)))[i] for i in range(3))
-        _, P, axis, deg = snap(mul(rel, E))
+        bn = BONE[uid_]
+        # mat/mieng dung chung phep bien doi voi dau de luon nam khop trong dau khi an
+        anchor = "head" if bn.startswith(FACE_BONES) else bn
+        new, rel, old = bone_tf("body" if bn.startswith(("wing", "petal")) else anchor)
+        pos = tuple(new[i] + app(rel, tuple(c[k] - old[k] for k in range(3)))[i] for i in range(3))
+        E = quat(*eq)
+        if bn.startswith("wing_") and not bn.startswith("wing_spark"):
+            # canh: chi nghieng quanh Z; goc dap (yaw) the bang do khep be ngang -> muot, khong doi truc
+            B = data["body"][1]
+            local = mul(T(B), E)
+            f = max(0.3, math.hypot(local[0][0], local[1][0]))
+            tilt = math.degrees(math.atan2(local[1][0], local[0][0]))
+            step = max(-45.0, min(45.0, round(tilt / 22.5) * 22.5))
+            if uid_ in state and abs(tilt - state[uid_]) < 17:
+                step = state[uid_]
+            state[uid_] = step
+            _, P, axis, deg = snap(mul(mul(rel, B), axis_rot("z", step)))
+            s = (s[0] * f, s[1], s[2])
+        elif bn.startswith("petal"):
+            # vat vay: khong lay do xoe nho (lam tron thanh 22.5 trong gay vay), chi di theo than
+            _, P, axis, deg = snap(mul(rel, mul(data["body"][1], axis_rot("y", 45 * int(bn[5:])))))
+        elif bn.startswith(FACE_BONES):
+            _, P, axis, deg = steady(state, "head_face", mul(rel, data["head"][1]))
+        else:
+            _, P, axis, deg = steady(state, uid_, mul(rel, E))
         size = tuple(abs(x) for x in app(P, s))
         out.append((uid_, pos, size, P, axis, deg))
     return out
@@ -198,9 +258,10 @@ frames = {"tinhlinh": rest}
 anims, cmd = [], CMD + 1
 for a in baked["anims"]:
     n = len(a["frames"])
+    state = {}
     for i, f in enumerate(a["frames"]):
         dy = bob(a["name"], i / (n if a["loop"] else n - 1))
-        frames[f"tinhlinh_{a['name']}_{i + 1}"] = [(u, (p[0], p[1] + dy, p[2]), *rest_) for u, p, *rest_ in place(f)]
+        frames[f"tinhlinh_{a['name']}_{i + 1}"] = [(u, (p[0], p[1] + dy, p[2]), *rest_) for u, p, *rest_ in place(f, state)]
     ticks = a["length"] * 20 / (n if a["loop"] else n - 1)
     anims.append({"name": a["name"], "loop": a["loop"], "frames": n, "seconds": a["length"],
                   "frame_ticks": round(ticks, 2), "cmd_first": cmd, "cmd_last": cmd + n - 1})

@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.7.0] — 2026-12-27
+sha1 zip: `72531a0a8599cdc3bb661d0ca4daa9a7d7b5a374`
+
+### Sửa
+- Pet: mắt/miệng ẩn không còn lòi khỏi mặt, vạt váy không còn chĩa ra, bớt giật (xương con đi theo xương cha, góc ổn định giữa các frame, cánh khép mở liên tục); CMD không đổi
+
 ## [OneMC-v2.6.0] — 2026-12-27
 sha1 zip: `5a6c38445dcf0af72e976c4dcea6e93e161b8d92`
 
