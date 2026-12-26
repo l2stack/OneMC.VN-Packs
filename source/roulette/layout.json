@@ -46,7 +46,7 @@
   "table_bowl": 2,
   "table_bowl_win": 2,
   "wheel": 2,
-  "ball": 0.22,
+  "ball": 0.18,
   "chip": 0.3,
   "dolly": 0.3
  },
@@ -54,8 +54,8 @@
   "entityAboveFloor": 1.0,
   "felt": 0.006,
   "chipStep": 0.05,
-  "ballTrackCenterY": 0.29,
-  "ballPocketCenterY": 0.29
+  "ballTrackCenterY": 0.27,
+  "ballPocketCenterY": 0.27
  },
  "tableSize": {
   "x": [
@@ -74,7 +74,7 @@
    0.0,
    0.0
   ],
-  "ballTrackRadius": 2.15,
+  "ballTrackRadius": 2.12,
   "ballPocketRadius": 1.33,
   "wheelRadius": 2.0
  },

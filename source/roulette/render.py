@@ -65,4 +65,5 @@ def render(path, yaw, pitch, center, span, size=(1600, 1000)):
 
 
 render("preview_full.png", math.radians(18), math.radians(40), (-24, 6, 8), 118)
+render("preview_chips.png", math.radians(0), math.radians(55), (10, 8, 20), 46)
 render("preview_wheel.png", math.radians(0), math.radians(48), (-40, 9, 8), 50)

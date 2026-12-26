@@ -23,6 +23,7 @@ GOLD, GOLD_LIGHT, GOLD_DARK = "#e8bd47", "#ffe9a0", "#8a6418"
 color = lambda n: GREEN if n == 0 else RED if n in REDS else BLACK
 font = lambda size: ImageFont.truetype("C:/Windows/Fonts/timesbd.ttf", size)
 CHIPS = ["#b72a3c", "#2a6fc4", "#17804f", "#7b3fa8", "#c8961c"]
+CHIP_VALUES = ["1K", "10K", "100K", "1M", "10M"]   # mặc định `chips` trong config module Roulette
 # lưới cược, đơn vị model của table_bet
 ZERO_X, COL_X, ROW_Z, CW, RH = -13.5, -9.5, -6, 3, 6
 ANIMATIONS = {}
@@ -122,10 +123,23 @@ def felt():
             label((a + c) / 2, (b + e) / 2, names[cid], 46 if kind == "dozen" else 36)
     for cid, a, b, c, e in CONTROLS:
         if cid.startswith("chip"):
-            d.ellipse((*at(a, b), *at(c, e)), outline=GOLD, width=5)
-        else:
-            d.rounded_rectangle((*at(a, b), *at(c, e)), 20, fill="#2a1a0c", outline=GOLD, width=4)
-            label((a + c) / 2, (b + e) / 2, "XOÁ CƯỢC" if cid == "clear" else "CƯỢC LẠI", 26)
+            d.ellipse((*at(a, b), *at(c, e)), fill="#06281c", outline=GOLD_LIGHT, width=8)
+            continue
+        d.rounded_rectangle((*at(a, b), *at(c, e)), 22, fill="#8e1f2c" if cid == "clear" else "#1c5fae",
+                            outline=GOLD_LIGHT, width=7)
+        x, y = at(a + 1.35, (b + e) / 2)
+        if cid == "clear":                                              # thùng rác
+            d.rectangle((x - 24, y - 20, x + 24, y + 36), fill="white")
+            d.rectangle((x - 33, y - 33, x + 33, y - 22), fill="white")
+            d.rectangle((x - 12, y - 44, x + 12, y - 33), fill="white")
+            for dx in (-12, 0, 12):
+                d.line((x + dx, y - 10, x + dx, y + 26), fill="#8e1f2c", width=6)
+        else:                                                           # mũi tên lặp
+            d.arc((x - 34, y - 34, x + 34, y + 34), 20, 320, fill="white", width=12)
+            d.polygon([(x + 12, y - 40), (x + 46, y - 30), (x + 18, y - 4)], fill="white")
+        words = ("XOÁ", "CƯỢC") if cid == "clear" else ("CƯỢC", "LẠI")
+        for i, word in enumerate(words):
+            label((a + c) / 2 + 1.2, (b + e) / 2 - .62 + i * 1.24, word, 28)
     return image
 
 
@@ -173,6 +187,16 @@ def chip_face(c):
     return image
 
 
+def chip_top(i):
+    """Mặt trên chồng chip bày sẵn để chọn: màu chip + mệnh giá."""
+    image = chip_face(CHIPS[i]).resize((256, 256), Image.NEAREST)
+    d = ImageDraw.Draw(image)
+    d.ellipse((44, 44, 211, 211), fill="#fff6dc", outline=GOLD_DARK, width=8)
+    text = CHIP_VALUES[i]
+    d.text((128, 128), text, font=font(88 if len(text) < 3 else 66), fill=shade(CHIPS[i], .8), anchor="mm")
+    return image
+
+
 def marker_frames():
     frames = []
     for k in (1.0, .8, .55, .8):
@@ -196,6 +220,7 @@ def textures():
          "marker": strip("marker", marker_frames(), 4)}
     for i, c in enumerate(CHIPS, 1):
         t[f"chip{i}"], t[f"chip{i}_side"] = chip_face(c), grain(c, .06)
+        t[f"chip{i}_top"] = chip_top(i - 1)
     return t
 
 
@@ -254,8 +279,9 @@ def base(out, end):
     box(out, (cap[0], 7.1, -12), (cap[1], 7.5, 28), "gold")
     side = (30.6, 31.6) if east else (-15.6, -14.6)
     for z0, z1, g0, g1 in ((-12, -10.8, -10.8, -10.5), (26.8, 28, 26.5, 26.8)):
-        box(out, (x0, 8, z0), (x1, 9.3, z1), "leather")
-        box(out, (x0, 9.3, z0 + .35), (x1, 9.6, z1 - .35), "gold")
+        top = 9.3 if z0 < 0 else 8.35            # thành phía người chơi (nam) thấp để không che nút
+        box(out, (x0, 8, z0), (x1, top, z1), "leather")
+        box(out, (x0, top, z0 + .35), (x1, top + .3, z1 - .35), "gold")
         box(out, (x0, 8, g0), (x1, 8.35, g1), "gold")
     box(out, (side[0], 8, -10.8), (side[1], 9.3, 26.8), "leather")
     box(out, (side[0] + .2, 9.3, -11.2), (side[1] - .2, 9.6, 27.2), "gold")
@@ -272,6 +298,18 @@ def table_bet():
     base(out, "east")
     box(out, (-16, 8, -10.5), (30.6, 8.02, 26.5), "cloth", only="up")
     box(out, (FELT_BOX[0], 8.05, FELT_BOX[1]), (FELT_BOX[2], 8.05, FELT_BOX[3]), "felt", only="up")
+    for cid, a, b, c, e in CONTROLS:
+        x, z = (a + c) / 2, (b + e) / 2
+        if cid.startswith("chip"):                                      # chồng chip nổi để thấy chỗ bấm
+            i = int(cid[4:])
+            for k in range(3):                                          # 3 đồng, xen viền trắng
+                ring(out, 0, 1.75, 8.05 + k * .4, 8.35 + k * .4, f"chip{i}_side", cx=x, cz=z)
+                ring(out, 0, 1.65, 8.35 + k * .4, 8.45 + k * .4, "ivory", cx=x, cz=z)
+            box(out, (x - 1.75, 9.26, z - 1.75), (x + 1.75, 9.26, z + 1.75), f"chip{i}_top", only="up")
+        else:                                                           # khung vàng nổi quanh nút
+            for start, end in (((a, b), (c, b + .25)), ((a, e - .25), (c, e)),
+                               ((a, b + .25), (a + .25, e - .25)), ((c - .25, b + .25), (c, e - .25))):
+                box(out, (start[0], 8.05, start[1]), (end[0], 8.4, end[1]), "gold")
     return out
 
 
@@ -288,7 +326,7 @@ def table_bowl(fast=False):
     for i, x, z in around(24, 19.3, 7.5):
         name = ("bulb_fast_" if fast else "bulb_") + "ab"[i % 2]
         cube(out, x, z, .3, 10.8, 11.4, name)
-    for i, x, z in around(8, 17.7, 22.5):                               # con chặn hình thoi
+    for i, x, z in around(8, 18.25, 22.5):                               # con chặn hình thoi
         cube(out, x, z, .35, 9.4, 9.85, "gold")
     return out
 
@@ -298,7 +336,7 @@ def wheel():
     ring(out, 0, 16, 8.15, 9.35, "gold")
     box(out, (-8, 9.42, -8), (24, 9.42, 24), "wheel", only="up")
     for i, x, z in around(37, 10.6, 360 / 74):                            # vách ngăn hốc
-        cube(out, x, z, .25, 9.42, 9.85, "gold")
+        cube(out, x, z, .15, 9.42, 9.85, "gold")
     for r, y0, y1, tex in ((6.6, 9.42, 10, "wood"), (6.9, 9.42, 9.7, "gold"), (5, 10, 10.6, "wood"),
                            (3.4, 10.6, 11.2, "gold"), (1.6, 11.2, 12, "wood"), (1, 12, 14.4, "gold")):
         ring(out, 0, r, y0, y1, tex, step=.4)
@@ -358,6 +396,76 @@ def dolly():
     return out
 
 
+AXIS = {"east": (0, 1), "west": (0, -1), "up": (1, 1), "down": (1, -1), "south": (2, 1), "north": (2, -1)}
+
+
+def visible(rect, covers):
+    """Phần hình chữ nhật (u0, v0, u1, v1) không bị che, gộp lại thành ít mảnh."""
+    us = sorted({rect[0], rect[2], *[min(max(c[i], rect[0]), rect[2]) for c in covers for i in (0, 2)]})
+    vs = sorted({rect[1], rect[3], *[min(max(c[i], rect[1]), rect[3]) for c in covers for i in (1, 3)]})
+    parts = []
+    for v0, v1 in zip(vs, vs[1:]):
+        run = None
+        for u0, u1 in zip(us, us[1:]):
+            u, v = (u0 + u1) / 2, (v0 + v1) / 2
+            if any(c[0] < u < c[2] and c[1] < v < c[3] for c in covers):
+                run = None
+            elif run:
+                run[2] = u1
+            else:
+                run = [u0, v0, u1, v1]
+                parts.append(run)
+    merged = []
+    for part in parts:
+        for old in merged:
+            if old[0] == part[0] and old[2] == part[2] and old[3] == part[1]:
+                old[3] = part[3]
+                break
+        else:
+            merged.append(part)
+    return merged
+
+
+def cull(boxes):
+    """Bỏ mặt nằm khuất trong khối khác; mặt đồng phẳng chồng nhau thì khối thêm sau được vẽ (hết nhấp nháy)."""
+    solid = [all(b[1][i] - b[0][i] > 1e-6 for i in range(3)) for b in boxes]
+    out = []
+    for n, (start, end, faces) in enumerate(boxes):
+        kept, extra = {}, []
+        for side, tex in faces.items():
+            axis, sign = AXIS[side]
+            a, b = [i for i in range(3) if i != axis]
+            p = end[axis] if sign > 0 else start[axis]
+            covers, clash = [], False
+            for m, (s2, e2, f2) in enumerate(boxes):
+                if m == n or not solid[m]:
+                    continue
+                low, high = (s2[axis], e2[axis]) if sign > 0 else (-e2[axis], -s2[axis])
+                q = p * sign
+                outward = low <= q + 1e-6 and high > q + 1e-6
+                flush = abs(high - q) < 1e-6 and m > n and side in f2
+                if outward or flush:
+                    covers.append((s2[a], s2[b], e2[a], e2[b]))
+                    if (flush and f2[side] != tex and min(end[a], e2[a]) - max(start[a], s2[a]) > 1e-6
+                            and min(end[b], e2[b]) - max(start[b], s2[b]) > 1e-6):
+                        clash = True
+            parts = visible((start[a], start[b], end[a], end[b]), covers)
+            if not parts:
+                continue
+            if not clash:               # che một phần mà không nhấp nháy: giữ nguyên một mặt là rẻ nhất
+                kept[side] = tex
+                continue
+            for u0, v0, u1, v1 in parts:
+                lo, hi = [0, 0, 0], [0, 0, 0]
+                lo[axis] = hi[axis] = p
+                lo[a], hi[a], lo[b], hi[b] = u0, u1, v0, v1
+                extra.append((lo, hi, {side: tex}))
+        if kept:
+            out.append((start, end, kept))
+        out.extend(extra)
+    return out
+
+
 MODELS = [("table_bet", table_bet), ("table_bowl", table_bowl), ("wheel", wheel), ("ball", ball)] + [
     (f"chip{i}", lambda i=i: chip(i)) for i in range(1, 6)] + [
     ("marker", marker), ("dolly", dolly), ("table_bowl_win", lambda: table_bowl(True))]
@@ -381,8 +489,8 @@ def preview(built, images):
     elements, groups = [], []
     bowl = -48
     scene = [("table_bet", (0, 0, 0), 1), ("table_bowl", (bowl, 0, 0), 1), ("wheel", (bowl, 0, 0), 1),
-             ("ball", (bowl + 0, 2.2, -17.2), .11), ("chip1", (-6, 0.1, 17), .2), ("chip5", (4, 0.1, 3), .2),
-             ("chip2", (-9.5, 0.1, 16.6), .2), ("dolly", (6.0, 0.1, 9), .15)]
+             ("ball", (bowl + 0, 2.12, -17), .09), ("chip1", (-6, 0.1, -3), .2), ("chip5", (4, 0.1, 3), .2),
+             ("chip2", (3, 0.1, -1), .2), ("dolly", (6.0, 0.1, 9), .15)]
     for name, (dx, dy, dz), k in scene:
         ids = []
         for start, end, faces in built[name]:
@@ -418,12 +526,12 @@ def layout():
         "itemDisplayTransform": "NONE",
         "orientation": "Toạ độ x/z là model space tính bằng block, gốc ở entity table_bet. ItemDisplay vẽ model "
                        "xoay 180 độ quanh Y, nên xoay bù 180 độ để model +x = thế giới +x (kiểm trong game).",
-        "scale": {"table_bet": 2, "table_bowl": 2, "table_bowl_win": 2, "wheel": 2, "ball": 0.22,
+        "scale": {"table_bet": 2, "table_bowl": 2, "table_bowl_win": 2, "wheel": 2, "ball": 0.18,
                   "chip": 0.3, "dolly": 0.3},
-        "heights": {"entityAboveFloor": 1.0, "felt": 0.006, "chipStep": 0.05, "ballTrackCenterY": 0.29,
-                    "ballPocketCenterY": 0.29},
+        "heights": {"entityAboveFloor": 1.0, "felt": 0.006, "chipStep": 0.05, "ballTrackCenterY": 0.27,
+                    "ballPocketCenterY": 0.27},
         "tableSize": {"x": [-9.0, 3.0], "z": [-2.5, 2.5], "surfaceAboveFloor": 1.0},
-        "bowl": {"offset": [-6.0, 0.0, 0.0], "ballTrackRadius": 2.15, "ballPocketRadius": 1.33,
+        "bowl": {"offset": [-6.0, 0.0, 0.0], "ballTrackRadius": 2.12, "ballPocketRadius": 1.33,
                  "wheelRadius": 2.0},
         "wheel": {"order": ORDER, "pocketAngleDeg": "index * 360/37, chiều kim đồng hồ nhìn từ trên, "
                   "0 độ = model -z (bắc)"},
@@ -455,7 +563,7 @@ def main():
             save(path.with_name(path.name + ".mcmeta"), ANIMATIONS[name])
     built, overrides, entries = {}, [], []
     for i, (name, make) in enumerate(MODELS):
-        built[name] = make()
+        built[name] = cull(make())
         used = sorted({t for _, _, faces in built[name] for t in faces.values()})
         elements = []
         for start, end, faces in built[name]:

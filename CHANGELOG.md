@@ -2,6 +2,13 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.1.1] — 2026-12-26
+sha1 zip: `ff0733794172e49106b933f3fe92271f7eb0bbc4`
+
+### Đổi
+- Roulette: vùng chọn chip có chồng chip kèm mệnh giá, nút Xoá cược / Cược lại có biểu tượng; thành bàn phía người chơi thấp hơn
+- Roulette: bỏ mặt khuất, hết mặt chồng gây nhấp nháy; bi nhỏ hơn để vừa hốc (layout.json: ball 0.18, độ cao 0.27, bán kính đường bi 2.12)
+
 ## [OneMC-v2.1.0] — 2026-12-26
 sha1 zip: `3dc82144c6018cf597ac229154172a31887701ca`
 
