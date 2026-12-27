@@ -2,6 +2,16 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.9.0] — 2026-12-27
+
+sha1 zip: `daae3d3e579bf4ba515cd6c7f5ec0d407d42b569`
+
+### Thêm
+- 49 pet mới, nâng pack Pet lên 54 pet + tinh linh (7 thần thoại, 11 huyền thoại, 15 sử thi, 21 thường — tính cả 5 pet của v2.8.0), mỗi con đủ 17 animation. Bảng CMD ở `docs/Pet.md`.
+
+### Đổi
+- Pet được làm nhẹ cho máy yếu: dùng chung model giữa các frame cùng thế đứng, bỏ mặt bị che kín, texture động tách riêng. 5 pet của v2.8.0 giữ nguyên CMD nhưng một số animation ít frame hơn.
+
 ## [OneMC-v2.8.0] — 2026-12-27
 sha1 zip: `e5f391d63a0597dcb8a0c2f98600ecbbeec484db`
 

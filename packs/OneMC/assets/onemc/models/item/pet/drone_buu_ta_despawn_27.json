@@ -1,1 +1,0 @@
-{"textures":{"0":"onemc:item/pet/drone_buu_ta","particle":"onemc:item/pet/drone_buu_ta"},"elements":[{"from":[8,8,8],"to":[8,8,8],"faces":{"north":{"uv":[0,0,0,0],"texture":"#0"}}}],"display":{"gui":{"rotation":[15,160,0],"scale":[0.6,0.6,0.6]},"ground":{"scale":[0.4,0.4,0.4]}}}

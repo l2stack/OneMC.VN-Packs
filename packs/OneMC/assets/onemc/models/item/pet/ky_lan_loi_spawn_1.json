@@ -1,0 +1,1 @@
+{"textures":{"0":"onemc:item/pet/ky_lan_loi","1":"onemc:item/pet/ky_lan_loi_fx","particle":"onemc:item/pet/ky_lan_loi"},"elements":[{"from":[8,8,8],"to":[8,8,8],"faces":{"north":{"uv":[0,0,0,0],"texture":"#0"}}}],"display":{"gui":{"rotation":[15,160,0],"scale":[0.6,0.6,0.6]},"ground":{"scale":[0.4,0.4,0.4]}}}
