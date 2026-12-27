@@ -14,7 +14,6 @@ Kho lưu trữ resource pack công khai của máy chủ **onemc.vn** (https://w
 | **OneMC** | MỘT pack chung cho cả server, gộp từ các pack thành phần bên dưới (module RSPAPI gửi và theo dõi) | Java 1.20.5 → 26.3 | [docs/OneMC.md](docs/OneMC.md) |
 | ↳ **TaiXiu** (`parts/TaiXiu`) | Game Tài Xỉu (giao diện bàn chơi, âm thanh, logo ánh kim, bảng luật) | cùng | [docs/TaiXiu.md](docs/TaiXiu.md) |
 | ↳ **JackPot** (`parts/JackPot`) | Máy xèng JackPot bàn 3 và bàn 5 cuộn (giao diện, hoạt cảnh cuộn quay, âm thanh) | cùng | [docs/JackPot.md](docs/JackPot.md) |
-| ↳ **Pet** (`parts/Pet`) | Model pet đi theo người chơi (tinh linh) | cùng | [docs/Pet.md](docs/Pet.md) |
 
 Từ `OneMC-v1.0.0` chỉ phát hành pack **OneMC**; release `TaiXiu-v*`, `JackPot-v*` cũ vẫn tải được cho module bản cũ.
 
@@ -25,7 +24,7 @@ Bản đóng gói sẵn (`OneMC-pack.zip`) nằm ở mục **[Releases](../../re
 1. Vào [Releases](../../releases), tải `OneMC-pack.zip` của phiên bản mới nhất.
 2. Hoặc dùng thẳng link của release làm URL pack cho máy chủ, ví dụ trong `server.properties`:
    ```properties
-   resource-pack=https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v2.3.1/OneMC-pack.zip
+   resource-pack=https://github.com/l2stack/OneMC.VN-Packs/releases/download/OneMC-v3.0.0/OneMC-pack.zip
    resource-pack-sha1=0d8b05ceb79ebdcc10df34ee01bf9b2029cd63b9
    ```
 3. **Luôn kiểm sha1** (`sha1sum OneMC-pack.zip`) và đặt đúng `sha1` khi cấu hình; sha1 ghi ở ghi chú của từng release và ở [`packs/OneMC.sha1`](packs/OneMC.sha1).

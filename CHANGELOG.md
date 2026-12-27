@@ -2,6 +2,14 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v3.0.0] — 2026-12-27
+
+sha1 zip: `0d8b05ceb79ebdcc10df34ee01bf9b2029cd63b9`
+
+### Bỏ
+- Toàn bộ pack thành phần Pet (54 pet và tinh linh): model, texture, animation, `item_model` `onemc:pet/*` và các `custom_model_data` của pet trên `amethyst_shard` (7501–7798, từ 8001 trở lên), kèm `docs/Pet.md`. Linh vật của module Mascot chuyển sang đầu người chơi nên không cần resource pack.
+- Pack từ 33,4 MB còn 12,7 MB; nội dung trùng từng byte với OneMC-v2.3.1 (TaiXiu, JackPot, TienLen, Tools, Roulette).
+
 ## [OneMC-v2.11.0] — 2026-12-27
 
 sha1 zip: `31b8662e2680f3d2ebb5a8182eaf039286b2b3c7`
