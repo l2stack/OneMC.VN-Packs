@@ -4,7 +4,7 @@ frames.json.gz do bake_frames.js ghi tu Blockbench (nen gzip). Model item Java c
 nen moi xuong/khoi duoc lam tron ve goc gan nhat (kem hoan vi mat cho cac goc 90/180). Vi tri goc (root) bi bo:
 module tu di chuyen entity.
 """
-import base64, gzip, io, itertools, json, math, shutil
+import base64, gzip, io, itertools, json, math, shutil, sys
 from pathlib import Path
 from PIL import Image
 
@@ -254,20 +254,34 @@ def bob(anim, k):
     return BOB.get(anim, lambda _: 0)(k) * 1.35
 
 
-frames = {"tinhlinh": rest}
+sys.path.insert(0, str(ROOT / "source" / "pets"))
+import compose
+
+LENGTH = {a["name"]: (len(a["frames"]), a["loop"], a["length"]) for a in baked["anims"]}
+posed = {}  # (anim, frame) -> khoi; ("", 0) la the nghi
+posed["", 0] = rest
 anims, cmd = [], CMD + 1
 for a in baked["anims"]:
     n = len(a["frames"])
     state = {}
     for i, f in enumerate(a["frames"]):
-        dy = bob(a["name"], i / (n if a["loop"] else n - 1))
-        frames[f"tinhlinh_{a['name']}_{i + 1}"] = [(u, (p[0], p[1] + dy, p[2]), *rest_) for u, p, *rest_ in place(f, state)]
+        dy = round(bob(a["name"], i / (n if a["loop"] else n - 1)) / compose.ROOT_STEP) * compose.ROOT_STEP
+        posed[a["name"], i] = [(u, (p[0], p[1] + dy, p[2]), *rest_) for u, p, *rest_ in place(f, state)]
     ticks = a["length"] * 20 / (n if a["loop"] else n - 1)
     anims.append({"name": a["name"], "loop": a["loop"], "frames": n, "seconds": a["length"],
                   "frame_ticks": round(ticks, 2), "cmd_first": cmd, "cmd_last": cmd + n - 1})
     cmd += n
 
-reach = max(abs(pos[i] - mid[i]) + size[i] / 2 for els in frames.values() for _, pos, size, *_ in els for i in range(3))
+def pick(step):
+    out = {"tinhlinh": rest}
+    for name, (n, _, _) in LENGTH.items():
+        for i in range(n):
+            out[f"tinhlinh_{name}_{i + 1}"] = posed[compose.source(name, i, step, LENGTH)]
+    return out
+
+
+frames, legacy = pick(compose.STEP), pick(compose.LEGACY_STEP)
+reach = max(abs(pos[i] - mid[i]) + size[i] / 2 for els in posed.values() for _, pos, size, *_ in els for i in range(3))
 K = min(1.0, 23.0 / reach)
 
 
@@ -275,18 +289,30 @@ def move(p):
     return [round((p[i] - mid[i]) * K + 8, 3) for i in range(3)]
 
 
-def model_elements(items):
-    out = []
-    for uid_, pos, size, P, axis, deg in items:
-        el = {"from": move([pos[i] - size[i] / 2 for i in range(3)]), "to": move([pos[i] + size[i] / 2 for i in range(3)]),
-              "faces": turned(FACES[uid_], P)}
-        if axis and deg:
-            el["rotation"] = {"angle": deg, "axis": axis, "origin": move(pos)}
-        out.append(el)
-    if not out:  # frame da bien mat hoan toan
-        out = [{"from": [8, 8, 8], "to": [8, 8, 8], "faces": {"north": {"uv": [0, 0, 0, 0], "texture": "#0"}}}]
-    assert all(-16 <= v <= 32 for e in out for key in ("from", "to") for v in e[key])
-    return out
+def solid_box(uid_):
+    """Khoi duc ca 6 mat (dung de bo mat bi no che)."""
+    faces = FACES[uid_]
+    return len(faces) == 6 and all(
+        ref == "#2" or ref == "#0" and tex.crop((min(uv[0], uv[2]), min(uv[1], uv[3]), max(uv[0], uv[2]), max(uv[1], uv[3])))
+        .getchannel("A").getextrema()[0] == 255 for uv, ref in faces.values())
+
+
+SOLID = {u for u in baked["uuids"] if solid_box(u)}
+done = {}
+
+
+def elements(items):
+    if id(items) not in done:
+        out = []
+        for uid_, pos, size, P, axis, deg in items:
+            el = {"from": move([pos[i] - size[i] / 2 for i in range(3)]), "to": move([pos[i] + size[i] / 2 for i in range(3)]),
+                  "faces": turned(FACES[uid_], P)}
+            if axis and deg:
+                el["rotation"] = {"angle": deg, "axis": axis, "origin": move(pos)}
+            assert all(-16 <= v <= 32 for key in ("from", "to") for v in el[key])
+            out.append((uid_, el, uid_ in SOLID))
+        done[id(items)] = out
+    return done[id(items)]
 
 
 def write(rel, data):
@@ -300,15 +326,13 @@ if PART.exists():
         old.unlink()
 TEXTURE = "onemc:item/pet/tinhlinh"
 TEXTURES = {"0": TEXTURE, "1": TEXTURE + "_fx", "2": TEXTURE + "_face", "particle": TEXTURE}
-entries, overrides = [], []
-for offset, (name, items) in enumerate(frames.items()):
-    model = f"onemc:item/pet/{name}"
-    write(f"assets/onemc/models/item/pet/{name}.json", {
-        "textures": TEXTURES, "elements": model_elements(items),
-        "display": {"gui": {"rotation": [15, 160, 0], "scale": [0.6, 0.6, 0.6]}, "ground": {"scale": [0.4, 0.4, 0.4]}}})
-    write(f"assets/onemc/items/pet/{name}.json", {"model": {"type": "minecraft:model", "model": model}})
-    entries.append({"threshold": CMD + offset, "model": {"type": "minecraft:model", "model": model}})
-    overrides.append({"predicate": {"custom_model_data": CMD + offset}, "model": model})
+new, old, parts, wholes = compose.emit(
+    write, "tinhlinh", TEXTURES,
+    {"gui": {"rotation": [15, 160, 0], "scale": [0.6, 0.6, 0.6]}, "ground": {"scale": [0.4, 0.4, 0.4]}},
+    {name: elements(items) for name, items in frames.items()}, {name: elements(items) for name, items in legacy.items()})
+write("assets/onemc/items/pet/tinhlinh.json", {"model": new["tinhlinh"]})
+entries = [{"threshold": at, "model": model} for at, model in compose.ranges(CMD, list(new.values()))]
+overrides = [{"predicate": {"custom_model_data": at}, "model": model} for at, model in compose.ranges(CMD, list(old.values()))]
 write("assets/minecraft/items/amethyst_shard.json", {"model": {
     "type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0,
     "fallback": {"type": "minecraft:model", "model": "minecraft:item/amethyst_shard"}, "entries": entries}})
@@ -381,8 +405,8 @@ meta = json.loads((ROOT / "parts/Roulette/pack.mcmeta").read_text(encoding="utf-
 meta["pack"]["description"] = "Pet | OneMC.VN"
 write("pack.mcmeta", meta)
 (HERE / "pet_frames.json").write_text(json.dumps({
-    "item": "amethyst_shard", "item_model": "onemc:pet/tinhlinh[_<anim>_<n>]", "rest_cmd": CMD,
+    "item": "amethyst_shard", "item_model": "onemc:pet/tinhlinh", "rest_cmd": CMD,
     "height_px": round((hi[1] - lo[1]) * K, 2), "animations": anims}, indent=1) + "\n", encoding="utf-8", newline="\n")
-print(len(frames), "models, K =", round(K, 4), "cmd", CMD, "->", cmd - 1)
+print(len(frames), "frames,", parts, "phan +", wholes, "client cu, K =", round(K, 4), "cmd", CMD, "->", cmd - 1)
 for a in anims:
     print(a["name"], a["frames"], a["frame_ticks"], a["cmd_first"], a["cmd_last"], "loop" if a["loop"] else "once")

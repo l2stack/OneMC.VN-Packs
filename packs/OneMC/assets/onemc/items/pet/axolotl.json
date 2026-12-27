@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/axolotl"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/axolotl_p0"},{"type":"minecraft:model","model":"onemc:item/pet/axolotl_p1"},{"type":"minecraft:model","model":"onemc:item/pet/axolotl_p2"},{"type":"minecraft:model","model":"onemc:item/pet/axolotl_p3"}]}}

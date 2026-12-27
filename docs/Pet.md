@@ -4,7 +4,7 @@ Model pet đi theo người chơi (module BuffPet). Pet nguyên bản của OneM
 
 - Nguồn: `source/tinhlinh/tinhlinh_01_v6.bbmodel` → `bake_frames.js` (chạy trong Blockbench, ghi `frames.json`, nén thành `frames.json.gz`) → `python source/tinhlinh/make_pet_part.py` → `parts/Pet/`.
 - Bảng frame, CMD và nhịp của từng animation: [`source/tinhlinh/pet_frames.json`](../source/tinhlinh/pet_frames.json).
-- 1.21.4+: `item_model` = `onemc:pet/tinhlinh` (nghỉ) hoặc `onemc:pet/tinhlinh_<anim>_<n>`; mọi bản: `amethyst_shard` + `custom_model_data` 7501 (nghỉ), 7502–7798 (frame).
+- 1.21.4+: `item_model` = `onemc:pet/tinhlinh` (chỉ thế nghỉ); đổi frame ở mọi bản bằng `amethyst_shard` + `custom_model_data` 7501 (nghỉ), 7502–7798 (frame).
 - Animation chạy bằng cách module đổi model theo `frame_ticks`. Vị trí (bay vòng, lượn) do module di chuyển entity; model không chứa dịch chuyển gốc.
 - Mặt ở -Z trong file model; với ItemDisplay đặt yaw = hướng muốn nhìn (không cộng 180).
 - Model item Java chỉ xoay một trục theo bậc 22,5° nên chuyển động thô hơn bản Blockbench.
@@ -89,6 +89,6 @@ Model pet đi theo người chơi (module BuffPet). Pet nguyên bản của OneM
 
 - 7 pet thần thoại có thêm `attack` (12 frame, chạy một lần, mỗi frame khoảng 1,45 tick, CMD nghỉ +298 … +309), bắt đầu và kết thúc ở thế `idle`. Chiêu bay theo hướng mặt pet.
 - Cùng 17 animation và cách đổi frame như tinh linh; CMD từng frame: [`source/pets/pets_pack.json`](../source/pets/pets_pack.json).
-- `item_model` = `onemc:pet/<id>` hoặc `onemc:pet/<id>_<anim>_<n>`.
+- `item_model` = `onemc:pet/<id>` (thế nghỉ); frame đổi bằng `custom_model_data`.
 - Dựng lại: `python source/tinhlinh/make_pet_part.py` rồi `python source/pets/make_pets_pack.py`.
-- Để máy yếu chạy được (`source/pets/slim.py`): frame cùng thế đứng dùng chung model, bỏ mặt bị che kín, texture động tách riêng còn 4 frame. CMD không đổi.
+- Để máy 2 GB chạy được (`source/pets/compose.py`, v2.11.0): client 1.21.4+ ghép frame bằng `minecraft:composite` từ tối đa 4 bộ phận dùng chung; client cũ hơn dùng model nguyên khối ít thế đứng hơn. Bỏ mặt bị che kín, texture động tách riêng còn 4 frame. CMD không đổi.

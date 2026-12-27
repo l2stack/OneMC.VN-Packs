@@ -1,6 +1,6 @@
 {
  "item": "amethyst_shard",
- "item_model": "onemc:pet/tinhlinh[_<anim>_<n>]",
+ "item_model": "onemc:pet/tinhlinh",
  "rest_cmd": 7501,
  "height_px": 32.82,
  "animations": [

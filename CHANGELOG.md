@@ -2,6 +2,17 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.11.0] — 2026-12-27
+
+sha1 zip: `31b8662e2680f3d2ebb5a8182eaf039286b2b3c7`
+
+### Đổi
+- Làm nhẹ pack Pet (cả tinh linh) cho máy cấp 2 GB RAM: client 1.21.4+ ghép mỗi frame từ các bộ phận dùng chung (`minecraft:composite`), số mặt phải nạp còn khoảng 0,8 triệu (v2.10.0: 1,9 triệu). CMD giữ nguyên.
+- Animation ít thế đứng hơn (`idle`, `sleep`, `greet`, `despawn` thưa rõ nhất); client dưới 1.21.4 dùng model nguyên khối còn thưa hơn.
+
+### Bỏ
+- `item_model` theo từng frame (`onemc:pet/<id>_<anim>_<n>`); còn `onemc:pet/<id>` là thế nghỉ. Đổi frame bằng `custom_model_data`.
+
 ## [OneMC-v2.10.0] — 2026-12-27
 
 sha1 zip: `0d2f59666c0338f3c74794c7667a1d94c3b3496a`

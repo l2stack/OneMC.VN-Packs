@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/loi_tinh_van"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/loi_tinh_van_p0"},{"type":"minecraft:model","model":"onemc:item/pet/loi_tinh_van_p1"},{"type":"minecraft:model","model":"onemc:item/pet/loi_tinh_van_p2"},{"type":"minecraft:model","model":"onemc:item/pet/loi_tinh_van_p3"}]}}

@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/phin_ca_phe"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/phin_ca_phe_p0"},{"type":"minecraft:model","model":"onemc:item/pet/phin_ca_phe_p1"},{"type":"minecraft:model","model":"onemc:item/pet/phin_ca_phe_p2"},{"type":"minecraft:model","model":"onemc:item/pet/phin_ca_phe_p3"}]}}

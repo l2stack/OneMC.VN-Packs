@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/trong_dong"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/trong_dong_p0"},{"type":"minecraft:model","model":"onemc:item/pet/trong_dong_p1"},{"type":"minecraft:model","model":"onemc:item/pet/trong_dong_p2"}]}}

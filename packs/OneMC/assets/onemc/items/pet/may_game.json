@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/may_game"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/may_game_p0"},{"type":"minecraft:model","model":"onemc:item/pet/may_game_p1"},{"type":"minecraft:model","model":"onemc:item/pet/may_game_p2"}]}}

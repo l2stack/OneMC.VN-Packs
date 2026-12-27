@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/gau_truc_do"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/gau_truc_do_p0"},{"type":"minecraft:model","model":"onemc:item/pet/gau_truc_do_p1"},{"type":"minecraft:model","model":"onemc:item/pet/gau_truc_do_p2"}]}}

@@ -1,50 +1,46 @@
-"""Lam nhe pet khi dua vao pack (may yeu). Khong doi bang CMD nen module khong phai sua.
+"""Lay the dung va texture cua pet cho pack. Phan giam RAM (dung chung bo phan) o compose.py.
 
-1. frames(): nhieu frame cung dung mot the dung -> ghi chung 1 model.
-2. cull(): bo mat bi mot khoi duc khac che kin.
-3. split(): tach texture tinh (1 anh) khoi phan dong (4 frame, khong noi suy).
+1. frames(): nhieu frame cung dung mot the dung.
+2. split(): tach texture tinh (1 anh) khoi phan dong (4 frame, khong noi suy).
 """
-import math
-
 from PIL import Image
 
+from compose import ROOT_STEP, source
 from engine import place
 from petkit import ANIMS
 
-STEP = {"idle": 2, "fly": 1, "happy": 1, "greet": 2, "sleep": 4, "spawn": 2, "despawn": 2,
-        "idle_to_sleep": 4, "sleep_to_idle": 4}
 LENGTH = {name: (n, loop, seconds) for name, n, loop, seconds in ANIMS}
 LENGTH["attack"] = (12, False, 0.8)  # chi pet co attack.apply
 
 
-def source(name, i):
-    """Frame i cua animation `name` hien the dung nao: (animation goc, chi so frame goc)."""
-    n, loop, seconds = LENGTH[name]
-    if name == "orbit_player":  # dung lai nhip bay
-        m, _, period = LENGTH["fly"]
-        return "fly", int(i * seconds / n / period * m) % m
-    if name == "hover":  # dung lai nhip dung cho
-        m = LENGTH["idle"][0]
-        return source("idle", int(i * m / n))
-    if "_to_" in name and name not in STEP:  # chuyen canh ngan: nua dau giu the cu, nua sau sang the moi
-        a, b = name.split("_to_")
-        return source({"orbit": "orbit_player"}.get(a if i < n / 2 else b, a if i < n / 2 else b), 0)
-    step = STEP.get(name, 1)
-    if not loop and i == n - 1:  # frame cuoi giu dung
-        return name, i
-    return name, i // step * step
+def snap_root(p):
+    """Lam tron do nhun cua than de bo phan dung yen trung nhau giua cac frame."""
+    pose = p.pose
+
+    def snapped(anim, bn, k):
+        out = pose(anim, bn, k)
+        if bn == "root" and "position" in out:
+            out = dict(out)
+            out["position"] = tuple(round(v / ROOT_STEP) * ROOT_STEP for v in out["position"])
+        return out
+
+    p.pose = snapped
 
 
-def frames(p):
-    """{ten model: danh sach khoi}; cac ten cung the dung tro toi cung mot danh sach."""
-    wanted = [(p.slug, ("idle", 0))]
-    for name, n, loop, seconds in ANIMS + getattr(p, "extra_anims", []):
-        wanted += [(f"{p.slug}_{name}_{i + 1}", source(name, i)) for i in range(n)]
+def frames(p, *steps):
+    """Voi moi bang buoc: {ten model: danh sach khoi}; cac ten cung the dung tro toi cung mot danh sach."""
+    anims = ANIMS + getattr(p, "extra_anims", [])
+    wanted = []
+    for step in steps:
+        names = [(p.slug, ("idle", 0))]
+        for name, n, loop, seconds in anims:
+            names += [(f"{p.slug}_{name}_{i + 1}", source(name, i, step, LENGTH)) for i in range(n)]
+        wanted.append(names)
     cache, state = {}, {}
-    for anim, i in sorted({key for _, key in wanted}):  # nuong theo thu tu thoi gian de goc on dinh
+    for anim, i in sorted({key for names in wanted for _, key in names}):  # nuong theo thu tu thoi gian de goc on dinh
         n, loop, _ = LENGTH[anim]
         cache[anim, i] = place(p, anim, i / (n if loop else n - 1), state.setdefault(anim, {}))
-    return {model: cache[key] for model, key in wanted}
+    return [{model: cache[key] for model, key in names} for names in wanted]
 
 
 def opaque(p, strip, side, count):
@@ -60,53 +56,6 @@ def opaque(p, strip, side, count):
                     solid = False
         if solid:
             out.add(e["uuid"])
-    return out
-
-
-DIR = {"west": (0, -1), "east": (0, 1), "down": (1, -1), "up": (1, 1), "north": (2, -1), "south": (2, 1)}
-
-
-def _shift(a, b):
-    """Do doi de dua khoi a vao he toa do cua khoi b; None neu hai khoi xoay khac nhau."""
-    ra, rb = a.get("rotation"), b.get("rotation")
-    if not ra and not rb:
-        return (0, 0, 0)
-    if not ra or not rb or ra["axis"] != rb["axis"] or ra["angle"] != rb["angle"]:
-        return None
-    d = [ra["origin"][i] - rb["origin"][i] for i in range(3)]
-    k = "xyz".index(ra["axis"])
-    u, v = (k + 1) % 3, (k + 2) % 3
-    c, s = math.cos(math.radians(-ra["angle"])), math.sin(math.radians(-ra["angle"]))
-    turned = list(d)
-    turned[u], turned[v] = c * d[u] - s * d[v], s * d[u] + c * d[v]
-    return tuple(turned[i] - d[i] for i in range(3))
-
-
-def cull(els, solid):
-    """els: khoi cua model; solid[i]: khoi i duc. Tra ve els moi, bo mat bi che kin."""
-    blockers = [(i, b) for i, b in enumerate(els) if solid[i]]
-    out = []
-    for i, a in enumerate(els):
-        near = []
-        for j, b in blockers:
-            if j != i:
-                shift = _shift(a, b)
-                if shift is not None:
-                    near.append((b, shift))
-        faces = {}
-        for name, face in a["faces"].items():
-            axis, sign = DIR[name]
-            plane = a["to" if sign > 0 else "from"][axis] + sign * 0.002
-            for b, shift in near:
-                if not b["from"][axis] <= plane + shift[axis] <= b["to"][axis]:
-                    continue
-                if all(b["from"][k] - 0.002 <= a["from"][k] + shift[k] and a["to"][k] + shift[k] <= b["to"][k] + 0.002
-                       for k in range(3) if k != axis):
-                    break
-            else:
-                faces[name] = face
-        if faces:
-            out.append({**a, "faces": faces})
     return out
 
 

@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/sach_phep"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/sach_phep_p0"},{"type":"minecraft:model","model":"onemc:item/pet/sach_phep_p1"},{"type":"minecraft:model","model":"onemc:item/pet/sach_phep_p2"},{"type":"minecraft:model","model":"onemc:item/pet/sach_phep_p3"}]}}

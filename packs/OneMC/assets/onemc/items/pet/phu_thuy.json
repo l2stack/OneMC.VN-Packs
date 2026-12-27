@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/phu_thuy"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/phu_thuy_p0"},{"type":"minecraft:model","model":"onemc:item/pet/phu_thuy_p1"},{"type":"minecraft:model","model":"onemc:item/pet/phu_thuy_p2"}]}}

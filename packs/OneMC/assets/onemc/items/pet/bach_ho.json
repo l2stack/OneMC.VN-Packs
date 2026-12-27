@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:model","model":"onemc:item/pet/bach_ho"}}
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:model","model":"onemc:item/pet/bach_ho_p0"},{"type":"minecraft:model","model":"onemc:item/pet/bach_ho_p1"},{"type":"minecraft:model","model":"onemc:item/pet/bach_ho_p2"},{"type":"minecraft:model","model":"onemc:item/pet/bach_ho_p3"}]}}
