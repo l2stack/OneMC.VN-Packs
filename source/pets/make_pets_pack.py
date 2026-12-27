@@ -10,21 +10,30 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PART = ROOT / "parts" / "Pet"
 sys.path.insert(0, str(HERE))
+import attack
 import petkit
 import slim
 from petkit import ANIMS
 
-RELEASED = tuple(sorted({
-    1, 2, 3, 4, 5,  # v2.8.0
-    # than thoai (7)
-    10, 56, 72, 82, 83, 103, 104,
-    # huyen thoai (11)
-    11, 15, 22, 59, 65, 71, 77, 105, 107, 125, 126,
-    # su thi (13 + pet 1, 2)
-    7, 8, 9, 12, 51, 54, 58, 62, 70, 109, 110, 111, 129,
-    # thuong (18 + pet 3, 4, 5)
-    6, 13, 14, 19, 21, 24, 29, 31, 36, 39, 50, 61, 94, 113, 117, 118, 135, 139,
-}))
+# pet da phat hanh: so -> ten hien thi, xep theo hang (module Mascot doc name_vi/tier trong pets_pack.json)
+TIERS = {
+    "thần thoại": {10: "Nguyệt Thần Liên Hoa", 56: "Thánh Gióng", 72: "Phù Thủy Trăng Khuyết", 82: "Âu Cơ",
+                   83: "Lạc Long Quân", 103: "Thần Tài", 104: "Tuyết Nữ Hoa Dù"},
+    "huyền thoại": {11: "Kỳ Lân Lôi Đình", 15: "Chu Tước Xích Diễm", 22: "Bạch Hổ Kim Phong", 59: "Cá Chép Hóa Rồng",
+                    65: "Nghê Thần Canh Cổng", 71: "Thiên Mã Cực Quang", 77: "Khổng Tước Ngọc", 105: "Kim Ô Thái Dương",
+                    107: "Lân Múa Khai Xuân", 125: "Cá Voi Đảo Mây", 126: "Kim Quy Hồ Gươm"},
+    "sử thi": {1: "Lõi Tinh Vân", 2: "Cáo Lửa Ba Đuôi", 7: "Rồng Băng Con", 8: "Sách Phép Biết Bay",
+               9: "Tiểu Hành Tinh Vành Đai", 12: "Đồng Hồ Cát Thời Gian", 51: "Đèn Kéo Quân", 54: "Máy Gắp Thú",
+               58: "Khinh Khí Cầu Phiêu Lưu", 62: "Đèn Thần Thảm Bay", 70: "Trống Đồng Linh", 109: "Máy Game Thùng",
+               110: "Tàu Ngầm Thám Hiểm", 111: "Quả Cầu Tuyết", 129: "Đàn Tranh Linh Âm"},
+    "thường": {3: "Nấm Đèn Lồng", 4: "Drone Bưu Tá", 5: "Sứa Sao Đêm", 6: "Ly Trà Sữa", 13: "Ếch Lá Sen",
+               14: "Ốc Sên Mang Nhà", 19: "Bánh Bao Xửng Tre", 21: "Mèo Tam Thể Thùng Giấy", 24: "Vịt Vàng Phao Bơi",
+               29: "Gấu Trúc Ôm Trúc", 31: "Cánh Cụt Khăn Len", 36: "Cún Shiba", 39: "Heo Đất", 50: "Cá Nóc Phồng",
+               61: "Thỏ Cà Rốt", 94: "Axolotl Hồng", 113: "Gấu Trúc Đỏ", 117: "Bánh Chưng Tết",
+               118: "Dưa Hấu Mát Lạnh", 135: "Sư Tử Con", 139: "Phin Cà Phê Sữa"},
+}
+INFO = {num: (name, tier) for tier, pets in TIERS.items() for num, name in pets.items()}
+RELEASED = tuple(sorted(INFO))
 from engine import turned
 
 
@@ -42,15 +51,18 @@ def build(num):
         p = runpy.run_path(str(path))["p"]
     entries, overrides = [], []
     base = 8000 + (num - 1) * 400
+    if INFO[num][1] == "thần thoại":
+        attack.apply(p, num)
     strip, side, count = p.atlas()
     frames = slim.frames(p)
     anims, cmd = [], base + 1
-    for name, n, loop, seconds in ANIMS:
+    for name, n, loop, seconds in ANIMS + getattr(p, "extra_anims", []):
         anims.append({"name": name, "loop": loop, "frames": n, "seconds": seconds,
                       "frame_ticks": round(seconds * 20 / (n if loop else n - 1), 2),
                       "cmd_first": cmd, "cmd_last": cmd + n - 1})
         cmd += n
-    reach = max(abs(pos[i] - (0, 12, 0)[i]) + size[i] / 2 for els in frames.values() for pos, size, *_ in els for i in range(3))
+    reach = max(abs(pos[i] - (0, 12, 0)[i]) + size[i] / 2 for key, els in frames.items() if "_attack_" not in key  # chieu bay xa khong lam pet nho lai
+                for pos, size, *_ in els for i in range(3))
     K = min(1.0, 23.0 / reach)
 
     def move(v):
@@ -105,7 +117,7 @@ def build(num):
     # khoang trong giua cac pet tra ve vat pham goc
     end = {"type": "minecraft:model", "model": "minecraft:item/amethyst_shard"}
     entries.append({"threshold": cmd, "model": end})
-    meta = {"id": p.slug, "name": p.name, "item_model": f"onemc:pet/{p.slug}[_<anim>_<n>]", "rest_cmd": base,
+    meta = {"id": p.slug, "name": p.name, "name_vi": INFO[num][0], "tier": INFO[num][1], "item_model": f"onemc:pet/{p.slug}[_<anim>_<n>]", "rest_cmd": base,
             "scale_k": round(K, 4), "animations": anims}
     return entries, overrides, meta, f"{p.slug} {len(frames)} frames {len(seen)} models K {K:.3f} cmd {base} {cmd - 1}"
 
@@ -127,7 +139,7 @@ def main():
     write("assets/minecraft/items/amethyst_shard.json", dispatch)
     legacy["overrides"] = overrides
     write("assets/minecraft/models/item/amethyst_shard.json", legacy)
-    (HERE / "pets_pack.json").write_text(json.dumps({"item": "amethyst_shard", "pets": meta}, indent=1) + "\n",
+    (HERE / "pets_pack.json").write_text(json.dumps({"item": "amethyst_shard", "pets": meta}, indent=1, ensure_ascii=False) + "\n",
                                          encoding="utf-8", newline="\n")
 
 

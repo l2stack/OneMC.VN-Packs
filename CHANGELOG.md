@@ -2,6 +2,14 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/); phiên bản theo tag `<Pack>-v<major>.<minor>.<patch>`.
 
+## [OneMC-v2.10.0] — 2026-12-27
+
+sha1 zip: `0d2f59666c0338f3c74794c7667a1d94c3b3496a`
+
+### Thêm
+- Animation `attack` cho 7 pet thần thoại (tụ lực, lao tới, chiêu riêng bay về phía mặt pet): 12 frame, chạy một lần, CMD nghỉ +298 … +309.
+- `source/pets/pets_pack.json` có thêm `name_vi` (tên có dấu) và `tier` (hạng) cho từng pet.
+
 ## [OneMC-v2.9.0] — 2026-12-27
 
 sha1 zip: `daae3d3e579bf4ba515cd6c7f5ec0d407d42b569`

@@ -4,6 +4,8 @@
   {
    "id": "loi_tinh_van",
    "name": "Loi Tinh Van",
+   "name_vi": "Lõi Tinh Vân",
+   "tier": "sử thi",
    "item_model": "onemc:pet/loi_tinh_van[_<anim>_<n>]",
    "rest_cmd": 8000,
    "scale_k": 1.0,
@@ -166,6 +168,8 @@
   {
    "id": "cao_lua",
    "name": "Cao Lua Ba Duoi",
+   "name_vi": "Cáo Lửa Ba Đuôi",
+   "tier": "sử thi",
    "item_model": "onemc:pet/cao_lua[_<anim>_<n>]",
    "rest_cmd": 8400,
    "scale_k": 0.9622,
@@ -328,6 +332,8 @@
   {
    "id": "nam_den_long",
    "name": "Nam Den Long",
+   "name_vi": "Nấm Đèn Lồng",
+   "tier": "thường",
    "item_model": "onemc:pet/nam_den_long[_<anim>_<n>]",
    "rest_cmd": 8800,
    "scale_k": 1.0,
@@ -490,6 +496,8 @@
   {
    "id": "drone_buu_ta",
    "name": "Drone Buu Ta",
+   "name_vi": "Drone Bưu Tá",
+   "tier": "thường",
    "item_model": "onemc:pet/drone_buu_ta[_<anim>_<n>]",
    "rest_cmd": 9200,
    "scale_k": 1.0,
@@ -652,6 +660,8 @@
   {
    "id": "sua_sao_dem",
    "name": "Sua Sao Dem",
+   "name_vi": "Sứa Sao Đêm",
+   "tier": "thường",
    "item_model": "onemc:pet/sua_sao_dem[_<anim>_<n>]",
    "rest_cmd": 9600,
    "scale_k": 1.0,
@@ -814,6 +824,8 @@
   {
    "id": "tra_sua",
    "name": "Ly Tra Sua",
+   "name_vi": "Ly Trà Sữa",
+   "tier": "thường",
    "item_model": "onemc:pet/tra_sua[_<anim>_<n>]",
    "rest_cmd": 10000,
    "scale_k": 0.9438,
@@ -976,6 +988,8 @@
   {
    "id": "rong_bang",
    "name": "Rong Bang Con",
+   "name_vi": "Rồng Băng Con",
+   "tier": "sử thi",
    "item_model": "onemc:pet/rong_bang[_<anim>_<n>]",
    "rest_cmd": 10400,
    "scale_k": 1.0,
@@ -1138,6 +1152,8 @@
   {
    "id": "sach_phep",
    "name": "Sach Phep Biet Bay",
+   "name_vi": "Sách Phép Biết Bay",
+   "tier": "sử thi",
    "item_model": "onemc:pet/sach_phep[_<anim>_<n>]",
    "rest_cmd": 10800,
    "scale_k": 1.0,
@@ -1300,6 +1316,8 @@
   {
    "id": "hanh_tinh",
    "name": "Tieu Hanh Tinh Vanh Dai",
+   "name_vi": "Tiểu Hành Tinh Vành Đai",
+   "tier": "sử thi",
    "item_model": "onemc:pet/hanh_tinh[_<anim>_<n>]",
    "rest_cmd": 11200,
    "scale_k": 1.0,
@@ -1462,6 +1480,8 @@
   {
    "id": "nguyet_than",
    "name": "Nguyet Than Lien Hoa",
+   "name_vi": "Nguyệt Thần Liên Hoa",
+   "tier": "thần thoại",
    "item_model": "onemc:pet/nguyet_than[_<anim>_<n>]",
    "rest_cmd": 11600,
    "scale_k": 0.9059,
@@ -1618,12 +1638,23 @@
      "frame_ticks": 2.46,
      "cmd_first": 11871,
      "cmd_last": 11897
+    },
+    {
+     "name": "attack",
+     "loop": false,
+     "frames": 12,
+     "seconds": 0.8,
+     "frame_ticks": 1.45,
+     "cmd_first": 11898,
+     "cmd_last": 11909
     }
    ]
   },
   {
    "id": "ky_lan_loi",
    "name": "Ky Lan Loi Dinh",
+   "name_vi": "Kỳ Lân Lôi Đình",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/ky_lan_loi[_<anim>_<n>]",
    "rest_cmd": 12000,
    "scale_k": 0.9104,
@@ -1786,6 +1817,8 @@
   {
    "id": "dong_ho_cat",
    "name": "Dong Ho Cat Thoi Gian",
+   "name_vi": "Đồng Hồ Cát Thời Gian",
+   "tier": "sử thi",
    "item_model": "onemc:pet/dong_ho_cat[_<anim>_<n>]",
    "rest_cmd": 12400,
    "scale_k": 1.0,
@@ -1948,6 +1981,8 @@
   {
    "id": "ech_la_sen",
    "name": "Ech La Sen",
+   "name_vi": "Ếch Lá Sen",
+   "tier": "thường",
    "item_model": "onemc:pet/ech_la_sen[_<anim>_<n>]",
    "rest_cmd": 12800,
    "scale_k": 1.0,
@@ -2110,6 +2145,8 @@
   {
    "id": "oc_sen",
    "name": "Oc Sen Mang Nha",
+   "name_vi": "Ốc Sên Mang Nhà",
+   "tier": "thường",
    "item_model": "onemc:pet/oc_sen[_<anim>_<n>]",
    "rest_cmd": 13200,
    "scale_k": 1.0,
@@ -2272,6 +2309,8 @@
   {
    "id": "chu_tuoc",
    "name": "Chu Tuoc Xich Diem",
+   "name_vi": "Chu Tước Xích Diễm",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/chu_tuoc[_<anim>_<n>]",
    "rest_cmd": 13600,
    "scale_k": 0.8456,
@@ -2434,6 +2473,8 @@
   {
    "id": "banh_bao",
    "name": "Banh Bao Xung Tre",
+   "name_vi": "Bánh Bao Xửng Tre",
+   "tier": "thường",
    "item_model": "onemc:pet/banh_bao[_<anim>_<n>]",
    "rest_cmd": 15200,
    "scale_k": 1.0,
@@ -2596,6 +2637,8 @@
   {
    "id": "meo_thung",
    "name": "Meo Tam The Thung Giay",
+   "name_vi": "Mèo Tam Thể Thùng Giấy",
+   "tier": "thường",
    "item_model": "onemc:pet/meo_thung[_<anim>_<n>]",
    "rest_cmd": 16000,
    "scale_k": 1.0,
@@ -2758,6 +2801,8 @@
   {
    "id": "bach_ho",
    "name": "Bach Ho Kim Phong",
+   "name_vi": "Bạch Hổ Kim Phong",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/bach_ho[_<anim>_<n>]",
    "rest_cmd": 16400,
    "scale_k": 1.0,
@@ -2920,6 +2965,8 @@
   {
    "id": "vit_phao",
    "name": "Vit Vang Phao Boi",
+   "name_vi": "Vịt Vàng Phao Bơi",
+   "tier": "thường",
    "item_model": "onemc:pet/vit_phao[_<anim>_<n>]",
    "rest_cmd": 17200,
    "scale_k": 1.0,
@@ -3082,6 +3129,8 @@
   {
    "id": "gau_truc",
    "name": "Gau Truc Om Truc",
+   "name_vi": "Gấu Trúc Ôm Trúc",
+   "tier": "thường",
    "item_model": "onemc:pet/gau_truc[_<anim>_<n>]",
    "rest_cmd": 19200,
    "scale_k": 1.0,
@@ -3244,6 +3293,8 @@
   {
    "id": "canh_cut",
    "name": "Canh Cut Khan Len",
+   "name_vi": "Cánh Cụt Khăn Len",
+   "tier": "thường",
    "item_model": "onemc:pet/canh_cut[_<anim>_<n>]",
    "rest_cmd": 20000,
    "scale_k": 1.0,
@@ -3406,6 +3457,8 @@
   {
    "id": "cun_shiba",
    "name": "Cun Shiba",
+   "name_vi": "Cún Shiba",
+   "tier": "thường",
    "item_model": "onemc:pet/cun_shiba[_<anim>_<n>]",
    "rest_cmd": 22000,
    "scale_k": 1.0,
@@ -3568,6 +3621,8 @@
   {
    "id": "heo_dat",
    "name": "Heo Dat",
+   "name_vi": "Heo Đất",
+   "tier": "thường",
    "item_model": "onemc:pet/heo_dat[_<anim>_<n>]",
    "rest_cmd": 23200,
    "scale_k": 1.0,
@@ -3730,6 +3785,8 @@
   {
    "id": "ca_noc",
    "name": "Ca Noc Phong",
+   "name_vi": "Cá Nóc Phồng",
+   "tier": "thường",
    "item_model": "onemc:pet/ca_noc[_<anim>_<n>]",
    "rest_cmd": 27600,
    "scale_k": 1.0,
@@ -3892,6 +3949,8 @@
   {
    "id": "den_keo_quan",
    "name": "Den Keo Quan",
+   "name_vi": "Đèn Kéo Quân",
+   "tier": "sử thi",
    "item_model": "onemc:pet/den_keo_quan[_<anim>_<n>]",
    "rest_cmd": 28000,
    "scale_k": 0.8918,
@@ -4054,6 +4113,8 @@
   {
    "id": "may_gap_thu",
    "name": "May Gap Thu",
+   "name_vi": "Máy Gắp Thú",
+   "tier": "sử thi",
    "item_model": "onemc:pet/may_gap_thu[_<anim>_<n>]",
    "rest_cmd": 29200,
    "scale_k": 0.8696,
@@ -4216,6 +4277,8 @@
   {
    "id": "thanh_giong",
    "name": "Thanh Giong",
+   "name_vi": "Thánh Gióng",
+   "tier": "thần thoại",
    "item_model": "onemc:pet/thanh_giong[_<anim>_<n>]",
    "rest_cmd": 30000,
    "scale_k": 0.8221,
@@ -4372,12 +4435,23 @@
      "frame_ticks": 2.46,
      "cmd_first": 30271,
      "cmd_last": 30297
+    },
+    {
+     "name": "attack",
+     "loop": false,
+     "frames": 12,
+     "seconds": 0.8,
+     "frame_ticks": 1.45,
+     "cmd_first": 30298,
+     "cmd_last": 30309
     }
    ]
   },
   {
    "id": "khinh_khi_cau",
    "name": "Khinh Khi Cau Phieu Luu",
+   "name_vi": "Khinh Khí Cầu Phiêu Lưu",
+   "tier": "sử thi",
    "item_model": "onemc:pet/khinh_khi_cau[_<anim>_<n>]",
    "rest_cmd": 30800,
    "scale_k": 0.7256,
@@ -4540,6 +4614,8 @@
   {
    "id": "ca_chep_hoa_rong",
    "name": "Ca Chep Hoa Rong",
+   "name_vi": "Cá Chép Hóa Rồng",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/ca_chep_hoa_rong[_<anim>_<n>]",
    "rest_cmd": 31200,
    "scale_k": 0.8862,
@@ -4702,6 +4778,8 @@
   {
    "id": "tho_ca_rot",
    "name": "Tho Ca Rot",
+   "name_vi": "Thỏ Cà Rốt",
+   "tier": "thường",
    "item_model": "onemc:pet/tho_ca_rot[_<anim>_<n>]",
    "rest_cmd": 32000,
    "scale_k": 1.0,
@@ -4864,6 +4942,8 @@
   {
    "id": "den_than",
    "name": "Den Than Tham Bay",
+   "name_vi": "Đèn Thần Thảm Bay",
+   "tier": "sử thi",
    "item_model": "onemc:pet/den_than[_<anim>_<n>]",
    "rest_cmd": 32400,
    "scale_k": 1.0,
@@ -5026,6 +5106,8 @@
   {
    "id": "nghe",
    "name": "Nghe Than Canh Cong",
+   "name_vi": "Nghê Thần Canh Cổng",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/nghe[_<anim>_<n>]",
    "rest_cmd": 33600,
    "scale_k": 1.0,
@@ -5188,6 +5270,8 @@
   {
    "id": "trong_dong",
    "name": "Trong Dong Linh",
+   "name_vi": "Trống Đồng Linh",
+   "tier": "sử thi",
    "item_model": "onemc:pet/trong_dong[_<anim>_<n>]",
    "rest_cmd": 35600,
    "scale_k": 1.0,
@@ -5350,6 +5434,8 @@
   {
    "id": "thien_ma",
    "name": "Thien Ma Cuc Quang",
+   "name_vi": "Thiên Mã Cực Quang",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/thien_ma[_<anim>_<n>]",
    "rest_cmd": 36000,
    "scale_k": 1.0,
@@ -5512,6 +5598,8 @@
   {
    "id": "phu_thuy",
    "name": "Phu Thuy Trang Khuyet",
+   "name_vi": "Phù Thủy Trăng Khuyết",
+   "tier": "thần thoại",
    "item_model": "onemc:pet/phu_thuy[_<anim>_<n>]",
    "rest_cmd": 36400,
    "scale_k": 1.0,
@@ -5668,12 +5756,23 @@
      "frame_ticks": 2.46,
      "cmd_first": 36671,
      "cmd_last": 36697
+    },
+    {
+     "name": "attack",
+     "loop": false,
+     "frames": 12,
+     "seconds": 0.8,
+     "frame_ticks": 1.45,
+     "cmd_first": 36698,
+     "cmd_last": 36709
     }
    ]
   },
   {
    "id": "khong_tuoc",
    "name": "Khong Tuoc Ngoc",
+   "name_vi": "Khổng Tước Ngọc",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/khong_tuoc[_<anim>_<n>]",
    "rest_cmd": 38400,
    "scale_k": 1.0,
@@ -5836,6 +5935,8 @@
   {
    "id": "au_co",
    "name": "Au Co",
+   "name_vi": "Âu Cơ",
+   "tier": "thần thoại",
    "item_model": "onemc:pet/au_co[_<anim>_<n>]",
    "rest_cmd": 40400,
    "scale_k": 1.0,
@@ -5992,12 +6093,23 @@
      "frame_ticks": 2.46,
      "cmd_first": 40671,
      "cmd_last": 40697
+    },
+    {
+     "name": "attack",
+     "loop": false,
+     "frames": 12,
+     "seconds": 0.8,
+     "frame_ticks": 1.45,
+     "cmd_first": 40698,
+     "cmd_last": 40709
     }
    ]
   },
   {
    "id": "lac_long_quan",
    "name": "Lac Long Quan",
+   "name_vi": "Lạc Long Quân",
+   "tier": "thần thoại",
    "item_model": "onemc:pet/lac_long_quan[_<anim>_<n>]",
    "rest_cmd": 40800,
    "scale_k": 1.0,
@@ -6154,12 +6266,23 @@
      "frame_ticks": 2.46,
      "cmd_first": 41071,
      "cmd_last": 41097
+    },
+    {
+     "name": "attack",
+     "loop": false,
+     "frames": 12,
+     "seconds": 0.8,
+     "frame_ticks": 1.45,
+     "cmd_first": 41098,
+     "cmd_last": 41109
     }
    ]
   },
   {
    "id": "axolotl",
    "name": "Axolotl Hong",
+   "name_vi": "Axolotl Hồng",
+   "tier": "thường",
    "item_model": "onemc:pet/axolotl[_<anim>_<n>]",
    "rest_cmd": 45200,
    "scale_k": 1.0,
@@ -6322,6 +6445,8 @@
   {
    "id": "than_tai",
    "name": "Than Tai",
+   "name_vi": "Thần Tài",
+   "tier": "thần thoại",
    "item_model": "onemc:pet/than_tai[_<anim>_<n>]",
    "rest_cmd": 48800,
    "scale_k": 1.0,
@@ -6478,12 +6603,23 @@
      "frame_ticks": 2.46,
      "cmd_first": 49071,
      "cmd_last": 49097
+    },
+    {
+     "name": "attack",
+     "loop": false,
+     "frames": 12,
+     "seconds": 0.8,
+     "frame_ticks": 1.45,
+     "cmd_first": 49098,
+     "cmd_last": 49109
     }
    ]
   },
   {
    "id": "tuyet_nu",
    "name": "Tuyet Nu Hoa Du",
+   "name_vi": "Tuyết Nữ Hoa Dù",
+   "tier": "thần thoại",
    "item_model": "onemc:pet/tuyet_nu[_<anim>_<n>]",
    "rest_cmd": 49200,
    "scale_k": 1.0,
@@ -6640,12 +6776,23 @@
      "frame_ticks": 2.46,
      "cmd_first": 49471,
      "cmd_last": 49497
+    },
+    {
+     "name": "attack",
+     "loop": false,
+     "frames": 12,
+     "seconds": 0.8,
+     "frame_ticks": 1.45,
+     "cmd_first": 49498,
+     "cmd_last": 49509
     }
    ]
   },
   {
    "id": "kim_o",
    "name": "Kim O Thai Duong",
+   "name_vi": "Kim Ô Thái Dương",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/kim_o[_<anim>_<n>]",
    "rest_cmd": 49600,
    "scale_k": 1.0,
@@ -6808,6 +6955,8 @@
   {
    "id": "lan_mua",
    "name": "Lan Mua Khai Xuan",
+   "name_vi": "Lân Múa Khai Xuân",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/lan_mua[_<anim>_<n>]",
    "rest_cmd": 50400,
    "scale_k": 1.0,
@@ -6970,6 +7119,8 @@
   {
    "id": "may_game",
    "name": "May Game Thung",
+   "name_vi": "Máy Game Thùng",
+   "tier": "sử thi",
    "item_model": "onemc:pet/may_game[_<anim>_<n>]",
    "rest_cmd": 51200,
    "scale_k": 1.0,
@@ -7132,6 +7283,8 @@
   {
    "id": "tau_ngam",
    "name": "Tau Ngam Tham Hiem",
+   "name_vi": "Tàu Ngầm Thám Hiểm",
+   "tier": "sử thi",
    "item_model": "onemc:pet/tau_ngam[_<anim>_<n>]",
    "rest_cmd": 51600,
    "scale_k": 1.0,
@@ -7294,6 +7447,8 @@
   {
    "id": "cau_tuyet",
    "name": "Qua Cau Tuyet",
+   "name_vi": "Quả Cầu Tuyết",
+   "tier": "sử thi",
    "item_model": "onemc:pet/cau_tuyet[_<anim>_<n>]",
    "rest_cmd": 52000,
    "scale_k": 1.0,
@@ -7456,6 +7611,8 @@
   {
    "id": "gau_truc_do",
    "name": "Gau Truc Do",
+   "name_vi": "Gấu Trúc Đỏ",
+   "tier": "thường",
    "item_model": "onemc:pet/gau_truc_do[_<anim>_<n>]",
    "rest_cmd": 52800,
    "scale_k": 1.0,
@@ -7618,6 +7775,8 @@
   {
    "id": "banh_chung",
    "name": "Banh Chung Tet",
+   "name_vi": "Bánh Chưng Tết",
+   "tier": "thường",
    "item_model": "onemc:pet/banh_chung[_<anim>_<n>]",
    "rest_cmd": 54400,
    "scale_k": 1.0,
@@ -7780,6 +7939,8 @@
   {
    "id": "dua_hau",
    "name": "Dua Hau Mat Lanh",
+   "name_vi": "Dưa Hấu Mát Lạnh",
+   "tier": "thường",
    "item_model": "onemc:pet/dua_hau[_<anim>_<n>]",
    "rest_cmd": 54800,
    "scale_k": 1.0,
@@ -7942,6 +8103,8 @@
   {
    "id": "ca_voi",
    "name": "Ca Voi Dao May",
+   "name_vi": "Cá Voi Đảo Mây",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/ca_voi[_<anim>_<n>]",
    "rest_cmd": 57600,
    "scale_k": 0.9592,
@@ -8104,6 +8267,8 @@
   {
    "id": "kim_quy",
    "name": "Kim Quy Ho Guom",
+   "name_vi": "Kim Quy Hồ Gươm",
+   "tier": "huyền thoại",
    "item_model": "onemc:pet/kim_quy[_<anim>_<n>]",
    "rest_cmd": 58000,
    "scale_k": 1.0,
@@ -8266,6 +8431,8 @@
   {
    "id": "dan_tranh",
    "name": "Dan Tranh Linh Am",
+   "name_vi": "Đàn Tranh Linh Âm",
+   "tier": "sử thi",
    "item_model": "onemc:pet/dan_tranh[_<anim>_<n>]",
    "rest_cmd": 59200,
    "scale_k": 1.0,
@@ -8428,6 +8595,8 @@
   {
    "id": "su_tu",
    "name": "Su Tu Con",
+   "name_vi": "Sư Tử Con",
+   "tier": "thường",
    "item_model": "onemc:pet/su_tu[_<anim>_<n>]",
    "rest_cmd": 61600,
    "scale_k": 1.0,
@@ -8590,6 +8759,8 @@
   {
    "id": "phin_ca_phe",
    "name": "Phin Ca Phe Sua",
+   "name_vi": "Phin Cà Phê Sữa",
+   "tier": "thường",
    "item_model": "onemc:pet/phin_ca_phe[_<anim>_<n>]",
    "rest_cmd": 63200,
    "scale_k": 1.0,

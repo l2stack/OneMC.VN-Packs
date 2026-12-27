@@ -14,6 +14,7 @@ from petkit import ANIMS
 STEP = {"idle": 2, "fly": 1, "happy": 1, "greet": 2, "sleep": 4, "spawn": 2, "despawn": 2,
         "idle_to_sleep": 4, "sleep_to_idle": 4}
 LENGTH = {name: (n, loop, seconds) for name, n, loop, seconds in ANIMS}
+LENGTH["attack"] = (12, False, 0.8)  # chi pet co attack.apply
 
 
 def source(name, i):
@@ -37,7 +38,7 @@ def source(name, i):
 def frames(p):
     """{ten model: danh sach khoi}; cac ten cung the dung tro toi cung mot danh sach."""
     wanted = [(p.slug, ("idle", 0))]
-    for name, n, loop, seconds in ANIMS:
+    for name, n, loop, seconds in ANIMS + getattr(p, "extra_anims", []):
         wanted += [(f"{p.slug}_{name}_{i + 1}", source(name, i)) for i in range(n)]
     cache, state = {}, {}
     for anim, i in sorted({key for _, key in wanted}):  # nuong theo thu tu thoi gian de goc on dinh

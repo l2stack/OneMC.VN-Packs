@@ -87,6 +87,7 @@ Model pet đi theo người chơi (module BuffPet). Pet nguyên bản của OneM
 | su_tu | Su Tu Con | 61600 |
 | phin_ca_phe | Phin Ca Phe Sua | 63200 |
 
+- 7 pet thần thoại có thêm `attack` (12 frame, chạy một lần, mỗi frame khoảng 1,45 tick, CMD nghỉ +298 … +309), bắt đầu và kết thúc ở thế `idle`. Chiêu bay theo hướng mặt pet.
 - Cùng 17 animation và cách đổi frame như tinh linh; CMD từng frame: [`source/pets/pets_pack.json`](../source/pets/pets_pack.json).
 - `item_model` = `onemc:pet/<id>` hoặc `onemc:pet/<id>_<anim>_<n>`.
 - Dựng lại: `python source/tinhlinh/make_pet_part.py` rồi `python source/pets/make_pets_pack.py`.
